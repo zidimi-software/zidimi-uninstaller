@@ -1,10 +1,10 @@
+using Zidimi.Uninstaller.Infrastructure.Formatting;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Serialization;
-using zidimi_uninstaller.Services;
 
-namespace zidimi_uninstaller.Models;
+namespace Zidimi.Uninstaller.Models;
 
 public enum RecoveryVaultStatus
 {
@@ -36,27 +36,27 @@ public sealed class RecoveryVaultArtifact
     [JsonIgnore]
     public string TypeText => Type switch
     {
-        LeftoverType.Directory => LanguageManager.T("Leftover_TypeFolder", "Folder"),
-        LeftoverType.File => LanguageManager.T("Leftover_TypeFile", "File"),
-        LeftoverType.RegistryKey => LanguageManager.T("Leftover_TypeRegistry", "Registry Key"),
-        LeftoverType.RegistryValue => LanguageManager.T("Leftover_TypeRegistryValue", "Registry Value"),
-        LeftoverType.Shortcut => LanguageManager.T("Leftover_TypeShortcut", "Shortcut"),
-        LeftoverType.WindowsService => LanguageManager.T("Leftover_TypeService", "Service"),
-        LeftoverType.ScheduledTask => LanguageManager.T("Leftover_TypeScheduledTask", "Scheduled Task"),
-        LeftoverType.EnvironmentPath => LanguageManager.T("Leftover_TypePath", "PATH Entry"),
-        LeftoverType.EnvironmentVariable => LanguageManager.T("Leftover_TypeEnvironment", "Environment"),
-        LeftoverType.FirewallRule => LanguageManager.T("Leftover_TypeFirewall", "Firewall Rule"),
+        LeftoverType.Directory => LanguageManager.T("Lng.Leftover.TypeFolder", "Folder"),
+        LeftoverType.File => LanguageManager.T("Lng.Leftover.TypeFile", "File"),
+        LeftoverType.RegistryKey => LanguageManager.T("Lng.Leftover.TypeRegistry", "Registry Key"),
+        LeftoverType.RegistryValue => LanguageManager.T("Lng.Leftover.TypeRegistryValue", "Registry Value"),
+        LeftoverType.Shortcut => LanguageManager.T("Lng.Leftover.TypeShortcut", "Shortcut"),
+        LeftoverType.WindowsService => LanguageManager.T("Lng.Leftover.TypeService", "Service"),
+        LeftoverType.ScheduledTask => LanguageManager.T("Lng.Leftover.TypeScheduledTask", "Scheduled Task"),
+        LeftoverType.EnvironmentPath => LanguageManager.T("Lng.Leftover.TypePath", "PATH Entry"),
+        LeftoverType.EnvironmentVariable => LanguageManager.T("Lng.Leftover.TypeEnvironment", "Environment"),
+        LeftoverType.FirewallRule => LanguageManager.T("Lng.Leftover.TypeFirewall", "Firewall Rule"),
         _ => Type.ToString()
     };
 
     [JsonIgnore]
     public string StateText => !CleanupApplied
-        ? LanguageManager.T("RecoveryVault_StateNotApplied", "Not changed")
+        ? LanguageManager.T("Lng.RecoveryVaultV2.RecoveryVault_StateNotApplied", "Not changed")
         : RestoreSucceeded
-            ? LanguageManager.T("RecoveryVault_StateRestored", "Restored")
+            ? LanguageManager.T("Lng.RecoveryVaultV2.RecoveryVault_StateRestored", "Restored")
             : CanRestore
-                ? LanguageManager.T("RecoveryVault_StateProtected", "Protected")
-                : LanguageManager.T("RecoveryVault_StateUnavailable", "Unavailable");
+                ? LanguageManager.T("Lng.RecoveryVaultV2.RecoveryVault_StateProtected", "Protected")
+                : LanguageManager.T("Lng.RecoveryVaultV2.RecoveryVault_StateUnavailable", "Unavailable");
 
     [JsonIgnore]
     public string StateVariant => RestoreSucceeded ? "Success" : CanRestore ? "Info" : "Danger";
@@ -99,10 +99,10 @@ public sealed class RecoveryVaultEntry
     [JsonIgnore]
     public string StatusText => Status switch
     {
-        RecoveryVaultStatus.Ready => LanguageManager.T("RecoveryVault_StatusReady", "Ready to restore"),
-        RecoveryVaultStatus.Restored => LanguageManager.T("RecoveryVault_StatusRestored", "Restored"),
-        RecoveryVaultStatus.PartiallyRestored => LanguageManager.T("RecoveryVault_StatusPartial", "Partially restored"),
-        RecoveryVaultStatus.Failed => LanguageManager.T("RecoveryVault_StatusFailed", "Restore failed"),
+        RecoveryVaultStatus.Ready => LanguageManager.T("Lng.RecoveryVaultV2.RecoveryVault_StatusReady", "Ready to restore"),
+        RecoveryVaultStatus.Restored => LanguageManager.T("Lng.RecoveryVaultV2.RecoveryVault_StatusRestored", "Restored"),
+        RecoveryVaultStatus.PartiallyRestored => LanguageManager.T("Lng.RecoveryVaultV2.RecoveryVault_StatusPartial", "Partially restored"),
+        RecoveryVaultStatus.Failed => LanguageManager.T("Lng.RecoveryVaultV2.RecoveryVault_StatusFailed", "Restore failed"),
         _ => Status.ToString()
     };
 
@@ -118,9 +118,9 @@ public sealed class RecoveryVaultEntry
 
     [JsonIgnore]
     public string Summary => string.Format(
-        LanguageManager.T("RecoveryVault_Summary", "{0} protected item(s) · {1}"),
+        LanguageManager.T("Lng.RecoveryVaultV2.RecoveryVault_Summary", "{0} protected item(s) · {1}"),
         AppliedCount,
-        ProcessTools.FormatBytes(StoredBytes));
+        ByteSizeFormatter.Format(StoredBytes));
 }
 
 public sealed class RecoveryCaptureResult

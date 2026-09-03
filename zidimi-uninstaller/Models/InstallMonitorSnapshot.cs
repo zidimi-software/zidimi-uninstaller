@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace zidimi_uninstaller.Models;
+namespace Zidimi.Uninstaller.Models;
 
 public sealed class InstallMonitorSnapshot
 {

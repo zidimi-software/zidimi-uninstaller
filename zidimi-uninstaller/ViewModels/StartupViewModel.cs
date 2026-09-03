@@ -1,14 +1,16 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows.Data;
-using zidimi_uninstaller.Controls;
-using zidimi_uninstaller.Models;
-using zidimi_uninstaller.Services;
+using Zidimi.Uninstaller.Models;
+using Zidimi.Uninstaller.Services.Abstractions;
+using Zidimi.Uninstaller.Infrastructure.Notifications;
 
-namespace zidimi_uninstaller.ViewModels;
+namespace Zidimi.Uninstaller.ViewModels;
 
 public class StartupViewModel : ObservableObject
 {
+    private readonly IStartupService _startupService;
+
     public ObservableCollection<StartupEntry> Entries { get; } = new();
 
     private readonly ListCollectionView _itemsView;
@@ -52,9 +54,9 @@ public class StartupViewModel : ObservableObject
     private int _disabledCount;
     public int DisabledCount { get => _disabledCount; set => SetProperty(ref _disabledCount, value); }
 
-    public string TotalBadgeText => string.Format(LanguageManager.T("Startup_TotalBadge", "{0} items"), TotalCount);
-    public string EnabledBadgeText => string.Format(LanguageManager.T("Startup_EnabledBadge", "{0} enabled"), EnabledCount);
-    public string DisabledBadgeText => string.Format(LanguageManager.T("Startup_DisabledBadge", "{0} disabled"), DisabledCount);
+    public string TotalBadgeText => string.Format(LanguageManager.T("Lng.Startup.TotalBadge", "{0} items"), TotalCount);
+    public string EnabledBadgeText => string.Format(LanguageManager.T("Lng.Startup.EnabledBadge", "{0} enabled"), EnabledCount);
+    public string DisabledBadgeText => string.Format(LanguageManager.T("Lng.Startup.DisabledBadge", "{0} disabled"), DisabledCount);
 
     private StartupEntry? _selectedEntry;
     public StartupEntry? SelectedEntry
@@ -77,8 +79,9 @@ public class StartupViewModel : ObservableObject
     public RelayCommand OpenRegistryCommand { get; }
     public RelayCommand ToggleSelectedCommand { get; }
 
-    public StartupViewModel()
+    public StartupViewModel(IStartupService startupService)
     {
+        _startupService = startupService;
         _itemsView = new ListCollectionView(Entries) { Filter = Filter };
 
         RescanCommand = new AsyncRelayCommand(async _ => await LoadAsync());
@@ -94,7 +97,7 @@ public class StartupViewModel : ObservableObject
         OpenRegistryCommand = new RelayCommand(_ =>
         {
             if (SelectedEntry != null && !SelectedEntry.IsFolderEntry)
-                StartupService.OpenRegistryKey(SelectedEntry.Location);
+                _startupService.OpenRegistryKey(SelectedEntry.Location);
         });
         ToggleSelectedCommand = new RelayCommand(_ =>
         {
@@ -106,10 +109,10 @@ public class StartupViewModel : ObservableObject
     public async Task LoadAsync()
     {
         IsLoading = true;
-        StatusText = LanguageManager.T("Status_ScanningStartup", "Reading startup entries…");
+        StatusText = LanguageManager.T("Lng.Status.ScanningStartup", "Reading startup entries…");
         try
         {
-            var list = await Task.Run(() => StartupService.GetEntries());
+            var list = await _startupService.GetEntriesAsync();
             foreach (var entry in Entries)
                 entry.PropertyChanged -= OnEntryPropertyChanged;
             Entries.Clear();
@@ -118,11 +121,11 @@ public class StartupViewModel : ObservableObject
                 entry.PropertyChanged += OnEntryPropertyChanged;
                 Entries.Add(entry);
             }
-            StatusText = string.Format(LanguageManager.T("Status_StartupCount", "{0} startup items"), Entries.Count);
+            StatusText = string.Format(LanguageManager.T("Lng.Status.StartupCount", "{0} startup items"), Entries.Count);
         }
         catch
         {
-            StatusText = LanguageManager.T("Status_CannotReadStartup", "Unable to read startup items");
+            StatusText = LanguageManager.T("Lng.Status.CannotReadStartup", "Unable to read startup items");
         }
         finally
         {
@@ -140,7 +143,7 @@ public class StartupViewModel : ObservableObject
             try
             {
                 var iconPath = !string.IsNullOrWhiteSpace(entry.ExecutablePath) ? entry.ExecutablePath : entry.Command;
-                entry.Icon = await Task.Run(() => IconService.GetIcon(iconPath));
+                entry.Icon = await _startupService.GetIconAsync(iconPath);
             }
             catch
             {
@@ -157,20 +160,20 @@ public class StartupViewModel : ObservableObject
         if (_reverting) return;
 
         var enabled = entry.IsEnabled;
-        var ok = StartupService.SetEnabled(entry, enabled);
+        var ok = _startupService.SetEnabled(entry, enabled);
         if (ok)
         {
             var word = enabled
-                ? LanguageManager.T("Dialogs_ActionEnable", "enable")
-                : LanguageManager.T("Dialogs_ActionDisable", "disable");
-            AppServices.Toast.Show(string.Format(LanguageManager.T("Toasts_StartupToggleSuccess", "Successfully {0}d \"{1}\"."), word, entry.Name), enabled ? ZToastType.Success : ZToastType.Info);
+                ? LanguageManager.T("Lng.Dialogs.ActionEnable", "enable")
+                : LanguageManager.T("Lng.Dialogs.ActionDisable", "disable");
+            AppServices.Toast.Show(string.Format(LanguageManager.T("Lng.Toasts.StartupToggleSuccess", "Successfully {0}d \"{1}\"."), word, entry.Name), enabled ? NotificationKind.Success : NotificationKind.Info);
         }
         else
         {
             _reverting = true;
             entry.IsEnabled = !enabled;
             _reverting = false;
-            AppServices.Toast.Show(string.Format(LanguageManager.T("Toasts_StartupToggleFailed", "Cannot update \"{0}\". Administrator privileges required."), entry.Name), ZToastType.Error);
+            AppServices.Toast.Show(string.Format(LanguageManager.T("Lng.Toasts.StartupToggleFailed", "Cannot update \"{0}\". Administrator privileges required."), entry.Name), NotificationKind.Error);
         }
 
         UpdateCounts();
@@ -179,8 +182,8 @@ public class StartupViewModel : ObservableObject
     private void OpenLocationSelected(StartupEntry? entry)
     {
         if (entry == null) return;
-        if (!StartupService.OpenCommandLocation(entry))
-            AppServices.Toast.Show(LanguageManager.T("Toasts_NoExecutable", "Executable file not found."), ZToastType.Warning);
+        if (!_startupService.OpenCommandLocation(entry))
+            AppServices.Toast.Show(LanguageManager.T("Lng.Toasts.NoExecutable", "Executable file not found."), NotificationKind.Warning);
     }
 
     private bool Filter(object obj)

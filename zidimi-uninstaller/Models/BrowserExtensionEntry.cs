@@ -1,10 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using zidimi_uninstaller.Services;
-using zidimi_uninstaller.ViewModels;
+using Zidimi.Uninstaller.ViewModels;
 
-namespace zidimi_uninstaller.Models;
+namespace Zidimi.Uninstaller.Models;
 
 public enum BrowserKind
 {
@@ -54,9 +53,9 @@ public sealed class BrowserExtensionEntry : ObservableObject
 
     public string RiskText => RiskLevel switch
     {
-        ExtensionRiskLevel.High => LanguageManager.T("BrowserExtensions_RiskHigh", "High capability"),
-        ExtensionRiskLevel.Elevated => LanguageManager.T("BrowserExtensions_RiskElevated", "Elevated"),
-        _ => LanguageManager.T("BrowserExtensions_RiskLow", "Low")
+        ExtensionRiskLevel.High => LanguageManager.T("Lng.BrowserExtensions.RiskHigh", "High capability"),
+        ExtensionRiskLevel.Elevated => LanguageManager.T("Lng.BrowserExtensions.RiskElevated", "Elevated"),
+        _ => LanguageManager.T("Lng.BrowserExtensions.RiskLow", "Low")
     };
 
     public string RiskBadgeVariant => RiskLevel switch
@@ -66,12 +65,12 @@ public sealed class BrowserExtensionEntry : ObservableObject
         _ => "Success"
     };
 
-    public string StatusText => IsEnabled ? LanguageManager.T("BrowserExtensions_StatusEnabled", "Enabled") : LanguageManager.T("BrowserExtensions_StatusDisabled", "Disabled");
+    public string StatusText => IsEnabled ? LanguageManager.T("Lng.BrowserExtensions.StatusEnabled", "Enabled") : LanguageManager.T("Lng.BrowserExtensions.StatusDisabled", "Disabled");
     public string StatusBadgeVariant => IsEnabled ? "Success" : "Neutral";
-    public string SourceText => IsUnpacked ? LanguageManager.T("BrowserExtensions_SourceUnpacked", "Unpacked / developer") : BrowserName;
+    public string SourceText => IsUnpacked ? LanguageManager.T("Lng.BrowserExtensions.SourceUnpacked", "Unpacked / developer") : BrowserName;
     public string PermissionSummary => Permissions.Count == 0 && HostPermissions.Count == 0
-        ? LanguageManager.T("BrowserExtensions_NoPermissions", "No declared permissions found")
-        : string.Format(LanguageManager.T("BrowserExtensions_PermissionSummary", "{0} API · {1} host"), Permissions.Count, HostPermissions.Count);
-    public string RiskSignalSummary => RiskSignals.Count == 0 ? LanguageManager.T("BrowserExtensions_NoRiskSignals", "No elevated permission signals") : string.Join(" · ", RiskSignals.Take(4));
+        ? LanguageManager.T("Lng.BrowserExtensions.NoPermissions", "No declared permissions found")
+        : string.Format(LanguageManager.T("Lng.BrowserExtensions.PermissionSummary", "{0} API · {1} host"), Permissions.Count, HostPermissions.Count);
+    public string RiskSignalSummary => RiskSignals.Count == 0 ? LanguageManager.T("Lng.BrowserExtensions.NoRiskSignals", "No elevated permission signals") : string.Join(" · ", RiskSignals.Take(4));
     public string Summary => string.Join(" · ", new[] { BrowserName, ProfileName, Version.Length > 0 ? "v" + Version : string.Empty }.Where(s => !string.IsNullOrWhiteSpace(s)));
 }

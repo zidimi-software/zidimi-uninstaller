@@ -2,22 +2,23 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Threading;
-using zidimi_uninstaller.Controls;
-using zidimi_uninstaller.Models;
-using zidimi_uninstaller.Services;
+using Zidimi.Uninstaller.Models;
+using Zidimi.Uninstaller.Infrastructure.Formatting;
+using Zidimi.Uninstaller.Services.Abstractions;
+using Zidimi.Uninstaller.Infrastructure.Notifications;
 
-namespace zidimi_uninstaller.ViewModels;
+namespace Zidimi.Uninstaller.ViewModels;
 
 public sealed class InstallMonitorViewModel : ObservableObject, IDisposable
 {
-    private readonly InstallMonitorService _monitor = new();
+    private readonly IInstallMonitorService _installMonitorService;
+    private readonly ISettingsStore _settingsStore;
     private readonly ListCollectionView _logsView;
     private readonly DispatcherTimer _statusTimer;
     private string _searchText = string.Empty;
@@ -139,8 +140,8 @@ public sealed class InstallMonitorViewModel : ObservableObject, IDisposable
     }
 
     public string CaptureStateText => IsMonitoring
-        ? LanguageManager.T("InstallMonitor_StateRecording", "Recording")
-        : LanguageManager.T("InstallMonitor_StateIdle", "Idle");
+        ? LanguageManager.T("Lng.InstallMonitor.StateRecording", "Recording")
+        : LanguageManager.T("Lng.InstallMonitor.StateIdle", "Idle");
 
     public int TotalLogCount => Logs.Count;
     public int VisibleLogCount => _logsView.Cast<object>().Count();
@@ -149,7 +150,7 @@ public sealed class InstallMonitorViewModel : ObservableObject, IDisposable
 
     public AsyncRelayCommand StartManualCaptureCommand { get; }
     public AsyncRelayCommand FinishCaptureCommand { get; }
-    public RelayCommand CancelCaptureCommand { get; }
+    public AsyncRelayCommand CancelCaptureCommand { get; }
     public RelayCommand RefreshLogsCommand { get; }
     public AsyncRelayCommand DeleteSelectedLogCommand { get; }
     public RelayCommand OpenLogFolderCommand { get; }
@@ -159,8 +160,10 @@ public sealed class InstallMonitorViewModel : ObservableObject, IDisposable
     public event Action<ApplicationEntry>? ScanLeftoversRequested;
     public event Action? RollbackCompleted;
 
-    public InstallMonitorViewModel()
+    public InstallMonitorViewModel(IInstallMonitorService installMonitorService, ISettingsStore settingsStore)
     {
+        _installMonitorService = installMonitorService;
+        _settingsStore = settingsStore;
         _logsView = new ListCollectionView(Logs) { Filter = FilterLog };
         _statusTimer = new DispatcherTimer(DispatcherPriority.Background)
         {
@@ -170,7 +173,7 @@ public sealed class InstallMonitorViewModel : ObservableObject, IDisposable
 
         StartManualCaptureCommand = new AsyncRelayCommand(async _ => await StartManualCaptureAsync(), _ => IsIdle);
         FinishCaptureCommand = new AsyncRelayCommand(async _ => await FinishCaptureAsync(), _ => CanFinishCapture);
-        CancelCaptureCommand = new RelayCommand(_ => CancelCapture(), _ => CanCancelCapture);
+        CancelCaptureCommand = new AsyncRelayCommand(async _ => await CancelCaptureAsync(), _ => CanCancelCapture);
         RefreshLogsCommand = new RelayCommand(_ => LoadLogs());
         DeleteSelectedLogCommand = new AsyncRelayCommand(async _ => await DeleteSelectedLogAsync(), _ => SelectedLog != null);
         OpenLogFolderCommand = new RelayCommand(_ => OpenLogFolder());
@@ -188,8 +191,8 @@ public sealed class InstallMonitorViewModel : ObservableObject, IDisposable
         if (string.IsNullOrWhiteSpace(installerPath) || !File.Exists(installerPath))
         {
             AppServices.Toast.Show(
-                LanguageManager.T("InstallMonitor_InvalidInstaller", "The selected installer file does not exist."),
-                ZToastType.Error);
+                LanguageManager.T("Lng.InstallMonitor.InvalidInstaller", "The selected installer file does not exist."),
+                NotificationKind.Error);
             return;
         }
 
@@ -198,27 +201,27 @@ public sealed class InstallMonitorViewModel : ObservableObject, IDisposable
             && !extension.Equals(".msi", StringComparison.OrdinalIgnoreCase))
         {
             AppServices.Toast.Show(
-                LanguageManager.T("InstallMonitor_UnsupportedInstaller", "Install Monitor currently supports .exe and .msi installers."),
-                ZToastType.Warning);
+                LanguageManager.T("Lng.InstallMonitor.UnsupportedInstaller", "Install Monitor currently supports .exe and .msi installers."),
+                NotificationKind.Warning);
             return;
         }
 
         IsPreparing = true;
         try
         {
-            StatusText = LanguageManager.T("InstallMonitor_PreparingSnapshot", "Capturing the pre-install snapshot…");
-            await _monitor.BeginAsync(installerPath);
+            StatusText = LanguageManager.T("Lng.InstallMonitor.PreparingSnapshot", "Capturing the pre-install snapshot…");
+            await _installMonitorService.BeginAsync(installerPath);
             ActivateMonitoringState(installerPath);
-            _monitor.LaunchInstaller(installerPath);
-            StatusText = LanguageManager.T("InstallMonitor_RunningInstaller", "Installer launched. Complete the setup, then click Finish Capture.");
+            _installMonitorService.LaunchInstaller(installerPath);
+            StatusText = LanguageManager.T("Lng.InstallMonitor.RunningInstaller", "Installer launched. Complete the setup, then click Finish Capture.");
         }
         catch (Exception ex)
         {
-            _monitor.Cancel();
+            await _installMonitorService.CancelAsync();
             DeactivateMonitoringState();
             AppServices.Toast.Show(
-                string.Format(LanguageManager.T("InstallMonitor_StartFailed", "Could not start Install Monitor: {0}"), ex.Message),
-                ZToastType.Error);
+                string.Format(LanguageManager.T("Lng.InstallMonitor.StartFailed", "Could not start Install Monitor: {0}"), ex.Message),
+                NotificationKind.Error);
         }
         finally
         {
@@ -232,18 +235,18 @@ public sealed class InstallMonitorViewModel : ObservableObject, IDisposable
         IsPreparing = true;
         try
         {
-            StatusText = LanguageManager.T("InstallMonitor_PreparingSnapshot", "Capturing the pre-install snapshot…");
-            await _monitor.BeginAsync();
+            StatusText = LanguageManager.T("Lng.InstallMonitor.PreparingSnapshot", "Capturing the pre-install snapshot…");
+            await _installMonitorService.BeginAsync();
             ActivateMonitoringState(string.Empty);
-            StatusText = LanguageManager.T("InstallMonitor_ManualActive", "Manual capture is active. Run the installer, then click Finish Capture.");
+            StatusText = LanguageManager.T("Lng.InstallMonitor.ManualActive", "Manual capture is active. Run the installer, then click Finish Capture.");
         }
         catch (Exception ex)
         {
-            _monitor.Cancel();
+            await _installMonitorService.CancelAsync();
             DeactivateMonitoringState();
             AppServices.Toast.Show(
-                string.Format(LanguageManager.T("InstallMonitor_StartFailed", "Could not start Install Monitor: {0}"), ex.Message),
-                ZToastType.Error);
+                string.Format(LanguageManager.T("Lng.InstallMonitor.StartFailed", "Could not start Install Monitor: {0}"), ex.Message),
+                NotificationKind.Error);
         }
         finally
         {
@@ -257,16 +260,16 @@ public sealed class InstallMonitorViewModel : ObservableObject, IDisposable
         IsPreparing = true;
         try
         {
-            StatusText = LanguageManager.T("InstallMonitor_Finalizing", "Comparing before/after snapshots and building the installation log…");
-            var logs = await _monitor.FinishAsync();
+            StatusText = LanguageManager.T("Lng.InstallMonitor.Finalizing", "Comparing before/after snapshots and building the installation log…");
+            var logs = await _installMonitorService.FinishAsync();
             DeactivateMonitoringState();
             LoadLogs();
 
             if (logs.Count == 0)
             {
                 AppServices.Toast.Show(
-                    LanguageManager.T("InstallMonitor_NoLog", "Capture finished, but no installation changes were resolved."),
-                    ZToastType.Warning);
+                    LanguageManager.T("Lng.InstallMonitor.NoLog", "Capture finished, but no installation changes were resolved."),
+                    NotificationKind.Warning);
                 return;
             }
 
@@ -274,18 +277,18 @@ public sealed class InstallMonitorViewModel : ObservableObject, IDisposable
             var resolvedCount = logs.Count(log => log.ResolvedApplication);
             AppServices.Toast.Show(
                 string.Format(
-                    LanguageManager.T("InstallMonitor_CaptureSaved", "Capture saved: {0} logged program(s), {1} resolved."),
+                    LanguageManager.T("Lng.InstallMonitor.CaptureSaved", "Capture saved: {0} logged program(s), {1} resolved."),
                     logs.Count,
                     resolvedCount),
-                ZToastType.Success);
+                NotificationKind.Success);
             SetIdleStatus();
         }
         catch (Exception ex)
         {
             DeactivateMonitoringState();
             AppServices.Toast.Show(
-                string.Format(LanguageManager.T("InstallMonitor_FinishFailed", "Could not finalize the capture: {0}"), ex.Message),
-                ZToastType.Error);
+                string.Format(LanguageManager.T("Lng.InstallMonitor.FinishFailed", "Could not finalize the capture: {0}"), ex.Message),
+                NotificationKind.Error);
         }
         finally
         {
@@ -293,26 +296,22 @@ public sealed class InstallMonitorViewModel : ObservableObject, IDisposable
         }
     }
 
-    private void CancelCapture()
+    private async Task CancelCaptureAsync()
     {
-        _monitor.Cancel();
+        await _installMonitorService.CancelAsync();
         DeactivateMonitoringState();
         SetIdleStatus();
         AppServices.Toast.Show(
-            LanguageManager.T("InstallMonitor_Cancelled", "Installation capture cancelled. No log was saved."),
-            ZToastType.Info);
+            LanguageManager.T("Lng.InstallMonitor.Cancelled", "Installation capture cancelled. No log was saved."),
+            NotificationKind.Info);
     }
 
     public void LoadLogs()
     {
         var selectedId = SelectedLog?.Id;
         Logs.Clear();
-        var installedApps = RegistryService.GetInstalledApplications();
-        foreach (var log in InstallLogService.LoadAll())
-        {
-            log.IsCurrentlyInstalled = InstallLogService.MatchesInstalledApplication(log, installedApps);
+        foreach (var log in _installMonitorService.LoadLogs())
             Logs.Add(log);
-        }
 
         _logsView.Refresh();
         SelectedLog = !string.IsNullOrWhiteSpace(selectedId)
@@ -327,19 +326,19 @@ public sealed class InstallMonitorViewModel : ObservableObject, IDisposable
         if (selected == null) return;
 
         var ok = await AppServices.Dialog.ConfirmAsync(
-            LanguageManager.T("InstallMonitor_DeleteTitle", "Delete Install Log"),
+            LanguageManager.T("Lng.InstallMonitor.DeleteTitle", "Delete Install Log"),
             string.Format(
-                LanguageManager.T("InstallMonitor_DeleteMessage", "Delete the installation log for \"{0}\"? This does not uninstall the program."),
+                LanguageManager.T("Lng.InstallMonitor.DeleteMessage", "Delete the installation log for \"{0}\"? This does not uninstall the program."),
                 selected.ApplicationName),
-            LanguageManager.T("InstallMonitor_Delete", "Delete"),
-            LanguageManager.T("Dialogs_CancelBtn", "Cancel"));
+            LanguageManager.T("Lng.InstallMonitor.Delete", "Delete"),
+            LanguageManager.T("Lng.Dialogs.CancelBtn", "Cancel"));
         if (!ok) return;
 
-        if (!InstallLogService.Delete(selected.Id))
+        if (!_installMonitorService.DeleteLog(selected.Id))
         {
             AppServices.Toast.Show(
-                LanguageManager.T("InstallMonitor_DeleteFailed", "The installation log could not be deleted."),
-                ZToastType.Error);
+                LanguageManager.T("Lng.InstallMonitor.DeleteFailed", "The installation log could not be deleted."),
+                NotificationKind.Error);
             return;
         }
 
@@ -348,17 +347,7 @@ public sealed class InstallMonitorViewModel : ObservableObject, IDisposable
 
     private void OpenLogFolder()
     {
-        try
-        {
-            Directory.CreateDirectory(InstallLogService.LogsDirectory);
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = "explorer.exe",
-                Arguments = $"\"{InstallLogService.LogsDirectory}\"",
-                UseShellExecute = true
-            });
-        }
-        catch { }
+        _installMonitorService.OpenLogFolder();
     }
 
     private void ScanSelectedLog()
@@ -371,73 +360,70 @@ public sealed class InstallMonitorViewModel : ObservableObject, IDisposable
     {
         var selected = SelectedLog;
         if (selected == null || !CanRollbackSelectedLog) return;
-        if (!AppSettings.Instance.EnableRecoveryVault)
+        if (!_settingsStore.EnableRecoveryVault)
         {
             AppServices.Toast.Show(
-                LanguageManager.T("InstallMonitor_RollbackNeedsVault", "Enable Recovery Vault in Settings before rolling back a logged installation."),
-                ZToastType.Warning);
+                LanguageManager.T("Lng.RecoveryVaultV2.InstallMonitor_RollbackNeedsVault", "Enable Recovery Vault in Settings before rolling back a logged installation."),
+                NotificationKind.Warning);
             return;
         }
 
         var ok = await AppServices.Dialog.ConfirmAsync(
-            LanguageManager.T("InstallMonitor_RollbackTitle", "Rollback logged installation"),
+            LanguageManager.T("Lng.RecoveryVaultV2.InstallMonitor_RollbackTitle", "Rollback logged installation"),
             string.Format(
-                LanguageManager.T("InstallMonitor_RollbackMessage", "Rollback the high-confidence artifacts created by \"{0}\"? Recovery Vault will protect every item first. Artifacts recorded only as Modified are left untouched because older logs do not contain their complete before-image."),
+                LanguageManager.T("Lng.RecoveryVaultV2.InstallMonitor_RollbackMessage", "Rollback the high-confidence artifacts created by \"{0}\"? Recovery Vault will protect every item first. Artifacts recorded only as Modified are left untouched because older logs do not contain their complete before-image."),
                 selected.ApplicationName),
-            LanguageManager.T("InstallMonitor_Rollback", "Rollback"),
-            LanguageManager.T("Dialogs_CancelBtn", "Cancel"));
+            LanguageManager.T("Lng.RecoveryVaultV2.InstallMonitor_Rollback", "Rollback"),
+            LanguageManager.T("Lng.Dialogs.CancelBtn", "Cancel"));
         if (!ok) return;
 
         IsRollingBack = true;
-        StatusText = LanguageManager.T("InstallMonitor_RollbackPreparing", "Preparing transactional installation rollback…");
+        StatusText = LanguageManager.T("Lng.RecoveryVaultV2.InstallMonitor_RollbackPreparing", "Preparing transactional installation rollback…");
         try
         {
-            var candidates = await Task.Run(() => InstallLogService.BuildRollbackCandidates(selected));
+            var candidates = await _installMonitorService.BuildRollbackCandidatesAsync(selected);
             if (candidates.Count == 0)
             {
                 AppServices.Toast.Show(
-                    LanguageManager.T("InstallMonitor_RollbackNothing", "No currently existing high-confidence created artifacts are available to roll back."),
-                    ZToastType.Warning);
+                    LanguageManager.T("Lng.RecoveryVaultV2.InstallMonitor_RollbackNothing", "No currently existing high-confidence created artifacts are available to roll back."),
+                    NotificationKind.Warning);
                 return;
             }
 
-            if (AppSettings.Instance.AutoKillProcesses)
+            if (_settingsStore.AutoKillProcesses)
             {
                 try
                 {
-                    var processes = ProcessHunterService.FindRunningProcesses(selected.ToApplicationEntry());
-                    if (processes.Count > 0)
-                        ProcessHunterService.TerminateProcesses(processes);
+                    await _installMonitorService.CloseRunningProcessesAsync(selected.ToApplicationEntry());
                 }
                 catch { }
             }
 
             StatusText = string.Format(
-                LanguageManager.T("InstallMonitor_RollbackRunning", "Rolling back {0} protected artifact(s)…"),
+                LanguageManager.T("Lng.RecoveryVaultV2.InstallMonitor_RollbackRunning", "Rolling back {0} protected artifact(s)…"),
                 candidates.Count);
 
-            var cleanup = await Task.Run(() => DeepCleanService.CleanLeftovers(
+            var cleanup = await _installMonitorService.RollbackAsync(
                 candidates,
-                AppSettings.Instance.SendToRecycleBin,
-                string.Format(LanguageManager.T("RecoveryVault_InstallRollbackTitle", "Installation rollback · {0}"), selected.ApplicationName),
+                _settingsStore.SendToRecycleBin,
+                string.Format(LanguageManager.T("Lng.RecoveryVaultV2.RecoveryVault_InstallRollbackTitle", "Installation rollback · {0}"), selected.ApplicationName),
                 selected.ApplicationName,
-                createRecoveryPoint: true,
-                operation: "InstallRollback"));
+                _settingsStore.EnableRecoveryVault);
 
             LoadLogs();
             AppServices.Toast.Show(
                 string.Format(
-                    LanguageManager.T("InstallMonitor_RollbackSuccess", "Rollback removed {0} created artifact(s); {1} was protected in Recovery Vault."),
+                    LanguageManager.T("Lng.RecoveryVaultV2.InstallMonitor_RollbackSuccess", "Rollback removed {0} created artifact(s); {1} was protected in Recovery Vault."),
                     cleanup.DeletedCount,
-                    ProcessTools.FormatBytes(cleanup.FreedBytes)),
-                cleanup.DeletedCount > 0 ? ZToastType.Success : ZToastType.Warning);
+                    ByteSizeFormatter.Format(cleanup.FreedBytes)),
+                cleanup.DeletedCount > 0 ? NotificationKind.Success : NotificationKind.Warning);
             RollbackCompleted?.Invoke();
         }
         catch (Exception ex)
         {
             AppServices.Toast.Show(
-                string.Format(LanguageManager.T("InstallMonitor_RollbackFailed", "Installation rollback failed: {0}"), ex.Message),
-                ZToastType.Error);
+                string.Format(LanguageManager.T("Lng.RecoveryVaultV2.InstallMonitor_RollbackFailed", "Installation rollback failed: {0}"), ex.Message),
+                NotificationKind.Error);
         }
         finally
         {
@@ -458,7 +444,7 @@ public sealed class InstallMonitorViewModel : ObservableObject, IDisposable
     private void DeactivateMonitoringState()
     {
         _statusTimer.Stop();
-        ObservedChangeCount = _monitor.ObservedChangeCount;
+        ObservedChangeCount = _installMonitorService.ObservedChangeCount;
         IsMonitoring = false;
         InstallerPath = string.Empty;
         StartedAtText = string.Empty;
@@ -466,9 +452,9 @@ public sealed class InstallMonitorViewModel : ObservableObject, IDisposable
 
     private void OnStatusTimerTick(object? sender, EventArgs e)
     {
-        ObservedChangeCount = _monitor.ObservedChangeCount;
-        if (_monitor.WatcherOverflowed)
-            StatusText = LanguageManager.T("InstallMonitor_OverflowWarning", "Recording is active, but some file-system events were dropped. Finish the capture for snapshot-based results.");
+        ObservedChangeCount = _installMonitorService.ObservedChangeCount;
+        if (_installMonitorService.WatcherOverflowed)
+            StatusText = LanguageManager.T("Lng.InstallMonitor.OverflowWarning", "Recording is active, but some file-system events were dropped. Finish the capture for snapshot-based results.");
     }
 
     private bool FilterLog(object item)
@@ -484,7 +470,7 @@ public sealed class InstallMonitorViewModel : ObservableObject, IDisposable
     }
 
     private void SetIdleStatus()
-        => StatusText = LanguageManager.T("InstallMonitor_IdleHint", "Choose an installer or start a manual capture. Zidimi only records while a capture is active.");
+        => StatusText = LanguageManager.T("Lng.InstallMonitor.IdleHint", "Choose an installer or start a manual capture. Zidimi only records while a capture is active.");
 
     private void NotifyStats()
     {
@@ -508,7 +494,7 @@ public sealed class InstallMonitorViewModel : ObservableObject, IDisposable
         LanguageManager.Instance.LanguageChanged -= OnLanguageChanged;
         _statusTimer.Stop();
         _statusTimer.Tick -= OnStatusTimerTick;
-        _monitor.Dispose();
+        _installMonitorService.Dispose();
         GC.SuppressFinalize(this);
     }
 }

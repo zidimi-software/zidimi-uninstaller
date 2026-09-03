@@ -1,6 +1,6 @@
-using zidimi_uninstaller.ViewModels;
+using Zidimi.Uninstaller.ViewModels;
 
-namespace zidimi_uninstaller.Models;
+namespace Zidimi.Uninstaller.Models;
 
 public enum PackageManagerKind
 {

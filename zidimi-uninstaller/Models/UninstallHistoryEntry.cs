@@ -1,6 +1,6 @@
-using zidimi_uninstaller.Services;
+using Zidimi.Uninstaller.Infrastructure.Formatting;
 
-namespace zidimi_uninstaller.Models;
+namespace Zidimi.Uninstaller.Models;
 
 public enum UninstallOutcome
 {
@@ -45,9 +45,9 @@ public class UninstallHistoryEntry
 
     public string OutcomeText => Outcome switch
     {
-        UninstallOutcome.Success => LanguageManager.T("History_OutcomeSuccess", "Completed"),
-        UninstallOutcome.NotConfirmed => LanguageManager.T("History_OutcomeNotConfirmed", "Not confirmed"),
-        _ => LanguageManager.T("History_OutcomeFailed", "Failed")
+        UninstallOutcome.Success => LanguageManager.T("Lng.History.OutcomeSuccess", "Completed"),
+        UninstallOutcome.NotConfirmed => LanguageManager.T("Lng.History.OutcomeNotConfirmed", "Not confirmed"),
+        _ => LanguageManager.T("Lng.History.OutcomeFailed", "Failed")
     };
 
     public string OutcomeVariant => Outcome switch
@@ -58,8 +58,8 @@ public class UninstallHistoryEntry
     };
 
     public string CleanupText => RemovedLeftovers > 0 || FreedBytes > 0
-        ? string.Format(LanguageManager.T("History_CleanupSummary", "{0} leftovers · {1} freed"), RemovedLeftovers, ProcessTools.FormatBytes(FreedBytes))
-        : LanguageManager.T("History_NoCleanup", "No automatic cleanup");
+        ? string.Format(LanguageManager.T("Lng.History.CleanupSummary", "{0} leftovers · {1} freed"), RemovedLeftovers, ByteSizeFormatter.Format(FreedBytes))
+        : LanguageManager.T("Lng.History.NoCleanup", "No automatic cleanup");
 
     public ApplicationEntry ToApplicationEntry() => new()
     {

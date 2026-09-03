@@ -4,14 +4,15 @@ using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Data;
-using zidimi_uninstaller.Controls;
-using zidimi_uninstaller.Models;
-using zidimi_uninstaller.Services;
+using Zidimi.Uninstaller.Models;
+using Zidimi.Uninstaller.Services.Abstractions;
+using Zidimi.Uninstaller.Infrastructure.Notifications;
 
-namespace zidimi_uninstaller.ViewModels;
+namespace Zidimi.Uninstaller.ViewModels;
 
 public sealed class BrowserExtensionsViewModel : ObservableObject
 {
+    private readonly IBrowserExtensionsService _browserExtensionsService;
     private readonly ListCollectionView _itemsView;
     private string _searchText = string.Empty;
     private string _activeFilter = "All";
@@ -94,34 +95,35 @@ public sealed class BrowserExtensionsViewModel : ObservableObject
     public RelayCommand OpenManagerCommand { get; }
     public RelayCommand OpenFolderCommand { get; }
 
-    public BrowserExtensionsViewModel()
+    public BrowserExtensionsViewModel(IBrowserExtensionsService browserExtensionsService)
     {
+        _browserExtensionsService = browserExtensionsService;
         _itemsView = new ListCollectionView(Extensions) { Filter = FilterItem };
         RescanCommand = new AsyncRelayCommand(async _ => await LoadAsync());
         FilterCommand = new RelayCommand(p => ActiveFilter = p as string ?? "All");
-        OpenManagerCommand = new RelayCommand(p => BrowserExtensionService.OpenManagementPage(p as BrowserExtensionEntry ?? SelectedExtension));
-        OpenFolderCommand = new RelayCommand(p => BrowserExtensionService.OpenExtensionFolder(p as BrowserExtensionEntry ?? SelectedExtension));
+        OpenManagerCommand = new RelayCommand(p => _browserExtensionsService.OpenManagementPage(p as BrowserExtensionEntry ?? SelectedExtension));
+        OpenFolderCommand = new RelayCommand(p => _browserExtensionsService.OpenExtensionFolder(p as BrowserExtensionEntry ?? SelectedExtension));
     }
 
     public async Task LoadAsync()
     {
         IsLoading = true;
-        StatusText = LanguageManager.T("BrowserExtensions_Scanning", "Scanning browser profiles and extension manifests…");
+        StatusText = LanguageManager.T("Lng.BrowserExtensions.Scanning", "Scanning browser profiles and extension manifests…");
         try
         {
-            var results = await Task.Run(BrowserExtensionService.ScanAll);
+            var results = await _browserExtensionsService.ScanAllAsync();
             Extensions.Clear();
             foreach (var extension in results)
                 Extensions.Add(extension);
 
             StatusText = string.Format(
-                LanguageManager.T("BrowserExtensions_ScanComplete", "Found {0} extensions across detected browser profiles."),
+                LanguageManager.T("Lng.BrowserExtensions.ScanComplete", "Found {0} extensions across detected browser profiles."),
                 Extensions.Count);
         }
         catch (Exception ex)
         {
-            StatusText = string.Format(LanguageManager.T("BrowserExtensions_ScanFailed", "Extension scan failed: {0}"), ex.Message);
-            AppServices.Toast.Show(StatusText, ZToastType.Error);
+            StatusText = string.Format(LanguageManager.T("Lng.BrowserExtensions.ScanFailed", "Extension scan failed: {0}"), ex.Message);
+            AppServices.Toast.Show(StatusText, NotificationKind.Error);
         }
         finally
         {

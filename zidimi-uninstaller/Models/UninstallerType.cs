@@ -1,8 +1,9 @@
-namespace zidimi_uninstaller.Models;
+namespace Zidimi.Uninstaller.Models;
 public enum UninstallerType
 {
     Unknown = 0,
     Msiexec,
+    WixBurn,
     InnoSetup,
     Steam,
     Nsis,
@@ -22,6 +23,7 @@ public static class UninstallerTypeExtensions
     public static string GetDisplayName(this UninstallerType type) => type switch
     {
         UninstallerType.Msiexec => "Windows Installer (MSI)",
+        UninstallerType.WixBurn => "WiX Burn",
         UninstallerType.InnoSetup => "Inno Setup",
         UninstallerType.Steam => "Steam",
         UninstallerType.Nsis => "NSIS",

@@ -1,7 +1,6 @@
 using System.Windows;
-using zidimi_uninstaller.Services;
 
-namespace zidimi_uninstaller
+namespace Zidimi.Uninstaller
 {
     public partial class App : Application
     {

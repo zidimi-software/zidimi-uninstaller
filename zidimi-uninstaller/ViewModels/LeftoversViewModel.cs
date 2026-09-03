@@ -1,19 +1,21 @@
 using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Data;
-using zidimi_uninstaller.Controls;
-using zidimi_uninstaller.Models;
-using zidimi_uninstaller.Services;
+using Zidimi.Uninstaller.Models;
+using Zidimi.Uninstaller.Infrastructure.Formatting;
+using Zidimi.Uninstaller.Services.Abstractions;
+using Zidimi.Uninstaller.Infrastructure.Notifications;
 
-namespace zidimi_uninstaller.ViewModels;
+namespace Zidimi.Uninstaller.ViewModels;
 
 public class LeftoversViewModel : ObservableObject
 {
+    private readonly ILeftoversService _leftoversService;
+    private readonly ISettingsStore _settingsStore;
     public ObservableCollection<LeftoverItem> Items { get; } = new();
     private readonly ICollectionView _itemsView;
     public ICollectionView ItemsView => _itemsView;
@@ -108,7 +110,7 @@ public class LeftoversViewModel : ObservableObject
     public int TotalCount => Items.Count;
     public int SelectedCount => Items.Count(i => i.IsSelected);
     public long TotalSizeInBytes => Items.Where(i => i.IsSelected).Sum(i => i.SizeInBytes);
-    public string FormattedTotalSize => ProcessTools.FormatBytes(TotalSizeInBytes);
+    public string FormattedTotalSize => ByteSizeFormatter.Format(TotalSizeInBytes);
 
     public int FolderCount => Items.Count(i => i.Type == LeftoverType.Directory || i.Type == LeftoverType.File);
     public int RegistryCount => Items.Count(i => i.Type == LeftoverType.RegistryKey || i.Type == LeftoverType.RegistryValue);
@@ -121,8 +123,8 @@ public class LeftoversViewModel : ObservableObject
     public bool ShowEmptyState => !IsScanning && Items.Count == 0;
     public bool ShowNoResults => !IsScanning && Items.Count > 0 && _itemsView.Cast<object>().Count() == 0;
 
-    public string TotalBadgeText => string.Format(LanguageManager.T("Leftovers_TotalBadge", "{0} traces found"), TotalCount);
-    public string SelectedBadgeText => string.Format(LanguageManager.T("Leftovers_SelectedBadge", "{0} selected ({1})"), SelectedCount, FormattedTotalSize);
+    public string TotalBadgeText => string.Format(LanguageManager.T("Lng.Leftovers.TotalBadge", "{0} traces found"), TotalCount);
+    public string SelectedBadgeText => string.Format(LanguageManager.T("Lng.Leftovers.SelectedBadge", "{0} selected ({1})"), SelectedCount, FormattedTotalSize);
 
     public AsyncRelayCommand ScanCommand { get; }
     public AsyncRelayCommand CleanCommand { get; }
@@ -132,8 +134,10 @@ public class LeftoversViewModel : ObservableObject
     public RelayCommand FilterCommand { get; }
     public RelayCommand OpenItemCommand { get; }
 
-    public LeftoversViewModel()
+    public LeftoversViewModel(ILeftoversService leftoversService, ISettingsStore settingsStore)
     {
+        _leftoversService = leftoversService;
+        _settingsStore = settingsStore;
         _itemsView = new ListCollectionView(Items) { Filter = FilterItem };
 
         ScanCommand = new AsyncRelayCommand(async _ => await ScanAsync());
@@ -148,14 +152,14 @@ public class LeftoversViewModel : ObservableObject
     public async Task ScanAsync()
     {
         IsScanning = true;
-        StatusText = LanguageManager.T("Leftovers_ScanningStatus", "Scanning system for orphaned traces and leftovers…");
+        StatusText = LanguageManager.T("Lng.Leftovers.ScanningStatus", "Scanning system for orphaned traces and leftovers…");
         Items.Clear();
         UpdateStats();
 
         try
         {
             var progress = new Progress<string>(msg => StatusText = msg);
-            var results = await Task.Run(() => DeepCleanService.ScanSystemOrphanedLeftovers(progress));
+            var results = await _leftoversService.ScanSystemOrphanedLeftoversAsync(progress);
 
             foreach (var item in results)
             {
@@ -167,11 +171,11 @@ public class LeftoversViewModel : ObservableObject
                 Items.Add(item);
             }
 
-            StatusText = string.Format(LanguageManager.T("Leftovers_ScanComplete", "Scan complete. Found {0} orphaned traces ({1})."), TotalCount, FormattedTotalSize);
+            StatusText = string.Format(LanguageManager.T("Lng.Leftovers.ScanComplete", "Scan complete. Found {0} orphaned traces ({1})."), TotalCount, FormattedTotalSize);
         }
         catch (Exception ex)
         {
-            StatusText = string.Format(LanguageManager.T("Leftovers_ScanError", "Error during scan: {0}"), ex.Message);
+            StatusText = string.Format(LanguageManager.T("Lng.Leftovers.ScanError", "Error during scan: {0}"), ex.Message);
         }
         finally
         {
@@ -185,39 +189,40 @@ public class LeftoversViewModel : ObservableObject
         var selected = Items.Where(i => i.IsSelected).ToList();
         if (selected.Count == 0) return;
 
-        var title = LanguageManager.T("Leftovers_ConfirmCleanTitle", "Clean Orphaned Traces");
-        var msg = string.Format(LanguageManager.T("Leftovers_ConfirmCleanMsg", "Are you sure you want to clean {0} selected orphaned traces ({1})?"), selected.Count, FormattedTotalSize);
-        var btn = LanguageManager.T("Leftovers_CleanBtn", "Clean Traces");
+        var title = LanguageManager.T("Lng.Leftovers.ConfirmCleanTitle", "Clean Orphaned Traces");
+        var msg = string.Format(LanguageManager.T("Lng.Leftovers.ConfirmCleanMsg", "Are you sure you want to clean {0} selected orphaned traces ({1})?"), selected.Count, FormattedTotalSize);
+        var btn = LanguageManager.T("Lng.Leftovers.CleanBtn", "Clean Traces");
 
         var ok = await AppServices.Dialog.ConfirmAsync(title, msg, btn);
         if (!ok) return;
 
         IsCleaning = true;
-        StatusText = LanguageManager.T("Leftovers_CleaningStatus", "Cleaning selected traces…");
+        StatusText = LanguageManager.T("Lng.Leftovers.CleaningStatus", "Cleaning selected traces…");
 
         try
         {
-            var (deleted, freed, deletedItems) = await Task.Run(() =>
-                DeepCleanService.CleanLeftovers(
-                    selected,
-                    AppSettings.Instance.SendToRecycleBin,
-                    LanguageManager.T("RecoveryVault_TraceCleanupTitle", "Trace Cleaner cleanup"),
-                    string.Empty,
-                    createRecoveryPoint: true,
-                    operation: "TraceCleaner"));
+            var cleanup = await _leftoversService.CleanLeftoversAsync(
+                selected,
+                _settingsStore.SendToRecycleBin,
+                LanguageManager.T("Lng.RecoveryVaultV2.RecoveryVault_TraceCleanupTitle", "Trace Cleaner cleanup"),
+                string.Empty,
+                _settingsStore.EnableRecoveryVault);
+            var deleted = cleanup.DeletedCount;
+            var freed = cleanup.FreedBytes;
+            var deletedItems = cleanup.DeletedItems;
 
             foreach (var item in deletedItems)
                 Items.Remove(item);
 
             AppServices.Toast.Show(
-                string.Format(LanguageManager.T("Leftovers_CleanSuccess", "Cleaned {0} traces, freed {1}!"), deleted, ProcessTools.FormatBytes(freed)),
-                ZToastType.Success);
+                string.Format(LanguageManager.T("Lng.Leftovers.CleanSuccess", "Cleaned {0} traces, freed {1}!"), deleted, ByteSizeFormatter.Format(freed)),
+                NotificationKind.Success);
 
-            StatusText = string.Format(LanguageManager.T("Leftovers_CleanSummary", "Cleaned {0} items, freed {1}."), deleted, ProcessTools.FormatBytes(freed));
+            StatusText = string.Format(LanguageManager.T("Lng.Leftovers.CleanSummary", "Cleaned {0} items, freed {1}."), deleted, ByteSizeFormatter.Format(freed));
         }
         catch (Exception ex)
         {
-            AppServices.Toast.Show(string.Format(LanguageManager.T("Leftovers_CleanError", "Error cleaning traces: {0}"), ex.Message), ZToastType.Error);
+            AppServices.Toast.Show(string.Format(LanguageManager.T("Lng.Leftovers.CleanError", "Error cleaning traces: {0}"), ex.Message), NotificationKind.Error);
         }
         finally
         {
@@ -249,7 +254,7 @@ public class LeftoversViewModel : ObservableObject
             case LeftoverType.RegistryKey:
             case LeftoverType.RegistryValue:
             case LeftoverType.WindowsService:
-                StartupService.OpenRegistryKey(item.Path);
+                _leftoversService.OpenRegistryKey(item.Path);
                 break;
             case LeftoverType.ScheduledTask:
                 OpenWindowsManagementConsole("taskschd.msc");
@@ -262,21 +267,14 @@ public class LeftoversViewModel : ObservableObject
                 OpenWindowsManagementConsole("wf.msc");
                 break;
             default:
-                UninstallService.OpenInExplorer(item.Path);
+                _leftoversService.OpenInExplorer(item.Path);
                 break;
         }
     }
 
-    private static void OpenWindowsManagementConsole(string fileName)
+    private void OpenWindowsManagementConsole(string fileName)
     {
-        try
-        {
-            Process.Start(new ProcessStartInfo(fileName) { UseShellExecute = true });
-        }
-        catch
-        {
-            // Opening a management console is a convenience action only; scan/cleanup remains usable.
-        }
+        _leftoversService.OpenManagementConsole(fileName);
     }
 
     private bool FilterItem(object obj)

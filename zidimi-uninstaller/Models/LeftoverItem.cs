@@ -1,8 +1,8 @@
+using Zidimi.Uninstaller.Infrastructure.Formatting;
 using System;
-using zidimi_uninstaller.Services;
-using zidimi_uninstaller.ViewModels;
+using Zidimi.Uninstaller.ViewModels;
 
-namespace zidimi_uninstaller.Models;
+namespace Zidimi.Uninstaller.Models;
 
 public enum LeftoverType
 {
@@ -60,21 +60,21 @@ public class LeftoverItem : ObservableObject
         set => SetProperty(ref _isSelected, value);
     }
 
-    public string FormattedSize => SizeInBytes > 0 ? ProcessTools.FormatBytes(SizeInBytes) : string.Empty;
+    public string FormattedSize => SizeInBytes > 0 ? ByteSizeFormatter.Format(SizeInBytes) : string.Empty;
 
     public string TypeText => Type switch
     {
-        LeftoverType.Directory => LanguageManager.T("Leftover_TypeFolder", "Folder"),
-        LeftoverType.File => LanguageManager.T("Leftover_TypeFile", "File"),
-        LeftoverType.RegistryKey => LanguageManager.T("Leftover_TypeRegistry", "Registry Key"),
-        LeftoverType.RegistryValue => LanguageManager.T("Leftover_TypeRegistryValue", "Registry Value"),
-        LeftoverType.Shortcut => LanguageManager.T("Leftover_TypeShortcut", "Shortcut"),
-        LeftoverType.WindowsService => LanguageManager.T("Leftover_TypeService", "Service"),
-        LeftoverType.ScheduledTask => LanguageManager.T("Leftover_TypeScheduledTask", "Scheduled Task"),
-        LeftoverType.EnvironmentPath => LanguageManager.T("Leftover_TypePath", "PATH Entry"),
-        LeftoverType.EnvironmentVariable => LanguageManager.T("Leftover_TypeEnvironment", "Environment"),
-        LeftoverType.FirewallRule => LanguageManager.T("Leftover_TypeFirewall", "Firewall Rule"),
-        _ => LanguageManager.T("Leftover_TypeUnknown", "Unknown")
+        LeftoverType.Directory => LanguageManager.T("Lng.Leftover.TypeFolder", "Folder"),
+        LeftoverType.File => LanguageManager.T("Lng.Leftover.TypeFile", "File"),
+        LeftoverType.RegistryKey => LanguageManager.T("Lng.Leftover.TypeRegistry", "Registry Key"),
+        LeftoverType.RegistryValue => LanguageManager.T("Lng.Leftover.TypeRegistryValue", "Registry Value"),
+        LeftoverType.Shortcut => LanguageManager.T("Lng.Leftover.TypeShortcut", "Shortcut"),
+        LeftoverType.WindowsService => LanguageManager.T("Lng.Leftover.TypeService", "Service"),
+        LeftoverType.ScheduledTask => LanguageManager.T("Lng.Leftover.TypeScheduledTask", "Scheduled Task"),
+        LeftoverType.EnvironmentPath => LanguageManager.T("Lng.Leftover.TypePath", "PATH Entry"),
+        LeftoverType.EnvironmentVariable => LanguageManager.T("Lng.Leftover.TypeEnvironment", "Environment"),
+        LeftoverType.FirewallRule => LanguageManager.T("Lng.Leftover.TypeFirewall", "Firewall Rule"),
+        _ => LanguageManager.T("Lng.Leftover.TypeUnknown", "Unknown")
     };
 
     public string SafetyBadgeVariant => SafetyLevel switch
@@ -87,14 +87,14 @@ public class LeftoverItem : ObservableObject
 
     public string SafetyText => SafetyLevel switch
     {
-        LeftoverSafetyLevel.Safe => LanguageManager.T("Leftover_SafetySafe", "Safe to remove"),
-        LeftoverSafetyLevel.Review => LanguageManager.T("Leftover_SafetyReview", "Review recommended"),
-        LeftoverSafetyLevel.Warning => LanguageManager.T("Leftover_SafetyWarning", "Caution required"),
-        _ => LanguageManager.T("Leftover_SafetyUnknown", "Unknown")
+        LeftoverSafetyLevel.Safe => LanguageManager.T("Lng.Leftover.SafetySafe", "Safe to remove"),
+        LeftoverSafetyLevel.Review => LanguageManager.T("Lng.Leftover.SafetyReview", "Review recommended"),
+        LeftoverSafetyLevel.Warning => LanguageManager.T("Lng.Leftover.SafetyWarning", "Caution required"),
+        _ => LanguageManager.T("Lng.Leftover.SafetyUnknown", "Unknown")
     };
 
     public string ConfidenceText => string.Format(
-        LanguageManager.T("Leftover_Confidence", "{0}% confidence"),
+        LanguageManager.T("Lng.Leftover.Confidence", "{0}% confidence"),
         Math.Clamp(ConfidenceScore, 0, 100));
 
     public string ConfidenceBadgeVariant => ConfidenceScore switch

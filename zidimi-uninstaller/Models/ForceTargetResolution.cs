@@ -1,7 +1,6 @@
 using System.IO;
-using zidimi_uninstaller.Services;
 
-namespace zidimi_uninstaller.Models;
+namespace Zidimi.Uninstaller.Models;
 
 public enum ForceTargetSource
 {
@@ -53,13 +52,13 @@ public sealed class ForceTargetResolution
     public string Publisher => Application?.Publisher ?? string.Empty;
 
     public string ConfidenceText => IsRegisteredApplication
-        ? string.Format(LanguageManager.T("Apps_TargetConfidence", "{0}% app match"), Math.Clamp(ConfidenceScore, 0, 100))
-        : LanguageManager.T("Apps_TargetDirect", "Direct path target");
+        ? string.Format(LanguageManager.T("Lng.Apps.TargetConfidence", "{0}% app match"), Math.Clamp(ConfidenceScore, 0, 100))
+        : LanguageManager.T("Lng.Apps.TargetDirect", "Direct path target");
 
     public string SourceText => Source switch
     {
-        ForceTargetSource.HunterMode => LanguageManager.T("Apps_TargetSourceHunter", "Hunter Mode"),
-        _ => LanguageManager.T("Apps_TargetSourceDrop", "Drag & drop")
+        ForceTargetSource.HunterMode => LanguageManager.T("Lng.Apps.TargetSourceHunter", "Hunter Mode"),
+        _ => LanguageManager.T("Lng.Apps.TargetSourceDrop", "Drag & drop")
     };
 
     public string TargetTypeText
@@ -67,10 +66,10 @@ public sealed class ForceTargetResolution
         get
         {
             if (Directory.Exists(InputPath))
-                return LanguageManager.T("Apps_TargetFolder", "Folder");
+                return LanguageManager.T("Lng.Apps.TargetFolder", "Folder");
             if (File.Exists(InputPath))
-                return LanguageManager.T("Apps_TargetFile", "File");
-            return LanguageManager.T("Apps_TargetUnknown", "Target");
+                return LanguageManager.T("Lng.Apps.TargetFile", "File");
+            return LanguageManager.T("Lng.Apps.TargetUnknown", "Target");
         }
     }
 }

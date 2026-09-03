@@ -2,147 +2,146 @@ using System;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Reflection;
-using zidimi_uninstaller.Controls;
-using zidimi_uninstaller.Services;
+using Zidimi.Uninstaller.Services.Abstractions;
+using Zidimi.Uninstaller.Infrastructure.Notifications;
 
-namespace zidimi_uninstaller.ViewModels;
+namespace Zidimi.Uninstaller.ViewModels;
 
 public class SettingsViewModel : ObservableObject
 {
+    private readonly ISettingsService _settingsService;
+    private readonly ISettingsStore _settingsStore;
+
     public bool HideSystemComponents
     {
-        get => AppSettings.Instance.HideSystemComponents;
+        get => _settingsStore.HideSystemComponents;
         set
         {
-            if (AppSettings.Instance.HideSystemComponents == value) return;
-            AppSettings.Instance.HideSystemComponents = value;
-            AppSettings.Instance.Save();
+            if (_settingsStore.HideSystemComponents == value) return;
+            _settingsStore.HideSystemComponents = value;
+            _settingsStore.Save();
             OnPropertyChanged();
         }
     }
 
     public bool PreferQuietUninstall
     {
-        get => AppSettings.Instance.PreferQuietUninstall;
+        get => _settingsStore.PreferQuietUninstall;
         set
         {
-            if (AppSettings.Instance.PreferQuietUninstall == value) return;
-            AppSettings.Instance.PreferQuietUninstall = value;
-            AppSettings.Instance.Save();
+            if (_settingsStore.PreferQuietUninstall == value) return;
+            _settingsStore.PreferQuietUninstall = value;
+            _settingsStore.Save();
             OnPropertyChanged();
         }
     }
 
     public bool ConfirmBeforeUninstall
     {
-        get => AppSettings.Instance.ConfirmBeforeUninstall;
+        get => _settingsStore.ConfirmBeforeUninstall;
         set
         {
-            if (AppSettings.Instance.ConfirmBeforeUninstall == value) return;
-            AppSettings.Instance.ConfirmBeforeUninstall = value;
-            AppSettings.Instance.Save();
+            if (_settingsStore.ConfirmBeforeUninstall == value) return;
+            _settingsStore.ConfirmBeforeUninstall = value;
+            _settingsStore.Save();
             OnPropertyChanged();
         }
     }
 
     public bool EnableDeepClean
     {
-        get => AppSettings.Instance.EnableDeepClean;
+        get => _settingsStore.EnableDeepClean;
         set
         {
-            if (AppSettings.Instance.EnableDeepClean == value) return;
-            AppSettings.Instance.EnableDeepClean = value;
-            AppSettings.Instance.Save();
+            if (_settingsStore.EnableDeepClean == value) return;
+            _settingsStore.EnableDeepClean = value;
+            _settingsStore.Save();
             OnPropertyChanged();
         }
     }
 
     public bool CreateRestorePoint
     {
-        get => AppSettings.Instance.CreateRestorePoint;
+        get => _settingsStore.CreateRestorePoint;
         set
         {
-            if (AppSettings.Instance.CreateRestorePoint == value) return;
-            AppSettings.Instance.CreateRestorePoint = value;
-            AppSettings.Instance.Save();
+            if (_settingsStore.CreateRestorePoint == value) return;
+            _settingsStore.CreateRestorePoint = value;
+            _settingsStore.Save();
             OnPropertyChanged();
         }
     }
 
     public bool AutoKillProcesses
     {
-        get => AppSettings.Instance.AutoKillProcesses;
+        get => _settingsStore.AutoKillProcesses;
         set
         {
-            if (AppSettings.Instance.AutoKillProcesses == value) return;
-            AppSettings.Instance.AutoKillProcesses = value;
-            AppSettings.Instance.Save();
+            if (_settingsStore.AutoKillProcesses == value) return;
+            _settingsStore.AutoKillProcesses = value;
+            _settingsStore.Save();
             OnPropertyChanged();
         }
     }
 
     public bool SendToRecycleBin
     {
-        get => AppSettings.Instance.SendToRecycleBin;
+        get => _settingsStore.SendToRecycleBin;
         set
         {
-            if (AppSettings.Instance.SendToRecycleBin == value) return;
-            AppSettings.Instance.SendToRecycleBin = value;
-            AppSettings.Instance.Save();
+            if (_settingsStore.SendToRecycleBin == value) return;
+            _settingsStore.SendToRecycleBin = value;
+            _settingsStore.Save();
             OnPropertyChanged();
         }
     }
 
     public bool EnableRecoveryVault
     {
-        get => AppSettings.Instance.EnableRecoveryVault;
+        get => _settingsStore.EnableRecoveryVault;
         set
         {
-            if (AppSettings.Instance.EnableRecoveryVault == value) return;
-            AppSettings.Instance.EnableRecoveryVault = value;
-            AppSettings.Instance.Save();
+            if (_settingsStore.EnableRecoveryVault == value) return;
+            _settingsStore.EnableRecoveryVault = value;
+            _settingsStore.Save();
             OnPropertyChanged();
         }
     }
 
     public bool BypassUacViaTaskScheduler
     {
-        get => TaskSchedulerService.IsTaskRegistered();
+        get => _settingsService.IsElevationTaskRegistered();
         set
         {
             if (value)
             {
-                var ok = TaskSchedulerService.RegisterTask();
+                var ok = _settingsService.RegisterElevationTask();
                 if (ok)
                 {
-                    AppSettings.Instance.BypassUacViaTaskScheduler = true;
-                    AppSettings.Instance.Save();
-                    AppServices.Toast.Show(LanguageManager.Instance["Toasts_TaskSchedulerRegistered"], ZToastType.Success);
+                    AppServices.Toast.Show(LanguageManager.Instance["Lng.Toasts.TaskSchedulerRegistered"], NotificationKind.Success);
                 }
                 else
                 {
-                    AppServices.Toast.Show(LanguageManager.Instance["Toasts_TaskSchedulerFailed"], ZToastType.Error);
+                    AppServices.Toast.Show(LanguageManager.Instance["Lng.Toasts.TaskSchedulerFailed"], NotificationKind.Error);
                 }
             }
             else
             {
-                var ok = TaskSchedulerService.UnregisterTask();
-                if (ok || !TaskSchedulerService.IsTaskRegistered())
+                var ok = _settingsService.UnregisterElevationTask();
+                if (ok || !_settingsService.IsElevationTaskRegistered())
                 {
-                    AppSettings.Instance.BypassUacViaTaskScheduler = false;
-                    AppSettings.Instance.Save();
-                    AppServices.Toast.Show(LanguageManager.Instance["Toasts_TaskSchedulerRemoved"], ZToastType.Info);
+                    AppServices.Toast.Show(LanguageManager.Instance["Lng.Toasts.TaskSchedulerRemoved"], NotificationKind.Info);
                 }
                 else
                 {
-                    AppServices.Toast.Show(LanguageManager.Instance["Toasts_TaskSchedulerFailed"], ZToastType.Error);
+                    AppServices.Toast.Show(LanguageManager.Instance["Lng.Toasts.TaskSchedulerFailed"], NotificationKind.Error);
                 }
             }
             OnPropertyChanged();
         }
     }
 
-    public bool IsAdministrator => TaskSchedulerService.IsAdministrator();
+    public bool IsAdministrator => _settingsService.IsAdministrator();
 
     public ObservableCollection<LanguageInfo> AvailableLanguages => LanguageManager.Instance.AvailableLanguages;
 
@@ -168,33 +167,31 @@ public class SettingsViewModel : ObservableObject
     public RelayCommand CreateNoUacShortcutCommand { get; }
     public event Action? ReloadDataRequested;
 
-    public SettingsViewModel()
+    public SettingsViewModel(ISettingsService settingsService, ISettingsStore settingsStore)
     {
+        _settingsService = settingsService;
+        _settingsStore = settingsStore;
         AppVersion = (Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3)) ?? "1.0.0";
-        SettingsPath = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "ZidimiUninstaller", "settings.json");
+        SettingsPath = _settingsStore.FilePath;
 
         ClearIconCacheCommand = new RelayCommand(_ =>
         {
-            IconService.ClearCache();
-            AppServices.Toast.Show(LanguageManager.Instance["Toasts_CacheCleared"], ZToastType.Success);
+            _settingsService.ClearIconCache();
+            AppServices.Toast.Show(LanguageManager.Instance["Lng.Toasts.CacheCleared"], NotificationKind.Success);
         });
 
         CreateNoUacShortcutCommand = new RelayCommand(_ =>
         {
-            var taskReady = TaskSchedulerService.IsTaskRegistered() || TaskSchedulerService.RegisterTask();
-            var success = taskReady && TaskSchedulerService.CreateDesktopShortcut();
+            var taskReady = _settingsService.IsElevationTaskRegistered() || _settingsService.RegisterElevationTask();
+            var success = taskReady && _settingsService.CreateNoUacDesktopShortcut();
             if (success)
             {
-                AppSettings.Instance.BypassUacViaTaskScheduler = true;
-                AppSettings.Instance.Save();
                 OnPropertyChanged(nameof(BypassUacViaTaskScheduler));
-                AppServices.Toast.Show(LanguageManager.Instance["Toasts_ShortcutCreated"], ZToastType.Success);
+                AppServices.Toast.Show(LanguageManager.Instance["Lng.Toasts.ShortcutCreated"], NotificationKind.Success);
             }
             else
             {
-                AppServices.Toast.Show(LanguageManager.Instance["Toasts_ShortcutFailed"], ZToastType.Error);
+                AppServices.Toast.Show(LanguageManager.Instance["Lng.Toasts.ShortcutFailed"], NotificationKind.Error);
             }
         });
 

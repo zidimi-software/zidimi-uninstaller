@@ -1,8 +1,8 @@
 using System.Collections.ObjectModel;
 using System.Reflection;
-using zidimi_uninstaller.Models;
+using Zidimi.Uninstaller.Models;
 
-namespace zidimi_uninstaller.ViewModels;
+namespace Zidimi.Uninstaller.ViewModels;
 
 public class DashboardViewModel : ObservableObject
 {

@@ -3,13 +3,15 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
-using zidimi_uninstaller.Models;
-using zidimi_uninstaller.Services;
+using Zidimi.Uninstaller.Models;
+using Zidimi.Uninstaller.Services.Abstractions;
 
-namespace zidimi_uninstaller.ViewModels;
+
+namespace Zidimi.Uninstaller.ViewModels;
 
 public sealed class SoftwareHealthViewModel : ObservableObject
 {
+    private readonly ISoftwareHealthService _softwareHealthService;
     private int _score = 100;
     private bool _isLoading;
     private string _statusText = string.Empty;
@@ -43,9 +45,9 @@ public sealed class SoftwareHealthViewModel : ObservableObject
     public string ScoreText => Score.ToString();
     public string HealthStateText => Score switch
     {
-        >= 90 => LanguageManager.T("SoftwareHealth_StateGood", "Good"),
-        >= 75 => LanguageManager.T("SoftwareHealth_StateFair", "Fair"),
-        _ => LanguageManager.T("SoftwareHealth_StateAttention", "Needs attention")
+        >= 90 => LanguageManager.T("Lng.SoftwareHealth.StateGood", "Good"),
+        >= 75 => LanguageManager.T("Lng.SoftwareHealth.StateFair", "Fair"),
+        _ => LanguageManager.T("Lng.SoftwareHealth.StateAttention", "Needs attention")
     };
 
     public string HealthBadgeVariant => Score switch
@@ -65,8 +67,9 @@ public sealed class SoftwareHealthViewModel : ObservableObject
     public event Func<Task>? RefreshRequested;
     public event Action<string>? NavigateRequested;
 
-    public SoftwareHealthViewModel()
+    public SoftwareHealthViewModel(ISoftwareHealthService softwareHealthService)
     {
+        _softwareHealthService = softwareHealthService;
         RefreshCommand = new AsyncRelayCommand(async _ =>
         {
             IsLoading = true;
@@ -88,7 +91,7 @@ public sealed class SoftwareHealthViewModel : ObservableObject
         IEnumerable<InstallLogEntry> installLogs,
         IEnumerable<LeftoverItem>? knownLeftovers)
     {
-        var result = SoftwareHealthService.Evaluate(applications, packages, startupEntries, browserExtensions, installLogs, knownLeftovers);
+        var result = _softwareHealthService.Evaluate(applications, packages, startupEntries, browserExtensions, installLogs, knownLeftovers);
         Score = result.Score;
         Issues.Clear();
         foreach (var issue in result.Issues
@@ -98,7 +101,7 @@ public sealed class SoftwareHealthViewModel : ObservableObject
             Issues.Add(issue);
 
         StatusText = string.Format(
-            LanguageManager.T("SoftwareHealth_Status", "Health score {0}/100 from currently loaded software data."),
+            LanguageManager.T("Lng.SoftwareHealth.Status", "Health score {0}/100 from currently loaded software data."),
             Score);
         OnPropertyChanged(nameof(ScoreText));
         OnPropertyChanged(nameof(HealthStateText));

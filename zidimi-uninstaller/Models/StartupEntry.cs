@@ -2,9 +2,8 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Media;
 using Microsoft.Win32;
-using zidimi_uninstaller.Services;
 
-namespace zidimi_uninstaller.Models;
+namespace Zidimi.Uninstaller.Models;
 public class StartupEntry : INotifyPropertyChanged
 {
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -23,7 +22,7 @@ public class StartupEntry : INotifyPropertyChanged
     public RegistryView RegistryView { get; set; } = RegistryView.Default;
     public RegistryValueKind RegistryValueKind { get; set; } = RegistryValueKind.String;
 
-    public string ScopeText => IsMachine ? LanguageManager.T("Scope_Machine", "Machine") : LanguageManager.T("Scope_User", "User");
+    public string ScopeText => IsMachine ? LanguageManager.T("Lng.Scope.Machine", "Machine") : LanguageManager.T("Lng.Scope.User", "User");
     public string LocationShort => Location.StartsWith("HKEY_LOCAL_MACHINE", StringComparison.OrdinalIgnoreCase) || Location.Contains("Common", StringComparison.OrdinalIgnoreCase) ? "HKLM" : "HKCU";
     public bool HasCommand => !string.IsNullOrWhiteSpace(Command);
 
@@ -43,7 +42,7 @@ public class StartupEntry : INotifyPropertyChanged
         }
     }
 
-    public string StatusText => IsEnabled ? LanguageManager.T("Features_StatusEnabled", "Enabled") : LanguageManager.T("Features_StatusDisabled", "Disabled");
+    public string StatusText => IsEnabled ? LanguageManager.T("Lng.Features.StatusEnabled", "Enabled") : LanguageManager.T("Lng.Features.StatusDisabled", "Disabled");
     public string StatusBadgeVariant => IsEnabled ? "Success" : "Neutral";
 
     private ImageSource? _icon;

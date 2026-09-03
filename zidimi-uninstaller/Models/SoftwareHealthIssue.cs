@@ -1,7 +1,6 @@
-using zidimi_uninstaller.Services;
-using zidimi_uninstaller.ViewModels;
+using Zidimi.Uninstaller.ViewModels;
 
-namespace zidimi_uninstaller.Models;
+namespace Zidimi.Uninstaller.Models;
 
 public enum SoftwareHealthSeverity
 {
@@ -21,9 +20,9 @@ public sealed class SoftwareHealthIssue : ObservableObject
 
     public string SeverityText => Severity switch
     {
-        SoftwareHealthSeverity.Critical => LanguageManager.T("SoftwareHealth_SeverityCritical", "Needs attention"),
-        SoftwareHealthSeverity.Warning => LanguageManager.T("SoftwareHealth_SeverityWarning", "Warning"),
-        _ => LanguageManager.T("SoftwareHealth_SeverityInfo", "Info")
+        SoftwareHealthSeverity.Critical => LanguageManager.T("Lng.SoftwareHealth.SeverityCritical", "Needs attention"),
+        SoftwareHealthSeverity.Warning => LanguageManager.T("Lng.SoftwareHealth.SeverityWarning", "Warning"),
+        _ => LanguageManager.T("Lng.SoftwareHealth.SeverityInfo", "Info")
     };
 
     public string SeverityBadgeVariant => Severity switch

@@ -2,13 +2,17 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Collections.ObjectModel;
-using zidimi_uninstaller.Controls;
-using zidimi_uninstaller.Models;
-using zidimi_uninstaller.Services;
+using Zidimi.Uninstaller.Models;
+using Zidimi.Uninstaller.Infrastructure.Formatting;
+using Zidimi.Uninstaller.Services.Abstractions;
+using Zidimi.Uninstaller.Infrastructure.Notifications;
 
-namespace zidimi_uninstaller.ViewModels;
+namespace Zidimi.Uninstaller.ViewModels;
 public class DeepCleanViewModel : ObservableObject
 {
+    private readonly IDeepCleanService _deepCleanService;
+    private readonly ISettingsStore _settingsStore;
+
     public ObservableCollection<LeftoverItem> Items { get; } = new();
 
     private string _appName = string.Empty;
@@ -64,10 +68,10 @@ public class DeepCleanViewModel : ObservableObject
         set => SetProperty(ref _totalSizeInBytes, value);
     }
 
-    public string TotalSizeText => TotalSizeInBytes > 0 ? ProcessTools.FormatBytes(TotalSizeInBytes) : "0 B";
-    public string HeaderTitle => string.Format(LanguageManager.T("DeepClean_Title", "Deep Clean: {0}"), AppName);
-    public string FoundSummaryText => string.Format(LanguageManager.T("DeepClean_FoundStats", "Found {0} leftover items  ·  Size: {1}"), TotalFound, TotalSizeText);
-    public string CleanButtonText => string.Format(LanguageManager.T("DeepClean_CleanSelected", "Clean {0} items"), SelectedCount);
+    public string TotalSizeText => TotalSizeInBytes > 0 ? ByteSizeFormatter.Format(TotalSizeInBytes) : "0 B";
+    public string HeaderTitle => string.Format(LanguageManager.T("Lng.DeepClean.Title", "Deep Clean: {0}"), AppName);
+    public string FoundSummaryText => string.Format(LanguageManager.T("Lng.DeepClean.FoundStats", "Found {0} leftover items  ·  Size: {1}"), TotalFound, TotalSizeText);
+    public string CleanButtonText => string.Format(LanguageManager.T("Lng.DeepClean.CleanSelected", "Clean {0} items"), SelectedCount);
     public bool CanClean => SelectedCount > 0 && !IsCleaning;
 
     public RelayCommand SelectAllCommand { get; }
@@ -77,8 +81,10 @@ public class DeepCleanViewModel : ObservableObject
 
     public event Action? CleanCompleted;
 
-    public DeepCleanViewModel()
+    public DeepCleanViewModel(IDeepCleanService deepCleanService, ISettingsStore settingsStore)
     {
+        _deepCleanService = deepCleanService;
+        _settingsStore = settingsStore;
         SelectAllCommand = new RelayCommand(_ => SetSelection(true));
         SelectSafeOnlyCommand = new RelayCommand(_ => SetSafeOnlySelection());
         CleanCommand = new AsyncRelayCommand(async _ => await CleanSelectedAsync());
@@ -94,7 +100,7 @@ public class DeepCleanViewModel : ObservableObject
 
         try
         {
-            var results = await Task.Run(() => DeepCleanService.ScanLeftovers(app));
+            var results = await _deepCleanService.ScanLeftoversAsync(app);
             Items.Clear();
             foreach (var item in results)
             {
@@ -112,7 +118,7 @@ public class DeepCleanViewModel : ObservableObject
             UpdateStats();
             if (Items.Count == 0)
             {
-                AppServices.Toast.Show(string.Format(LanguageManager.T("Toasts_DeepCleanNoLeftovers", "No leftovers detected for \"{0}\". Clean uninstall!"), app.DisplayName), ZToastType.Success);
+                AppServices.Toast.Show(string.Format(LanguageManager.T("Lng.Toasts.DeepCleanNoLeftovers", "No leftovers detected for \"{0}\". Clean uninstall!"), app.DisplayName), NotificationKind.Success);
                 IsOpen = false;
             }
         }
@@ -151,14 +157,15 @@ public class DeepCleanViewModel : ObservableObject
         IsCleaning = true;
         try
         {
-            var (deletedCount, freedBytes, deletedItems) = await Task.Run(() =>
-                DeepCleanService.CleanLeftovers(
-                    Items,
-                    AppSettings.Instance.SendToRecycleBin,
-                    string.Format(LanguageManager.T("RecoveryVault_AppCleanupTitle", "Deep Clean · {0}"), AppName),
-                    AppName,
-                    createRecoveryPoint: true,
-                    operation: "DeepClean"));
+            var result = await _deepCleanService.CleanLeftoversAsync(
+                Items,
+                _settingsStore.SendToRecycleBin,
+                string.Format(LanguageManager.T("Lng.RecoveryVaultV2.RecoveryVault_AppCleanupTitle", "Deep Clean · {0}"), AppName),
+                AppName,
+                _settingsStore.EnableRecoveryVault);
+            var deletedCount = result.DeletedCount;
+            var freedBytes = result.FreedBytes;
+            var deletedItems = result.DeletedItems;
 
             foreach (var item in deletedItems)
                 Items.Remove(item);
@@ -166,8 +173,8 @@ public class DeepCleanViewModel : ObservableObject
             UpdateStats();
 
             AppServices.Toast.Show(
-                string.Format(LanguageManager.T("Toasts_DeepCleanSuccess", "Deep Clean complete: removed {0} items, freed {1}."), deletedCount, ProcessTools.FormatBytes(freedBytes)),
-                deletedCount > 0 ? ZToastType.Success : ZToastType.Warning);
+                string.Format(LanguageManager.T("Lng.Toasts.DeepCleanSuccess", "Deep Clean complete: removed {0} items, freed {1}."), deletedCount, ByteSizeFormatter.Format(freedBytes)),
+                deletedCount > 0 ? NotificationKind.Success : NotificationKind.Warning);
 
             if (Items.Count == 0)
                 IsOpen = false;
@@ -177,7 +184,7 @@ public class DeepCleanViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            AppServices.Toast.Show(string.Format(LanguageManager.T("Toasts_DeepCleanFailed", "Error cleaning leftovers: {0}"), ex.Message), ZToastType.Error);
+            AppServices.Toast.Show(string.Format(LanguageManager.T("Lng.Toasts.DeepCleanFailed", "Error cleaning leftovers: {0}"), ex.Message), NotificationKind.Error);
         }
         finally
         {

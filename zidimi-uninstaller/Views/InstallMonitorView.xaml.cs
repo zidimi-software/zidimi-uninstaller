@@ -1,12 +1,11 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Win32;
-using zidimi_uninstaller.Services;
-using zidimi_uninstaller.ViewModels;
+using Zidimi.Uninstaller.ViewModels;
 
-namespace zidimi_uninstaller.Views;
+namespace Zidimi.Uninstaller.Views;
 
 public partial class InstallMonitorView : UserControl
 {
@@ -21,7 +20,7 @@ public partial class InstallMonitorView : UserControl
 
         var dialog = new OpenFileDialog
         {
-            Title = LanguageManager.T("InstallMonitor_ChooseInstaller", "Choose Installer"),
+            Title = LanguageManager.T("Lng.InstallMonitor.ChooseInstaller", "Choose Installer"),
             Filter = "Installer files (*.exe;*.msi)|*.exe;*.msi|Executable (*.exe)|*.exe|Windows Installer (*.msi)|*.msi|All files (*.*)|*.*",
             CheckFileExists = true,
             Multiselect = false

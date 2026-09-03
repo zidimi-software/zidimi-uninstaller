@@ -1,10 +1,10 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
-using zidimi_uninstaller.Controls;
-using zidimi_uninstaller.Models;
+using Zidimi.Uninstaller.Controls;
+using Zidimi.Uninstaller.Models;
 
-namespace zidimi_uninstaller.Converters;
+namespace Zidimi.Uninstaller.Converters;
 
 public class BoolToVisibilityConverter : IValueConverter
 {
@@ -75,7 +75,7 @@ public class UninstallerTypeToBadgeConverter : IValueConverter
         => value is UninstallerType kind
             ? kind switch
             {
-                UninstallerType.Msiexec or UninstallerType.InstallShield or UninstallerType.Chocolatey or UninstallerType.SdbInst => ZBadgeVariant.Info,
+                UninstallerType.Msiexec or UninstallerType.WixBurn or UninstallerType.InstallShield or UninstallerType.Chocolatey or UninstallerType.SdbInst => ZBadgeVariant.Info,
                 UninstallerType.InnoSetup or UninstallerType.StoreApp or UninstallerType.PowerShell => ZBadgeVariant.Accent,
                 UninstallerType.Nsis => ZBadgeVariant.Danger,
                 UninstallerType.WindowsUpdate or UninstallerType.WindowsFeature => ZBadgeVariant.Success,

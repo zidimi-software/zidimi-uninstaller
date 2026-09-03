@@ -2,9 +2,8 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Media;
 using Microsoft.Win32;
-using zidimi_uninstaller.Services;
 
-namespace zidimi_uninstaller.Models;
+namespace Zidimi.Uninstaller.Models;
 public class ApplicationEntry : INotifyPropertyChanged
 {
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -75,8 +74,8 @@ public class ApplicationEntry : INotifyPropertyChanged
     public string RegistryHive => string.IsNullOrEmpty(RegistryPath)
         ? string.Empty
         : RegistryPath.StartsWith(@"HKEY_LOCAL_MACHINE", StringComparison.OrdinalIgnoreCase)
-            ? LanguageManager.T("Scope_Machine", "Machine (HKLM)")
-            : LanguageManager.T("Scope_User", "User (HKCU)");
+            ? LanguageManager.T("Lng.Scope.Machine", "Machine (HKLM)")
+            : LanguageManager.T("Lng.Scope.User", "User (HKCU)");
 
     internal string CacheKey => string.IsNullOrEmpty(RegistryPath) ? DisplayName : RegistryPath;
 

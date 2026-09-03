@@ -1,4 +1,4 @@
-<UserControl x:Class="zidimi_uninstaller.Views.ApplicationsView"
+<UserControl x:Class="Zidimi.Uninstaller.Views.ApplicationsView"
              AllowDrop="True"
              PreviewDragOver="OnPreviewDragOver"
              Drop="OnDrop"
@@ -6,8 +6,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:controls="clr-namespace:zidimi_uninstaller.Controls"
-             xmlns:services="clr-namespace:zidimi_uninstaller.Services"
+             xmlns:controls="clr-namespace:Zidimi.Uninstaller.Controls"
+             xmlns:services="clr-namespace:Zidimi.Uninstaller.Infrastructure.Localization"
              mc:Ignorable="d"
              d:DesignHeight="750" d:DesignWidth="950">
     <Grid Margin="18,14,18,14">
@@ -26,7 +26,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <controls:ZSearchBox Placeholder="{Binding [Apps_SearchPlaceholder], Source={x:Static services:LanguageManager.Instance}}"
+                <controls:ZidimiSearchBox Placeholder="{Binding [Lng.Apps.SearchPlaceholder], Source={x:Static services:LanguageManager.Instance}}"
                                      Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
                                      MaxWidth="440"
                                      HorizontalAlignment="Stretch"
@@ -38,18 +38,18 @@
                               DisplayMemberPath="Label"
                               Width="156"
                               VerticalAlignment="Center"/>
-                    <controls:ZIconButton Icon="{StaticResource StrokeIconRescan}"
+                    <controls:ZidimiIconButton Icon="{StaticResource StrokeIconRescan}"
                                           Command="{Binding RescanCommand}"
-                                          ToolTip="{Binding [Dashboard_Rescan], Source={x:Static services:LanguageManager.Instance}}"
+                                          ToolTip="{Binding [Lng.Dashboard.Rescan], Source={x:Static services:LanguageManager.Instance}}"
                                           Margin="8,0,0,0"/>
-                    <controls:ZButton Content="{Binding HunterButtonText}"
+                    <controls:ZidimiButton Content="{Binding HunterButtonText}"
                                       Icon="{StaticResource StrokeIconTarget}"
                                       Variant="Secondary"
                                       Command="{Binding HunterModeCommand}"
                                       Margin="8,0,0,0"/>
-                    <controls:ZIconButton Icon="{StaticResource StrokeIconSelectAll}"
+                    <controls:ZidimiIconButton Icon="{StaticResource StrokeIconSelectAll}"
                                           Command="{Binding SelectAllCommand}"
-                                          ToolTip="{Binding [DeepClean_SelectAll], Source={x:Static services:LanguageManager.Instance}}"
+                                          ToolTip="{Binding [Lng.DeepClean.SelectAll], Source={x:Static services:LanguageManager.Instance}}"
                                           Margin="4,0,0,0"/>
                 </StackPanel>
             </Grid>
@@ -57,19 +57,19 @@
             <Border Margin="0,10,0,0"
                     Padding="10,7"
                     CornerRadius="8"
-                    Background="{StaticResource ZBrushSurfaceMuted}"
-                    BorderBrush="{StaticResource ZBrushBorder}"
+                    Background="{DynamicResource SurfaceSecondaryBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
                     BorderThickness="1">
                 <StackPanel Orientation="Horizontal">
                     <Path Data="{StaticResource StrokeIconTarget}"
-                          Stroke="{StaticResource ZBrushAccent}"
+                          Stroke="{DynamicResource AccentBrush}"
                           StrokeThickness="1.6"
                           Width="16" Height="16"
                           Stretch="Uniform"
                           Margin="0,0,8,0"/>
-                    <TextBlock Text="{Binding [Apps_DropHint], Source={x:Static services:LanguageManager.Instance}}"
+                    <TextBlock Text="{Binding [Lng.Apps.DropHint], Source={x:Static services:LanguageManager.Instance}}"
                                FontSize="11.5"
-                               Foreground="{StaticResource ZBrushGray}"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
                                VerticalAlignment="Center"/>
                 </StackPanel>
             </Border>
@@ -77,7 +77,7 @@
             <Border Margin="0,10,0,0"
                     Padding="12"
                     CornerRadius="10"
-                    Background="{StaticResource ZBrushAccentTint}"
+                    Background="{DynamicResource AccentSoftBrush}"
                     BorderBrush="#36EA0232"
                     BorderThickness="1"
                     Visibility="{Binding ForceTarget, Converter={StaticResource NotNullToVis}}">
@@ -90,65 +90,65 @@
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{Binding ForceTarget.DisplayName}"
                                        FontWeight="SemiBold" FontSize="13.5"
-                                       Foreground="{StaticResource ZBrushBlack}"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
                                        VerticalAlignment="Center"/>
-                            <controls:ZBadge Content="{Binding ForceTarget.SourceText}"
+                            <controls:ZidimiBadge Content="{Binding ForceTarget.SourceText}"
                                              Variant="Accent" Margin="8,0,0,0"/>
-                            <controls:ZBadge Content="{Binding ForceTarget.ConfidenceText}"
+                            <controls:ZidimiBadge Content="{Binding ForceTarget.ConfidenceText}"
                                              Variant="Info" Margin="6,0,0,0"/>
                         </StackPanel>
                         <TextBlock Text="{Binding ForceTarget.RemovalPath}"
                                    Margin="0,5,0,0" FontSize="11.5"
-                                   Foreground="{StaticResource ZBrushGray}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
                                    TextTrimming="CharacterEllipsis"/>
                         <TextBlock Text="{Binding ForceTarget.Evidence}"
                                    Margin="0,3,0,0" FontSize="11.5"
-                                   Foreground="{StaticResource ZBrushGray}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
                                    TextWrapping="Wrap"/>
                         <TextBlock Text="{Binding ForceTarget.SafetyReason}"
                                    Margin="0,3,0,0" FontSize="11.5"
-                                   Foreground="{StaticResource ZBrushGray}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
                                    TextWrapping="Wrap"/>
                         <TextBlock Text="{Binding ForceTarget.WindowTitle}"
                                    Margin="0,3,0,0" FontSize="11"
                                    FontStyle="Italic"
-                                   Foreground="{StaticResource ZBrushGray}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
                                    TextTrimming="CharacterEllipsis"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12,0,0,0" VerticalAlignment="Center">
-                        <controls:ZButton Content="{Binding [Apps_OpenFolder], Source={x:Static services:LanguageManager.Instance}}"
+                        <controls:ZidimiButton Content="{Binding [Lng.Apps.OpenFolder], Source={x:Static services:LanguageManager.Instance}}"
                                           Variant="Ghost"
                                           Command="{Binding OpenForceTargetLocationCommand}"
                                           Margin="0,0,6,0"/>
-                        <controls:ZButton Content="{Binding [Apps_ForceTarget], Source={x:Static services:LanguageManager.Instance}}"
+                        <controls:ZidimiButton Content="{Binding [Lng.Apps.ForceTarget], Source={x:Static services:LanguageManager.Instance}}"
                                           Icon="{StaticResource StrokeIconTrash}"
                                           Command="{Binding ForceResolvedTargetCommand}"
                                           IsEnabled="{Binding ForceTarget.CanForceRemove}"
                                           Margin="0,0,6,0"/>
-                        <controls:ZIconButton Icon="{StaticResource StrokeIconClose}"
+                        <controls:ZidimiIconButton Icon="{StaticResource StrokeIconClose}"
                                               Command="{Binding ClearForceTargetCommand}"
-                                              ToolTip="{Binding [Apps_ClearTarget], Source={x:Static services:LanguageManager.Instance}}"/>
+                                              ToolTip="{Binding [Lng.Apps.ClearTarget], Source={x:Static services:LanguageManager.Instance}}"/>
                     </StackPanel>
                 </Grid>
             </Border>
 
             <WrapPanel Margin="0,10,0,0">
-                <controls:ZButton Content="{Binding [Apps_FilterAll], Source={x:Static services:LanguageManager.Instance}}"
+                <controls:ZidimiButton Content="{Binding [Lng.Apps.FilterAll], Source={x:Static services:LanguageManager.Instance}}"
                                   Variant="Ghost" Margin="0,0,6,6"
                                   Command="{Binding SetFilterCategoryCommand}" CommandParameter="All"/>
-                <controls:ZButton Content="{Binding [Apps_Filter64Bit], Source={x:Static services:LanguageManager.Instance}}"
+                <controls:ZidimiButton Content="{Binding [Lng.Apps.Filter64Bit], Source={x:Static services:LanguageManager.Instance}}"
                                   Variant="Ghost" Margin="0,0,6,6"
                                   Command="{Binding SetFilterCategoryCommand}" CommandParameter="64Bit"/>
-                <controls:ZButton Content="{Binding [Apps_Filter32Bit], Source={x:Static services:LanguageManager.Instance}}"
+                <controls:ZidimiButton Content="{Binding [Lng.Apps.Filter32Bit], Source={x:Static services:LanguageManager.Instance}}"
                                   Variant="Ghost" Margin="0,0,6,6"
                                   Command="{Binding SetFilterCategoryCommand}" CommandParameter="32Bit"/>
-                <controls:ZButton Content="{Binding [Apps_FilterLarge], Source={x:Static services:LanguageManager.Instance}}"
+                <controls:ZidimiButton Content="{Binding [Lng.Apps.FilterLarge], Source={x:Static services:LanguageManager.Instance}}"
                                   Variant="Ghost" Margin="0,0,6,6"
                                   Command="{Binding SetFilterCategoryCommand}" CommandParameter="Large"/>
-                <controls:ZButton Content="{Binding [Apps_FilterRecent], Source={x:Static services:LanguageManager.Instance}}"
+                <controls:ZidimiButton Content="{Binding [Lng.Apps.FilterRecent], Source={x:Static services:LanguageManager.Instance}}"
                                   Variant="Ghost" Margin="0,0,6,6"
                                   Command="{Binding SetFilterCategoryCommand}" CommandParameter="Recent"/>
-                <controls:ZButton Content="{Binding [Apps_FilterBroken], Source={x:Static services:LanguageManager.Instance}}"
+                <controls:ZidimiButton Content="{Binding [Lng.Apps.FilterBroken], Source={x:Static services:LanguageManager.Instance}}"
                                   Variant="Ghost" Margin="0,0,0,6"
                                   Command="{Binding SetFilterCategoryCommand}" CommandParameter="Broken"/>
             </WrapPanel>
@@ -156,7 +156,7 @@
 
         <!-- Multi-selection bar uses a second row for actions so localization cannot overlap the count. -->
         <Border Grid.Row="1"
-                Background="{StaticResource ZBrushAccentTint}"
+                Background="{DynamicResource AccentSoftBrush}"
                 BorderBrush="#36EA0232"
                 BorderThickness="1"
                 CornerRadius="10"
@@ -177,20 +177,20 @@
                     <TextBlock Text="{Binding SelectedCountText}"
                                FontWeight="SemiBold"
                                VerticalAlignment="Center"
-                               Foreground="{StaticResource ZBrushAccent}"
+                               Foreground="{DynamicResource AccentBrush}"
                                TextTrimming="CharacterEllipsis"/>
-                    <controls:ZIconButton Grid.Column="1"
+                    <controls:ZidimiIconButton Grid.Column="1"
                                           Icon="{StaticResource StrokeIconClose}"
                                           Command="{Binding ClearSelectionCommand}"
-                                          ToolTip="{Binding [Apps_CloseActionBar], Source={x:Static services:LanguageManager.Instance}}"/>
+                                          ToolTip="{Binding [Lng.Apps.CloseActionBar], Source={x:Static services:LanguageManager.Instance}}"/>
                 </Grid>
 
                 <WrapPanel Grid.Row="1" Margin="0,8,0,0">
-                    <controls:ZButton Content="{Binding [Apps_QuietUninstall], Source={x:Static services:LanguageManager.Instance}}"
+                    <controls:ZidimiButton Content="{Binding [Lng.Apps.QuietUninstall], Source={x:Static services:LanguageManager.Instance}}"
                                       Variant="Secondary"
                                       Command="{Binding QuietUninstallCommand}"
                                       Margin="0,0,8,0"/>
-                    <controls:ZButton Content="{Binding [Apps_Uninstall], Source={x:Static services:LanguageManager.Instance}}"
+                    <controls:ZidimiButton Content="{Binding [Lng.Apps.Uninstall], Source={x:Static services:LanguageManager.Instance}}"
                                       Icon="{StaticResource StrokeIconTrash}"
                                       Command="{Binding UninstallCommand}"/>
                 </WrapPanel>
@@ -205,30 +205,30 @@
                      Background="Transparent">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <controls:ZAppCard Icon="{Binding Icon}"
+                        <controls:ZidimiAppCard Icon="{Binding Icon}"
                                            Title="{Binding DisplayName}"
                                            Subtitle="{Binding Summary}">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <controls:ZBadge Content="{Binding [Apps_BrokenBadge], Source={x:Static services:LanguageManager.Instance}}"
+                                <controls:ZidimiBadge Content="{Binding [Lng.Apps.BrokenBadge], Source={x:Static services:LanguageManager.Instance}}"
                                                  Variant="Danger"
                                                  Margin="0,0,8,0"
                                                  Visibility="{Binding IsBroken, Converter={StaticResource BoolToVis}}"/>
-                                <controls:ZBadge Content="{Binding [Apps_Processing], Source={x:Static services:LanguageManager.Instance}}"
+                                <controls:ZidimiBadge Content="{Binding [Lng.Apps.Processing], Source={x:Static services:LanguageManager.Instance}}"
                                                  Variant="Accent"
                                                  Margin="0,0,8,0"
                                                  Visibility="{Binding IsUninstalling, Converter={StaticResource BoolToVis}}"/>
-                                <controls:ZBadge Content="{Binding KindText}"
+                                <controls:ZidimiBadge Content="{Binding KindText}"
                                                  Variant="{Binding Kind, Converter={StaticResource KindToBadge}}"/>
-                                <controls:ZIconButton Icon="{StaticResource StrokeIconInfo}"
+                                <controls:ZidimiIconButton Icon="{StaticResource StrokeIconInfo}"
                                                       Margin="8,0,0,0"
-                                                      ToolTip="{Binding [Apps_Details], Source={x:Static services:LanguageManager.Instance}}"
+                                                      ToolTip="{Binding [Lng.Apps.Details], Source={x:Static services:LanguageManager.Instance}}"
                                                       Command="{Binding DataContext.OpenDetailsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                       CommandParameter="{Binding}"/>
-                                <controls:ZCheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                                    ToolTip="{Binding [Apps_SelectedCount], Source={x:Static services:LanguageManager.Instance}}"
+                                <controls:ZidimiCheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                    ToolTip="{Binding [Lng.Apps.SelectedCount], Source={x:Static services:LanguageManager.Instance}}"
                                                     Margin="10,0,0,0"/>
                             </StackPanel>
-                        </controls:ZAppCard>
+                        </controls:ZidimiAppCard>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
@@ -237,9 +237,9 @@
             <Border VerticalAlignment="Bottom"
                     HorizontalAlignment="Stretch"
                     Margin="8,0,8,8"
-                    Background="{StaticResource ZBrushSurface}"
+                    Background="{DynamicResource SurfaceBrush}"
                     CornerRadius="12"
-                    BorderBrush="{StaticResource ZBrushBorderStrong}"
+                    BorderBrush="{DynamicResource BorderBrush}"
                     BorderThickness="1"
                     Padding="12"
                     Visibility="{Binding SelectedApp, Converter={StaticResource NotNullToVis}}">
@@ -259,8 +259,8 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Border Width="34" Height="34" CornerRadius="8"
-                                    Background="{StaticResource ZBrushSurfaceMuted}"
-                                    BorderBrush="{StaticResource ZBrushBorder}"
+                                    Background="{DynamicResource SurfaceSecondaryBrush}"
+                                    BorderBrush="{DynamicResource BorderBrush}"
                                     BorderThickness="1">
                                 <Image Source="{Binding SelectedApp.Icon}" Width="23" Height="23" Stretch="Uniform"/>
                             </Border>
@@ -268,41 +268,41 @@
                                 <TextBlock Text="{Binding SelectedApp.DisplayName}"
                                            FontWeight="SemiBold"
                                            FontSize="13"
-                                           Foreground="{StaticResource ZBrushBlack}"
+                                           Foreground="{DynamicResource TextPrimaryBrush}"
                                            TextTrimming="CharacterEllipsis"/>
                                 <TextBlock Text="{Binding SelectedApp.Summary}"
                                            FontSize="11.5"
-                                           Foreground="{StaticResource ZBrushGray}"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
                                            TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
                         </StackPanel>
-                        <controls:ZIconButton Grid.Column="1"
+                        <controls:ZidimiIconButton Grid.Column="1"
                                               Icon="{StaticResource StrokeIconClose}"
                                               Command="{Binding ClearSelectionCommand}"
-                                              ToolTip="{Binding [Apps_CloseActionBar], Source={x:Static services:LanguageManager.Instance}}"/>
+                                              ToolTip="{Binding [Lng.Apps.CloseActionBar], Source={x:Static services:LanguageManager.Instance}}"/>
                     </Grid>
 
                     <WrapPanel Grid.Row="1" Margin="0,10,0,0">
-                        <controls:ZButton Content="{Binding [Apps_Uninstall], Source={x:Static services:LanguageManager.Instance}}"
+                        <controls:ZidimiButton Content="{Binding [Lng.Apps.Uninstall], Source={x:Static services:LanguageManager.Instance}}"
                                           Icon="{StaticResource StrokeIconTrash}"
                                           Command="{Binding UninstallCommand}"
                                           Margin="0,0,8,6"/>
-                        <controls:ZButton Content="{Binding [Apps_QuietUninstall], Source={x:Static services:LanguageManager.Instance}}"
+                        <controls:ZidimiButton Content="{Binding [Lng.Apps.QuietUninstall], Source={x:Static services:LanguageManager.Instance}}"
                                           Variant="Secondary"
                                           Command="{Binding QuietUninstallCommand}"
                                           Margin="0,0,8,6"/>
-                        <controls:ZButton Content="{Binding [Apps_DeleteRegistry], Source={x:Static services:LanguageManager.Instance}}"
+                        <controls:ZidimiButton Content="{Binding [Lng.Apps.DeleteRegistry], Source={x:Static services:LanguageManager.Instance}}"
                                           Variant="Secondary"
                                           Icon="{StaticResource StrokeIconTarget}"
                                           Command="{Binding ForceRemoveCommand}"
                                           CommandParameter="{Binding SelectedApp}"
                                           Margin="0,0,8,6"/>
-                        <controls:ZButton Content="{Binding [Apps_DeepClean], Source={x:Static services:LanguageManager.Instance}}"
+                        <controls:ZidimiButton Content="{Binding [Lng.Apps.DeepClean], Source={x:Static services:LanguageManager.Instance}}"
                                           Variant="Secondary"
                                           Icon="{StaticResource StrokeIconRescan}"
                                           Command="{Binding DeepCleanSelectedCommand}"
                                           Margin="0,0,8,6"/>
-                        <controls:ZButton Content="{Binding [Apps_Details], Source={x:Static services:LanguageManager.Instance}}"
+                        <controls:ZidimiButton Content="{Binding [Lng.Apps.Details], Source={x:Static services:LanguageManager.Instance}}"
                                           Variant="Ghost"
                                           Icon="{StaticResource StrokeIconInfo}"
                                           Command="{Binding OpenDetailsCommand}"
@@ -312,30 +312,30 @@
                 </Grid>
             </Border>
 
-            <controls:ZEmptyState Icon="{StaticResource StrokeIconApps}"
-                                  Title="{Binding [Apps_EmptyTitle], Source={x:Static services:LanguageManager.Instance}}"
-                                  Subtitle="{Binding [Apps_EmptySubtitle], Source={x:Static services:LanguageManager.Instance}}"
+            <controls:ZidimiEmptyState Icon="{StaticResource StrokeIconApps}"
+                                  Title="{Binding [Lng.Apps.EmptyTitle], Source={x:Static services:LanguageManager.Instance}}"
+                                  Subtitle="{Binding [Lng.Apps.EmptySubtitle], Source={x:Static services:LanguageManager.Instance}}"
                                   Visibility="{Binding ShowEmptyState, Converter={StaticResource BoolToVis}}"/>
-            <controls:ZEmptyState Icon="{StaticResource StrokeIconSearch}"
-                                  Title="{Binding [Apps_NoResultsTitle], Source={x:Static services:LanguageManager.Instance}}"
-                                  Subtitle="{Binding [Apps_NoResultsSubtitle], Source={x:Static services:LanguageManager.Instance}}"
+            <controls:ZidimiEmptyState Icon="{StaticResource StrokeIconSearch}"
+                                  Title="{Binding [Lng.Apps.NoResultsTitle], Source={x:Static services:LanguageManager.Instance}}"
+                                  Subtitle="{Binding [Lng.Apps.NoResultsSubtitle], Source={x:Static services:LanguageManager.Instance}}"
                                   Visibility="{Binding ShowNoResults, Converter={StaticResource BoolToVis}}"/>
 
-            <Border Background="{StaticResource ZBrushBackground}"
+            <Border Background="{DynamicResource WindowBackgroundBrush}"
                     Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}"
                     Panel.ZIndex="10">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <controls:ZProgressRing RingSize="40" IsActive="{Binding IsLoading}"/>
-                    <TextBlock Text="{Binding [Apps_Scanning], Source={x:Static services:LanguageManager.Instance}}"
+                    <controls:ZidimiProgressRing RingSize="40" IsActive="{Binding IsLoading}"/>
+                    <TextBlock Text="{Binding [Lng.Apps.Scanning], Source={x:Static services:LanguageManager.Instance}}"
                                Margin="0,14,0,0"
                                HorizontalAlignment="Center"
-                               Foreground="{StaticResource ZBrushGray}"/>
+                               Foreground="{DynamicResource TextSecondaryBrush}"/>
                 </StackPanel>
             </Border>
         </Grid>
 
         <Border Grid.Row="3"
-                BorderBrush="{StaticResource ZBrushBorder}"
+                BorderBrush="{DynamicResource BorderBrush}"
                 BorderThickness="0,1,0,0"
                 Margin="0,10,0,0"
                 Padding="4,9,4,0">
@@ -347,12 +347,12 @@
                 <TextBlock Text="{Binding StatusText}"
                            Margin="0,0,12,0"
                            FontSize="12"
-                           Foreground="{StaticResource ZBrushGray}"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
                            VerticalAlignment="Center"
                            TextTrimming="CharacterEllipsis"/>
                 <TextBlock Grid.Column="1"
                            FontSize="12"
-                           Foreground="{StaticResource ZBrushGray}"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
                            VerticalAlignment="Center">
                     <Run Text="{Binding VisibleCount, Mode=OneWay}"/><Run Text="/"/><Run Text="{Binding TotalCount, Mode=OneWay}"/>
                 </TextBlock>

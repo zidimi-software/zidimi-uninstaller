@@ -7,12 +7,14 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
-using zidimi_uninstaller.Services;
+using Zidimi.Uninstaller.Services.Abstractions;
 
-namespace zidimi_uninstaller.ViewModels;
+namespace Zidimi.Uninstaller.ViewModels;
 
 public class MainViewModel : ObservableObject, IDisposable
 {
+    private readonly IApplicationsService _applicationsService;
+    private readonly ISettingsStore _settingsStore;
     private sealed record NavigationDefinition(
         string Key,
         string NavTextKey,
@@ -85,24 +87,40 @@ public class MainViewModel : ObservableObject, IDisposable
     public RelayCommand OpenReleasesCommand { get; }
     public RelayCommand OpenIssuesCommand { get; }
 
-    public MainViewModel()
+    public MainViewModel(
+        IApplicationsService applicationsService,
+        IStartupService startupService,
+        ISettingsService settingsService,
+        IWindowsFeaturesService windowsFeaturesService,
+        IDeepCleanService deepCleanService,
+        IRecoveryVaultService recoveryVaultService,
+        IBrowserExtensionsService browserExtensionsService,
+        IStoreAppsService storeAppsService,
+        IPackagesService packagesService,
+        ILeftoversService leftoversService,
+        IInstallMonitorService installMonitorService,
+        IUninstallHistoryService historyService,
+        ISoftwareHealthService softwareHealthService,
+        ISettingsStore settingsStore)
     {
+        _applicationsService = applicationsService;
+        _settingsStore = settingsStore;
         AppVersion = Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3) ?? "2.0.4";
 
         Dashboard = new DashboardViewModel();
-        Applications = new ApplicationsViewModel();
-        StoreApps = new StoreAppsViewModel();
-        Startup = new StartupViewModel();
-        Packages = new PackagesViewModel();
-        WindowsFeatures = new WindowsFeaturesViewModel();
-        Settings = new SettingsViewModel();
-        DeepClean = new DeepCleanViewModel();
-        Leftovers = new LeftoversViewModel();
-        History = new HistoryViewModel();
-        InstallMonitor = new InstallMonitorViewModel();
-        BrowserExtensions = new BrowserExtensionsViewModel();
-        SoftwareHealth = new SoftwareHealthViewModel();
-        RecoveryVault = new RecoveryVaultViewModel();
+        Applications = new ApplicationsViewModel(applicationsService, historyService, settingsStore);
+        StoreApps = new StoreAppsViewModel(storeAppsService, settingsStore);
+        Startup = new StartupViewModel(startupService);
+        Packages = new PackagesViewModel(packagesService);
+        WindowsFeatures = new WindowsFeaturesViewModel(windowsFeaturesService);
+        Settings = new SettingsViewModel(settingsService, settingsStore);
+        DeepClean = new DeepCleanViewModel(deepCleanService, settingsStore);
+        Leftovers = new LeftoversViewModel(leftoversService, settingsStore);
+        History = new HistoryViewModel(historyService);
+        InstallMonitor = new InstallMonitorViewModel(installMonitorService, settingsStore);
+        BrowserExtensions = new BrowserExtensionsViewModel(browserExtensionsService);
+        SoftwareHealth = new SoftwareHealthViewModel(softwareHealthService);
+        RecoveryVault = new RecoveryVaultViewModel(recoveryVaultService);
 
         _navigation = CreateNavigationDefinitions();
         _navigationByKey = _navigation.ToDictionary(item => item.Key, StringComparer.OrdinalIgnoreCase);
@@ -111,9 +129,9 @@ public class MainViewModel : ObservableObject, IDisposable
         ReloadAllCommand = new AsyncRelayCommand(async _ => await ReloadAllAsync());
         OpenAboutCommand = new RelayCommand(_ => IsAboutModalOpen = true);
         CloseAboutCommand = new RelayCommand(_ => IsAboutModalOpen = false);
-        OpenGitHubCommand = new RelayCommand(_ => UninstallService.OpenUrl("https://github.com/khanh779-9/zidimi-uninstaller"));
-        OpenReleasesCommand = new RelayCommand(_ => UninstallService.OpenUrl("https://github.com/khanh779-9/zidimi-uninstaller/releases"));
-        OpenIssuesCommand = new RelayCommand(_ => UninstallService.OpenUrl("https://github.com/khanh779-9/zidimi-uninstaller/issues"));
+        OpenGitHubCommand = new RelayCommand(_ => _applicationsService.OpenUrl("https://github.com/khanh779-9/zidimi-uninstaller"));
+        OpenReleasesCommand = new RelayCommand(_ => _applicationsService.OpenUrl("https://github.com/khanh779-9/zidimi-uninstaller/releases"));
+        OpenIssuesCommand = new RelayCommand(_ => _applicationsService.OpenUrl("https://github.com/khanh779-9/zidimi-uninstaller/issues"));
 
         Applications.ReloadRequested += RefreshDashboardSnapshot;
         Applications.HistoryChanged += () =>
@@ -153,7 +171,7 @@ public class MainViewModel : ObservableObject, IDisposable
             return;
 
         if (string.Equals(destination.Key, "apps", StringComparison.OrdinalIgnoreCase))
-            Applications.HideSystemComponents = AppSettings.Instance.HideSystemComponents;
+            Applications.HideSystemComponents = _settingsStore.HideSystemComponents;
         if (string.Equals(destination.Key, "health", StringComparison.OrdinalIgnoreCase))
             RefreshSoftwareHealthSnapshot();
         if (string.Equals(destination.Key, "recovery", StringComparison.OrdinalIgnoreCase))
@@ -242,7 +260,7 @@ public class MainViewModel : ObservableObject, IDisposable
 
     private async Task ReloadCoreAsync(bool loadAllModules)
     {
-        Applications.HideSystemComponents = AppSettings.Instance.HideSystemComponents;
+        Applications.HideSystemComponents = _settingsStore.HideSystemComponents;
         Dashboard.IsLoading = true;
 
         var applicationsTask = Applications.LoadAsync();
@@ -292,69 +310,69 @@ public class MainViewModel : ObservableObject, IDisposable
     private IReadOnlyList<NavigationDefinition> CreateNavigationDefinitions() =>
     [
         new(
-            "dashboard", "Sidebar_Dashboard", "Dashboard",
-            "Pages_DashboardTitle", "Dashboard",
-            "Pages_DashboardSubtitle", "Quick overview of installed applications",
+            "dashboard", "Lng.Sidebar.Dashboard", "Dashboard",
+            "Lng.Pages.DashboardTitle", "Dashboard",
+            "Lng.Pages.DashboardSubtitle", "Quick overview of installed applications",
             "StrokeIconDashboard", Dashboard),
         new(
-            "health", "Sidebar_SoftwareHealth", "Software Health",
-            "Pages_SoftwareHealthTitle", "Software Health",
-            "Pages_SoftwareHealthSubtitle", "Review software maintenance signals from loaded system data",
+            "health", "Lng.Sidebar.SoftwareHealth", "Software Health",
+            "Lng.Pages.SoftwareHealthTitle", "Software Health",
+            "Lng.Pages.SoftwareHealthSubtitle", "Review software maintenance signals from loaded system data",
             "StrokeIconShield", SoftwareHealth),
         new(
-            "apps", "Sidebar_Applications", "Applications",
-            "Pages_AppsTitle", "Installed Applications",
-            "Pages_AppsSubtitle", "Manage and uninstall software",
+            "apps", "Lng.Sidebar.Applications", "Applications",
+            "Lng.Pages.AppsTitle", "Installed Applications",
+            "Lng.Pages.AppsSubtitle", "Manage and uninstall software",
             "StrokeIconApps", Applications),
         new(
-            "store", "Sidebar_StoreApps", "Store Apps",
-            "Pages_StoreTitle", "Microsoft Store Apps",
-            "Pages_StoreSubtitle", "Manage UWP/MSIX packages",
+            "store", "Lng.Sidebar.StoreApps", "Store Apps",
+            "Lng.Pages.StoreTitle", "Microsoft Store Apps",
+            "Lng.Pages.StoreSubtitle", "Manage UWP/MSIX packages",
             "StrokeIconStore", StoreApps),
         new(
-            "packages", "Sidebar_Packages", "WinGet",
-            "Pages_PackagesTitle", "WinGet Packages",
-            "Pages_PackagesSubtitle", "Manage modern software packages",
+            "packages", "Lng.Sidebar.Packages", "WinGet",
+            "Lng.Pages.PackagesTitle", "WinGet Packages",
+            "Lng.Pages.PackagesSubtitle", "Manage modern software packages",
             "StrokeIconFolder", Packages),
         new(
-            "features", "Sidebar_Features", "Features",
-            "Pages_FeaturesTitle", "Windows Features",
-            "Pages_FeaturesSubtitle", "Enable or disable optional features (DISM)",
+            "features", "Lng.Sidebar.Features", "Features",
+            "Lng.Pages.FeaturesTitle", "Windows Features",
+            "Lng.Pages.FeaturesSubtitle", "Enable or disable optional features (DISM)",
             "StrokeIconShield", WindowsFeatures),
         new(
-            "startup", "Sidebar_Startup", "Startup",
-            "Pages_StartupTitle", "Windows Startup",
-            "Pages_StartupSubtitle", "Manage auto-start programs",
+            "startup", "Lng.Sidebar.Startup", "Startup",
+            "Lng.Pages.StartupTitle", "Windows Startup",
+            "Lng.Pages.StartupSubtitle", "Manage auto-start programs",
             "StrokeIconStartup", Startup),
         new(
-            "extensions", "Sidebar_BrowserExtensions", "Browser Extensions",
-            "Pages_BrowserExtensionsTitle", "Browser Extensions",
-            "Pages_BrowserExtensionsSubtitle", "Review extensions, profiles, permissions, and capability signals",
+            "extensions", "Lng.Sidebar.BrowserExtensions", "Browser Extensions",
+            "Lng.Pages.BrowserExtensionsTitle", "Browser Extensions",
+            "Lng.Pages.BrowserExtensionsSubtitle", "Review extensions, profiles, permissions, and capability signals",
             "StrokeIconGlobe", BrowserExtensions),
         new(
-            "monitor", "Sidebar_InstallMonitor", "Install Monitor",
-            "Pages_InstallMonitorTitle", "Install Monitor",
-            "Pages_InstallMonitorSubtitle", "Record installation changes and review logged programs",
+            "monitor", "Lng.Sidebar.InstallMonitor", "Install Monitor",
+            "Lng.Pages.InstallMonitorTitle", "Install Monitor",
+            "Lng.Pages.InstallMonitorSubtitle", "Record installation changes and review logged programs",
             "StrokeIconMemory", InstallMonitor),
         new(
-            "leftovers", "Sidebar_Leftovers", "Trace Cleaner",
-            "Pages_LeftoversTitle", "Leftovers Cleaner",
-            "Pages_LeftoversSubtitle", "Scan and clean orphaned files, folders, and registry keys",
+            "leftovers", "Lng.Sidebar.Leftovers", "Trace Cleaner",
+            "Lng.Pages.LeftoversTitle", "Leftovers Cleaner",
+            "Lng.Pages.LeftoversSubtitle", "Scan and clean orphaned files, folders, and registry keys",
             "StrokeIconTrash", Leftovers),
         new(
-            "recovery", "Sidebar_RecoveryVault", "Recovery Vault",
-            "Pages_RecoveryVaultTitle", "Recovery Vault",
-            "Pages_RecoveryVaultSubtitle", "Restore protected cleanup transactions without overwriting newer data",
+            "recovery", "Lng.RecoveryVaultV2.Sidebar_RecoveryVault", "Recovery Vault",
+            "Lng.RecoveryVaultV2.Pages_RecoveryVaultTitle", "Recovery Vault",
+            "Lng.RecoveryVaultV2.Pages_RecoveryVaultSubtitle", "Restore protected cleanup transactions without overwriting newer data",
             "StrokeIconRestore", RecoveryVault),
         new(
-            "history", "Sidebar_History", "History",
-            "Pages_HistoryTitle", "Uninstall History",
-            "Pages_HistorySubtitle", "Review completed, failed, and force-uninstall operations",
+            "history", "Lng.Sidebar.History", "History",
+            "Lng.Pages.HistoryTitle", "Uninstall History",
+            "Lng.Pages.HistorySubtitle", "Review completed, failed, and force-uninstall operations",
             "StrokeIconClock", History),
         new(
-            "settings", "Sidebar_Settings", "Settings",
-            "Pages_SettingsTitle", "Preferences",
-            "Pages_SettingsSubtitle", "Application behavior and configuration",
+            "settings", "Lng.Sidebar.Settings", "Settings",
+            "Lng.Pages.SettingsTitle", "Preferences",
+            "Lng.Pages.SettingsSubtitle", "Application behavior and configuration",
             "StrokeIconSettings", Settings)
     ];
 

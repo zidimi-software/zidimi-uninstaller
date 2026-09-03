@@ -1,16 +1,17 @@
 using System.Windows;
-using zidimi_uninstaller.Controls;
-using zidimi_uninstaller.Services;
-using zidimi_uninstaller.ViewModels;
+using Zidimi.Uninstaller.Controls;
+using Zidimi.Uninstaller.Infrastructure.Composition;
+using Zidimi.Uninstaller.ViewModels;
 
-namespace zidimi_uninstaller;
+namespace Zidimi.Uninstaller;
 
-public partial class MainWindow : ZWindow
+public partial class MainWindow : ZidimiWindow
 {
-    private readonly MainViewModel _viewModel = new();
+    private readonly MainViewModel _viewModel;
 
     public MainWindow()
     {
+        _viewModel = AppCompositionRoot.CreateMainViewModel();
         InitializeComponent();
         DataContext = _viewModel;
 
@@ -49,7 +50,7 @@ public partial class MainWindow : ZWindow
         ConfigureDialog(
             title,
             message,
-            LanguageManager.T("Dialogs_CloseBtn", "Close"),
+            LanguageManager.T("Lng.Dialogs.CloseBtn", "Close"),
             string.Empty,
             hideCancel: true,
             result: result);

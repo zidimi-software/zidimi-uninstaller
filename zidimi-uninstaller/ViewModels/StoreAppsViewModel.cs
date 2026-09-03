@@ -1,14 +1,16 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows.Data;
-using zidimi_uninstaller.Controls;
-using zidimi_uninstaller.Models;
-using zidimi_uninstaller.Services;
+using Zidimi.Uninstaller.Models;
+using Zidimi.Uninstaller.Services.Abstractions;
+using Zidimi.Uninstaller.Infrastructure.Notifications;
 
-namespace zidimi_uninstaller.ViewModels;
+namespace Zidimi.Uninstaller.ViewModels;
 
 public class StoreAppsViewModel : ObservableObject, IDisposable
 {
+    private readonly IStoreAppsService _storeAppsService;
+    private readonly ISettingsStore _settingsStore;
     public ObservableCollection<StoreAppEntry> Apps { get; } = new();
 
     private readonly ListCollectionView _itemsView;
@@ -43,7 +45,7 @@ public class StoreAppsViewModel : ObservableObject, IDisposable
     private int _selectedCount;
     public int SelectedCount { get => _selectedCount; set => SetProperty(ref _selectedCount, value); }
 
-    public string SelectedCountText => string.Format(LanguageManager.T("Store_SelectedCountText", "{0} Store apps selected"), SelectedCount);
+    public string SelectedCountText => string.Format(LanguageManager.T("Lng.Store.SelectedCountText", "{0} Store apps selected"), SelectedCount);
 
     public bool HasSelection => SelectedCount > 0;
 
@@ -65,8 +67,10 @@ public class StoreAppsViewModel : ObservableObject, IDisposable
 
     public event Action? ReloadRequested;
 
-    public StoreAppsViewModel()
+    public StoreAppsViewModel(IStoreAppsService storeAppsService, ISettingsStore settingsStore)
     {
+        _storeAppsService = storeAppsService;
+        _settingsStore = settingsStore;
         _itemsView = new ListCollectionView(Apps) { Filter = Filter };
 
         RescanCommand = new AsyncRelayCommand(async _ => await LoadAsync());
@@ -76,10 +80,10 @@ public class StoreAppsViewModel : ObservableObject, IDisposable
     public async Task LoadAsync()
     {
         IsLoading = true;
-        StatusText = LanguageManager.T("Status_ScanningStore", "Scanning Microsoft Store apps…");
+        StatusText = LanguageManager.T("Lng.Status.ScanningStore", "Scanning Microsoft Store apps…");
         try
         {
-            var list = await Task.Run(() => StoreAppService.GetStoreApps());
+            var list = await _storeAppsService.GetStoreAppsAsync();
             DetachEntries();
             Apps.Clear();
             foreach (var entry in list)
@@ -88,11 +92,11 @@ public class StoreAppsViewModel : ObservableObject, IDisposable
                 Apps.Add(entry);
             }
             SelectedApp = null;
-            StatusText = string.Format(LanguageManager.T("Status_StoreAppsCount", "{0} Store apps"), Apps.Count);
+            StatusText = string.Format(LanguageManager.T("Lng.Status.StoreAppsCount", "{0} Store apps"), Apps.Count);
         }
         catch
         {
-            StatusText = LanguageManager.T("Status_CannotReadStore", "Unable to read Store applications");
+            StatusText = LanguageManager.T("Lng.Status.CannotReadStore", "Unable to read Store applications");
         }
         finally
         {
@@ -150,14 +154,14 @@ public class StoreAppsViewModel : ObservableObject, IDisposable
         if (targets.Count == 0) return;
 
         var title = targets.Count == 1
-            ? LanguageManager.T("Dialogs_ConfirmUninstallSingleTitle", "Uninstall Application")
-            : string.Format(LanguageManager.T("Dialogs_ConfirmUninstallMultiTitle", "Uninstall {0} Applications"), targets.Count);
+            ? LanguageManager.T("Lng.Dialogs.ConfirmUninstallSingleTitle", "Uninstall Application")
+            : string.Format(LanguageManager.T("Lng.Dialogs.ConfirmUninstallMultiTitle", "Uninstall {0} Applications"), targets.Count);
         var msg = targets.Count == 1
-            ? string.Format(LanguageManager.T("Dialogs_ConfirmUninstallSingleMsg", "Are you sure you want to uninstall \"{0}\"?"), targets[0].DisplayName)
-            : string.Format(LanguageManager.T("Dialogs_ConfirmUninstallMultiMsg", "Are you sure you want to uninstall {0} selected applications?"), targets.Count);
-        var btn = LanguageManager.T("Dialogs_ConfirmBtn", "Uninstall");
+            ? string.Format(LanguageManager.T("Lng.Dialogs.ConfirmUninstallSingleMsg", "Are you sure you want to uninstall \"{0}\"?"), targets[0].DisplayName)
+            : string.Format(LanguageManager.T("Lng.Dialogs.ConfirmUninstallMultiMsg", "Are you sure you want to uninstall {0} selected applications?"), targets.Count);
+        var btn = LanguageManager.T("Lng.Dialogs.ConfirmBtn", "Uninstall");
 
-        if (AppSettings.Instance.ConfirmBeforeUninstall)
+        if (_settingsStore.ConfirmBeforeUninstall)
         {
             var ok = await AppServices.Dialog.ConfirmAsync(title, msg, btn);
             if (!ok) return;
@@ -166,9 +170,16 @@ public class StoreAppsViewModel : ObservableObject, IDisposable
         int removed = 0;
         foreach (var entry in targets)
         {
+            var success = false;
             entry.IsUninstalling = true;
-            var success = await Task.Run(() => StoreAppService.Uninstall(entry));
-            entry.IsUninstalling = false;
+            try
+            {
+                success = await _storeAppsService.UninstallAsync(entry);
+            }
+            finally
+            {
+                entry.IsUninstalling = false;
+            }
 
             if (success)
             {
@@ -180,13 +191,13 @@ public class StoreAppsViewModel : ObservableObject, IDisposable
             }
             else
             {
-                AppServices.Toast.Show(string.Format(LanguageManager.T("Toasts_StoreUninstallFailed", "Failed to uninstall \"{0}\". Check administrator privileges."), entry.DisplayName), ZToastType.Error);
+                AppServices.Toast.Show(string.Format(LanguageManager.T("Lng.Toasts.StoreUninstallFailed", "Failed to uninstall \"{0}\". Check administrator privileges."), entry.DisplayName), NotificationKind.Error);
             }
         }
 
         if (removed > 0)
         {
-            AppServices.Toast.Show(string.Format(LanguageManager.T("Toasts_StoreUninstallSuccess", "Successfully uninstalled {0} Store app(s)."), removed), ZToastType.Success);
+            AppServices.Toast.Show(string.Format(LanguageManager.T("Lng.Toasts.StoreUninstallSuccess", "Successfully uninstalled {0} Store app(s)."), removed), NotificationKind.Success);
             UpdateCounts();
             ReloadRequested?.Invoke();
         }

@@ -1,11 +1,11 @@
-<controls:ZWindow x:Class="zidimi_uninstaller.MainWindow"
+<controls:ZidimiWindow x:Class="Zidimi.Uninstaller.MainWindow"
                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-               xmlns:controls="clr-namespace:zidimi_uninstaller.Controls"
-               xmlns:views="clr-namespace:zidimi_uninstaller.Views"
-               xmlns:vm="clr-namespace:zidimi_uninstaller.ViewModels"
+               xmlns:controls="clr-namespace:Zidimi.Uninstaller.Controls"
+               xmlns:views="clr-namespace:Zidimi.Uninstaller.Views"
+               xmlns:vm="clr-namespace:Zidimi.Uninstaller.ViewModels"
                mc:Ignorable="d"
                WindowStyle="SingleBorderWindow"
                Title="Zidimi Uninstaller" Height="680" Width="1040"
@@ -42,11 +42,11 @@
                     <TextBlock Text="{Binding PageTitle}"
                                FontSize="22"
                                FontWeight="SemiBold"
-                               Foreground="{StaticResource ZBrushBlack}"/>
+                               Foreground="{DynamicResource TextPrimaryBrush}"/>
                     <TextBlock Text="{Binding PageSubtitle}"
                                Margin="0,3,0,0"
                                FontSize="12"
-                               Foreground="{StaticResource ZBrushGray}"/>
+                               Foreground="{DynamicResource TextSecondaryBrush}"/>
                 </StackPanel>
             </Border>
 
@@ -96,7 +96,7 @@
         </Grid>
 
         <!-- Confirmation dialog -->
-        <controls:ZDialog Grid.Column="0" Grid.ColumnSpan="2" x:Name="ConfirmDialog"
+        <controls:ZidimiDialog Grid.Column="0" Grid.ColumnSpan="2" x:Name="ConfirmDialog"
                           Panel.ZIndex="100"/>
 
         <!-- About Modal Overlay -->
@@ -140,8 +140,8 @@
         </Grid>
 
         <!-- Toast notifications -->
-        <controls:ZToastHost Grid.Column="1" x:Name="ToastHost"
+        <controls:ZidimiToastHost Grid.Column="1" x:Name="ToastHost"
                              HorizontalAlignment="Right" VerticalAlignment="Top"
                              Margin="0,64,14,0" Panel.ZIndex="90"/>
     </Grid>
-</controls:ZWindow>
+</controls:ZidimiWindow>

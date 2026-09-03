@@ -1,10 +1,10 @@
-<UserControl x:Class="zidimi_uninstaller.Views.SidebarView"
+<UserControl x:Class="Zidimi.Uninstaller.Views.SidebarView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:controls="clr-namespace:zidimi_uninstaller.Controls"
-             xmlns:services="clr-namespace:zidimi_uninstaller.Services"
+             xmlns:controls="clr-namespace:Zidimi.Uninstaller.Controls"
+             xmlns:services="clr-namespace:Zidimi.Uninstaller.Infrastructure.Localization"
              mc:Ignorable="d"
              d:DesignWidth="216" d:DesignHeight="680"
              Width="216">
@@ -27,7 +27,7 @@
                 <ItemsControl ItemsSource="{Binding NavItems}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <controls:ZNavButton Content="{Binding Title}"
+                            <controls:ZidimiNavButton Content="{Binding Title}"
                                                  Icon="{Binding Icon}"
                                                  IsActive="{Binding IsActive}"
                                                  AutomationProperties.Name="{Binding Title}"
@@ -65,21 +65,21 @@
                     </Border>
 
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
-                        <controls:ZIconButton Icon="{StaticResource StrokeIconReloadAll}"
+                        <controls:ZidimiIconButton Icon="{StaticResource StrokeIconReloadAll}"
                                               Variant="Sidebar"
                                               GlyphSize="14"
                                               Foreground="{StaticResource ZBrushSidebarText}"
                                               Command="{Binding ReloadAllCommand}"
-                                              ToolTip="{Binding [Sidebar_ReloadAll], Source={x:Static services:LanguageManager.Instance}}"
-                                              AutomationProperties.Name="{Binding [Sidebar_ReloadAll], Source={x:Static services:LanguageManager.Instance}}"/>
-                        <controls:ZIconButton Icon="{StaticResource StrokeIconInfo}"
+                                              ToolTip="{Binding [Lng.Sidebar.ReloadAll], Source={x:Static services:LanguageManager.Instance}}"
+                                              AutomationProperties.Name="{Binding [Lng.Sidebar.ReloadAll], Source={x:Static services:LanguageManager.Instance}}"/>
+                        <controls:ZidimiIconButton Icon="{StaticResource StrokeIconInfo}"
                                               Variant="Sidebar"
                                               GlyphSize="14"
                                               Foreground="{StaticResource ZBrushSidebarText}"
                                               Margin="3,0,0,0"
                                               Command="{Binding OpenAboutCommand}"
-                                              ToolTip="{Binding [Sidebar_About], Source={x:Static services:LanguageManager.Instance}}"
-                                              AutomationProperties.Name="{Binding [Sidebar_About], Source={x:Static services:LanguageManager.Instance}}"/>
+                                              ToolTip="{Binding [Lng.Sidebar.About], Source={x:Static services:LanguageManager.Instance}}"
+                                              AutomationProperties.Name="{Binding [Lng.Sidebar.About], Source={x:Static services:LanguageManager.Instance}}"/>
                     </StackPanel>
                 </Grid>
             </Grid>

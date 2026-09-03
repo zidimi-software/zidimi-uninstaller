@@ -3,9 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json.Serialization;
-using zidimi_uninstaller.Services;
 
-namespace zidimi_uninstaller.Models;
+namespace Zidimi.Uninstaller.Models;
 
 public enum InstallArtifactKind
 {
@@ -45,28 +44,28 @@ public sealed class InstallLogArtifact
     [JsonIgnore]
     public string TypeText => Kind switch
     {
-        InstallArtifactKind.File => LanguageManager.T("InstallMonitor_TypeFile", "File"),
-        InstallArtifactKind.Directory => LanguageManager.T("InstallMonitor_TypeFolder", "Folder"),
-        InstallArtifactKind.RegistryKey => LanguageManager.T("InstallMonitor_TypeRegistry", "Registry"),
-        InstallArtifactKind.WindowsService => LanguageManager.T("InstallMonitor_TypeService", "Service"),
-        InstallArtifactKind.ScheduledTask => LanguageManager.T("InstallMonitor_TypeTask", "Task"),
-        InstallArtifactKind.EnvironmentPath => LanguageManager.T("InstallMonitor_TypePath", "PATH"),
-        InstallArtifactKind.EnvironmentVariable => LanguageManager.T("InstallMonitor_TypeEnvironment", "Environment"),
-        InstallArtifactKind.FirewallRule => LanguageManager.T("InstallMonitor_TypeFirewall", "Firewall"),
+        InstallArtifactKind.File => LanguageManager.T("Lng.InstallMonitor.TypeFile", "File"),
+        InstallArtifactKind.Directory => LanguageManager.T("Lng.InstallMonitor.TypeFolder", "Folder"),
+        InstallArtifactKind.RegistryKey => LanguageManager.T("Lng.InstallMonitor.TypeRegistry", "Registry"),
+        InstallArtifactKind.WindowsService => LanguageManager.T("Lng.InstallMonitor.TypeService", "Service"),
+        InstallArtifactKind.ScheduledTask => LanguageManager.T("Lng.InstallMonitor.TypeTask", "Task"),
+        InstallArtifactKind.EnvironmentPath => LanguageManager.T("Lng.InstallMonitor.TypePath", "PATH"),
+        InstallArtifactKind.EnvironmentVariable => LanguageManager.T("Lng.InstallMonitor.TypeEnvironment", "Environment"),
+        InstallArtifactKind.FirewallRule => LanguageManager.T("Lng.InstallMonitor.TypeFirewall", "Firewall"),
         _ => Kind.ToString()
     };
 
     [JsonIgnore]
     public string ChangeText => Change switch
     {
-        InstallArtifactChange.Created => LanguageManager.T("InstallMonitor_ChangeCreated", "Created"),
-        InstallArtifactChange.Modified => LanguageManager.T("InstallMonitor_ChangeModified", "Modified"),
-        _ => LanguageManager.T("InstallMonitor_ChangeObserved", "Observed")
+        InstallArtifactChange.Created => LanguageManager.T("Lng.InstallMonitor.ChangeCreated", "Created"),
+        InstallArtifactChange.Modified => LanguageManager.T("Lng.InstallMonitor.ChangeModified", "Modified"),
+        _ => LanguageManager.T("Lng.InstallMonitor.ChangeObserved", "Observed")
     };
 
     [JsonIgnore]
     public string ConfidenceText => string.Format(
-        LanguageManager.T("InstallMonitor_Confidence", "{0}% confidence"),
+        LanguageManager.T("Lng.InstallMonitor.Confidence", "{0}% confidence"),
         Math.Clamp(ConfidenceScore, 0, 100));
 
     [JsonIgnore]
@@ -121,23 +120,23 @@ public sealed class InstallLogEntry
             var parts = new List<string>();
             if (!string.IsNullOrWhiteSpace(Publisher)) parts.Add(Publisher);
             if (!string.IsNullOrWhiteSpace(Version)) parts.Add("v" + Version);
-            parts.Add(string.Format(LanguageManager.T("InstallMonitor_ArtifactCount", "{0} artifact(s)"), Artifacts.Count));
+            parts.Add(string.Format(LanguageManager.T("Lng.InstallMonitor.ArtifactCount", "{0} artifact(s)"), Artifacts.Count));
             return string.Join(" · ", parts);
         }
     }
 
     [JsonIgnore]
     public string ResolutionText => ResolvedApplication
-        ? LanguageManager.T("InstallMonitor_Resolved", "Resolved application")
-        : LanguageManager.T("InstallMonitor_Unresolved", "Unresolved capture");
+        ? LanguageManager.T("Lng.InstallMonitor.Resolved", "Resolved application")
+        : LanguageManager.T("Lng.InstallMonitor.Unresolved", "Unresolved capture");
 
     [JsonIgnore]
     public string ResolutionVariant => ResolvedApplication ? "Success" : "Info";
 
     [JsonIgnore]
     public string InstallStateText => IsCurrentlyInstalled
-        ? LanguageManager.T("InstallMonitor_StillInstalled", "Installed")
-        : LanguageManager.T("InstallMonitor_NotInstalled", "Not installed");
+        ? LanguageManager.T("Lng.InstallMonitor.StillInstalled", "Installed")
+        : LanguageManager.T("Lng.InstallMonitor.NotInstalled", "Not installed");
 
     [JsonIgnore]
     public string InstallStateVariant => IsCurrentlyInstalled ? "Accent" : "Neutral";

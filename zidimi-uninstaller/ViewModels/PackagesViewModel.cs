@@ -1,14 +1,15 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows.Data;
-using zidimi_uninstaller.Controls;
-using zidimi_uninstaller.Models;
-using zidimi_uninstaller.Services;
+using Zidimi.Uninstaller.Models;
+using Zidimi.Uninstaller.Services.Abstractions;
+using Zidimi.Uninstaller.Infrastructure.Notifications;
 
-namespace zidimi_uninstaller.ViewModels;
+namespace Zidimi.Uninstaller.ViewModels;
 
 public class PackagesViewModel : ObservableObject
 {
+    private readonly IPackagesService _packagesService;
     public ObservableCollection<PackageEntry> Packages { get; } = new();
 
     private readonly ListCollectionView _itemsView;
@@ -60,8 +61,9 @@ public class PackagesViewModel : ObservableObject
     public AsyncRelayCommand UninstallCommand { get; }
     public AsyncRelayCommand UpgradeCommand { get; }
 
-    public PackagesViewModel()
+    public PackagesViewModel(IPackagesService packagesService)
     {
+        _packagesService = packagesService;
         _itemsView = new ListCollectionView(Packages) { Filter = Filter };
 
         RescanCommand = new AsyncRelayCommand(async _ => await LoadAsync());
@@ -72,17 +74,17 @@ public class PackagesViewModel : ObservableObject
     public async Task LoadAsync()
     {
         IsLoading = true;
-        StatusText = LanguageManager.T("Status_ScanningPackages", "Scanning packages from WinGet…");
+        StatusText = LanguageManager.T("Lng.Status.ScanningPackages", "Scanning packages from WinGet…");
         try
         {
-            var list = await Task.Run(() => WinGetService.GetInstalledPackages());
+            var list = await _packagesService.GetInstalledPackagesAsync();
             Packages.Clear();
             foreach (var item in list) Packages.Add(item);
-            StatusText = string.Format(LanguageManager.T("Status_PackagesCount", "{0} packages"), Packages.Count);
+            StatusText = string.Format(LanguageManager.T("Lng.Status.PackagesCount", "{0} packages"), Packages.Count);
         }
         catch
         {
-            StatusText = LanguageManager.T("Status_CannotReadPackages", "Unable to read WinGet packages");
+            StatusText = LanguageManager.T("Lng.Status.CannotReadPackages", "Unable to read WinGet packages");
         }
         finally
         {
@@ -112,51 +114,65 @@ public class PackagesViewModel : ObservableObject
     private async Task UninstallAsync(object? param)
     {
         var target = param as PackageEntry ?? SelectedPackage;
-        if (target == null) return;
+        if (target == null || target.IsOperating) return;
 
-        var title = LanguageManager.T("Dialogs_PackageUninstallTitle", "Uninstall WinGet Package");
-        var msg = string.Format(LanguageManager.T("Dialogs_PackageUninstallMsg", "Are you sure you want to remove package \"{0}\" (ID: {1})?"), target.Name, target.Id);
-        var btn = LanguageManager.T("Dialogs_ConfirmBtn", "Uninstall");
+        var title = LanguageManager.T("Lng.Dialogs.PackageUninstallTitle", "Uninstall WinGet Package");
+        var msg = string.Format(LanguageManager.T("Lng.Dialogs.PackageUninstallMsg", "Are you sure you want to remove package \"{0}\" (ID: {1})?"), target.Name, target.Id);
+        var btn = LanguageManager.T("Lng.Dialogs.ConfirmBtn", "Uninstall");
 
         var ok = await AppServices.Dialog.ConfirmAsync(title, msg, btn);
         if (!ok) return;
 
+        var success = false;
         target.IsOperating = true;
-        var success = await Task.Run(() => WinGetService.UninstallPackage(target));
-        target.IsOperating = false;
+        try
+        {
+            success = await _packagesService.UninstallPackageAsync(target);
+        }
+        finally
+        {
+            target.IsOperating = false;
+        }
 
         if (success)
         {
             Packages.Remove(target);
             UpdateCounts();
-            AppServices.Toast.Show(string.Format(LanguageManager.T("Toasts_PackageUninstallSuccess", "Uninstalled \"{0}\"."), target.Name), ZToastType.Success);
+            AppServices.Toast.Show(string.Format(LanguageManager.T("Lng.Toasts.PackageUninstallSuccess", "Uninstalled \"{0}\"."), target.Name), NotificationKind.Success);
         }
         else
         {
-            AppServices.Toast.Show(string.Format(LanguageManager.T("Toasts_PackageUninstallFailed", "Failed to uninstall \"{0}\"."), target.Name), ZToastType.Error);
+            AppServices.Toast.Show(string.Format(LanguageManager.T("Lng.Toasts.PackageUninstallFailed", "Failed to uninstall \"{0}\"."), target.Name), NotificationKind.Error);
         }
     }
 
     private async Task UpgradeAsync(object? param)
     {
         var target = param as PackageEntry ?? SelectedPackage;
-        if (target == null) return;
+        if (target == null || target.IsOperating) return;
 
         target.IsOperating = true;
-        AppServices.Toast.Show(string.Format(LanguageManager.T("Toasts_PackageUpgrading", "Upgrading \"{0}\" to latest version…"), target.Name), ZToastType.Info);
-        var success = await Task.Run(() => WinGetService.UpgradePackage(target));
-        target.IsOperating = false;
+        AppServices.Toast.Show(string.Format(LanguageManager.T("Lng.Toasts.PackageUpgrading", "Upgrading \"{0}\" to latest version…"), target.Name), NotificationKind.Info);
+        var success = false;
+        try
+        {
+            success = await _packagesService.UpgradePackageAsync(target);
+        }
+        finally
+        {
+            target.IsOperating = false;
+        }
 
         if (success)
         {
             target.Version = target.AvailableVersion;
             target.AvailableVersion = string.Empty;
             UpdateCounts();
-            AppServices.Toast.Show(string.Format(LanguageManager.T("Toasts_PackageUpgradeSuccess", "Successfully upgraded \"{0}\"!"), target.Name), ZToastType.Success);
+            AppServices.Toast.Show(string.Format(LanguageManager.T("Lng.Toasts.PackageUpgradeSuccess", "Successfully upgraded \"{0}\"!"), target.Name), NotificationKind.Success);
         }
         else
         {
-            AppServices.Toast.Show(string.Format(LanguageManager.T("Toasts_PackageUpgradeFailed", "Failed to upgrade \"{0}\"."), target.Name), ZToastType.Error);
+            AppServices.Toast.Show(string.Format(LanguageManager.T("Lng.Toasts.PackageUpgradeFailed", "Failed to upgrade \"{0}\"."), target.Name), NotificationKind.Error);
         }
     }
 }

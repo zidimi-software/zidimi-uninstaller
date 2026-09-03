@@ -1,12 +1,14 @@
 using System.Collections.ObjectModel;
 using System.Windows.Data;
-using zidimi_uninstaller.Models;
-using zidimi_uninstaller.Services;
+using Zidimi.Uninstaller.Models;
+using Zidimi.Uninstaller.Services.Abstractions;
 
-namespace zidimi_uninstaller.ViewModels;
+
+namespace Zidimi.Uninstaller.ViewModels;
 
 public class HistoryViewModel : ObservableObject, IDisposable
 {
+    private readonly IUninstallHistoryService _historyService;
     public ObservableCollection<UninstallHistoryEntry> Entries { get; } = new();
     private readonly ListCollectionView _itemsView;
     public System.ComponentModel.ICollectionView ItemsView => _itemsView;
@@ -43,8 +45,9 @@ public class HistoryViewModel : ObservableObject, IDisposable
 
     public event Action<ApplicationEntry>? ScanLeftoversRequested;
 
-    public HistoryViewModel()
+    public HistoryViewModel(IUninstallHistoryService historyService)
     {
+        _historyService = historyService;
         _itemsView = new ListCollectionView(Entries) { Filter = Filter };
         RefreshCommand = new RelayCommand(_ => Load());
         ClearCommand = new AsyncRelayCommand(async _ => await ClearAsync());
@@ -61,11 +64,11 @@ public class HistoryViewModel : ObservableObject, IDisposable
     public void Load()
     {
         Entries.Clear();
-        foreach (var entry in UninstallHistoryService.Load())
+        foreach (var entry in _historyService.Load())
             Entries.Add(entry);
 
         _itemsView.Refresh();
-        StatusText = string.Format(LanguageManager.T("History_Status", "{0} uninstall event(s) recorded"), Entries.Count);
+        StatusText = string.Format(LanguageManager.T("Lng.History.Status", "{0} uninstall event(s) recorded"), Entries.Count);
         UpdateStats();
     }
 
@@ -73,12 +76,12 @@ public class HistoryViewModel : ObservableObject, IDisposable
     {
         if (Entries.Count == 0) return;
         var ok = await AppServices.Dialog.ConfirmAsync(
-            LanguageManager.T("History_ClearTitle", "Clear Uninstall History"),
-            LanguageManager.T("History_ClearMessage", "Clear the uninstall history? This does not restore or remove any applications."),
-            LanguageManager.T("History_Clear", "Clear History"));
+            LanguageManager.T("Lng.History.ClearTitle", "Clear Uninstall History"),
+            LanguageManager.T("Lng.History.ClearMessage", "Clear the uninstall history? This does not restore or remove any applications."),
+            LanguageManager.T("Lng.History.Clear", "Clear History"));
         if (!ok) return;
 
-        UninstallHistoryService.Clear();
+        _historyService.Clear();
         Load();
     }
 
@@ -95,7 +98,7 @@ public class HistoryViewModel : ObservableObject, IDisposable
 
     private void OnLanguageChanged()
     {
-        StatusText = string.Format(LanguageManager.T("History_Status", "{0} uninstall event(s) recorded"), Entries.Count);
+        StatusText = string.Format(LanguageManager.T("Lng.History.Status", "{0} uninstall event(s) recorded"), Entries.Count);
         _itemsView.Refresh();
         UpdateStats();
     }

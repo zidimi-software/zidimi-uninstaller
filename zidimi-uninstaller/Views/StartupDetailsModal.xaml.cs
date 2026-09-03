@@ -1,6 +1,6 @@
 using System.Windows.Controls;
 
-namespace zidimi_uninstaller.Views;
+namespace Zidimi.Uninstaller.Views;
 
 public partial class StartupDetailsModal : UserControl
 {

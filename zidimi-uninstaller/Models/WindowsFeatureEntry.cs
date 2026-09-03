@@ -1,7 +1,6 @@
-using zidimi_uninstaller.Services;
-using zidimi_uninstaller.ViewModels;
+using Zidimi.Uninstaller.ViewModels;
 
-namespace zidimi_uninstaller.Models;
+namespace Zidimi.Uninstaller.Models;
 public class WindowsFeatureEntry : ObservableObject
 {
     public string Name { get; init; } = string.Empty;
@@ -30,7 +29,7 @@ public class WindowsFeatureEntry : ObservableObject
     }
 
     public string StatusText => IsEnabled
-        ? LanguageManager.T("Features_StatusEnabled", "Enabled")
-        : LanguageManager.T("Features_StatusDisabled", "Disabled");
+        ? LanguageManager.T("Lng.Features.StatusEnabled", "Enabled")
+        : LanguageManager.T("Lng.Features.StatusDisabled", "Disabled");
     public string StatusBadgeVariant => IsEnabled ? "Success" : "Neutral";
 }

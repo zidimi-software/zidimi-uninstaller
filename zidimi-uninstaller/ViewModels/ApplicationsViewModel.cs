@@ -2,11 +2,12 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
 using System.Windows.Data;
-using zidimi_uninstaller.Controls;
-using zidimi_uninstaller.Models;
-using zidimi_uninstaller.Services;
+using Zidimi.Uninstaller.Models;
+using Zidimi.Uninstaller.Services.Abstractions;
+using Zidimi.Uninstaller.Infrastructure.Notifications;
 
-namespace zidimi_uninstaller.ViewModels;
+
+namespace Zidimi.Uninstaller.ViewModels;
 
 public class SortOption : ObservableObject
 {
@@ -28,6 +29,10 @@ public class SortOption : ObservableObject
 
 public class ApplicationsViewModel : ObservableObject, IDisposable
 {
+    private readonly IApplicationsService _applicationsService;
+    private readonly IUninstallHistoryService _historyService;
+    private readonly ISettingsStore _settingsStore;
+
     public ObservableCollection<ApplicationEntry> Apps { get; } = new();
     private readonly SemaphoreSlim _operationGate = new(1, 1);
 
@@ -36,10 +41,10 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
 
     public ObservableCollection<SortOption> SortOptions { get; } = new()
     {
-        new SortOption("Name", LanguageManager.T("Apps_SortName", "Application Name")),
-        new SortOption("Publisher", LanguageManager.T("Apps_SortPublisher", "Publisher")),
-        new SortOption("Size", LanguageManager.T("Apps_SortSize", "Size")),
-        new SortOption("Date", LanguageManager.T("Apps_SortDate", "Installation Date"))
+        new SortOption("Name", LanguageManager.T("Lng.Apps.SortName", "Application Name")),
+        new SortOption("Publisher", LanguageManager.T("Lng.Apps.SortPublisher", "Publisher")),
+        new SortOption("Size", LanguageManager.T("Lng.Apps.SortSize", "Size")),
+        new SortOption("Date", LanguageManager.T("Lng.Apps.SortDate", "Installation Date"))
     };
 
     private SortOption _selectedSort;
@@ -125,7 +130,7 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
     private int _selectedCount;
     public int SelectedCount { get => _selectedCount; set => SetProperty(ref _selectedCount, value); }
 
-    public string SelectedCountText => string.Format(LanguageManager.T("Apps_SelectedCountText", "{0} apps selected"), SelectedCount);
+    public string SelectedCountText => string.Format(LanguageManager.T("Lng.Apps.SelectedCountText", "{0} apps selected"), SelectedCount);
 
     public bool HasSelection => SelectedCount > 0;
     public bool NoSelection => SelectedCount == 0;
@@ -178,8 +183,8 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
     private CancellationTokenSource? _hunterCancellation;
 
     public string HunterButtonText => IsHunterActive
-        ? LanguageManager.T("Apps_HunterCancel", "Cancel Hunter")
-        : LanguageManager.T("Apps_HunterMode", "Hunter Mode");
+        ? LanguageManager.T("Lng.Apps.HunterCancel", "Cancel Hunter")
+        : LanguageManager.T("Lng.Apps.HunterMode", "Hunter Mode");
 
     public AsyncRelayCommand RescanCommand { get; }
     public AsyncRelayCommand UninstallCommand { get; }
@@ -201,10 +206,13 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
     public event Action? HistoryChanged;
     public event Action<ApplicationEntry>? DeepCleanRequested;
 
-    public ApplicationsViewModel()
+    public ApplicationsViewModel(IApplicationsService applicationsService, IUninstallHistoryService historyService, ISettingsStore settingsStore)
     {
+        _applicationsService = applicationsService;
+        _historyService = historyService;
+        _settingsStore = settingsStore;
         _selectedSort = SortOptions[0];
-        _hideSystemComponents = AppSettings.Instance.HideSystemComponents;
+        _hideSystemComponents = _settingsStore.HideSystemComponents;
 
         _itemsView = new ListCollectionView(Apps)
         {
@@ -227,7 +235,7 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
 
         RescanCommand = new AsyncRelayCommand(async _ => await LoadAsync());
         UninstallCommand = new AsyncRelayCommand(async p => await RunExclusiveOperationAsync(
-            () => UninstallAsync(quiet: AppSettings.Instance.PreferQuietUninstall, param: p)));
+            () => UninstallAsync(quiet: _settingsStore.PreferQuietUninstall, param: p)));
         QuietUninstallCommand = new AsyncRelayCommand(async p => await RunExclusiveOperationAsync(
             () => UninstallAsync(quiet: true, param: p)));
         ForceRemoveCommand = new AsyncRelayCommand(async p => await RunExclusiveOperationAsync(
@@ -249,10 +257,10 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
 
     private void OnLanguageChanged()
     {
-        SortOptions[0].Label = LanguageManager.T("Apps_SortName", "Application Name");
-        SortOptions[1].Label = LanguageManager.T("Apps_SortPublisher", "Publisher");
-        SortOptions[2].Label = LanguageManager.T("Apps_SortSize", "Size");
-        SortOptions[3].Label = LanguageManager.T("Apps_SortDate", "Installation Date");
+        SortOptions[0].Label = LanguageManager.T("Lng.Apps.SortName", "Application Name");
+        SortOptions[1].Label = LanguageManager.T("Lng.Apps.SortPublisher", "Publisher");
+        SortOptions[2].Label = LanguageManager.T("Lng.Apps.SortSize", "Size");
+        SortOptions[3].Label = LanguageManager.T("Lng.Apps.SortDate", "Installation Date");
         OnPropertyChanged(nameof(HunterButtonText));
         UpdateCounts();
     }
@@ -260,10 +268,10 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
     public async Task LoadAsync()
     {
         IsLoading = true;
-        StatusText = LanguageManager.T("Status_ScanningRegistry", "Scanning registry…");
+        StatusText = LanguageManager.T("Lng.Status.ScanningRegistry", "Scanning registry…");
         try
         {
-            var list = await Task.Run(() => RegistryService.GetInstalledApplications());
+            var list = await _applicationsService.GetInstalledApplicationsAsync();
             DetachEntries();
             Apps.Clear();
             foreach (var entry in list)
@@ -273,11 +281,11 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
             }
             SelectedApp = null;
             ForceTarget = null;
-            StatusText = string.Format(LanguageManager.T("Status_AppsCount", "{0} applications"), Apps.Count);
+            StatusText = string.Format(LanguageManager.T("Lng.Status.AppsCount", "{0} applications"), Apps.Count);
         }
         catch
         {
-            StatusText = LanguageManager.T("Status_CannotReadApps", "Unable to read installed applications");
+            StatusText = LanguageManager.T("Lng.Status.CannotReadApps", "Unable to read installed applications");
         }
         finally
         {
@@ -294,7 +302,7 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
             if (entry.Icon != null) continue;
             try
             {
-                entry.Icon = await Task.Run(() => IconService.GetIcon(entry.DisplayIconPath));
+                entry.Icon = await _applicationsService.GetIconAsync(entry.DisplayIconPath);
             }
             catch
             {
@@ -397,8 +405,8 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
         if (!await _operationGate.WaitAsync(0))
         {
             AppServices.Toast.Show(
-                LanguageManager.T("Toasts_OperationAlreadyRunning", "Another uninstall operation is already running."),
-                ZToastType.Warning);
+                LanguageManager.T("Lng.Toasts.OperationAlreadyRunning", "Another uninstall operation is already running."),
+                NotificationKind.Warning);
             return;
         }
 
@@ -417,32 +425,32 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
         var targets = GetTargets(param);
         if (targets.Count == 0) return;
 
-        if (AppSettings.Instance.ConfirmBeforeUninstall)
+        if (_settingsStore.ConfirmBeforeUninstall)
         {
             var title = targets.Count == 1
-                ? LanguageManager.T("Dialogs_ConfirmUninstallSingleTitle", "Uninstall Application")
-                : string.Format(LanguageManager.T("Dialogs_ConfirmUninstallMultiTitle", "Uninstall {0} Applications"), targets.Count);
+                ? LanguageManager.T("Lng.Dialogs.ConfirmUninstallSingleTitle", "Uninstall Application")
+                : string.Format(LanguageManager.T("Lng.Dialogs.ConfirmUninstallMultiTitle", "Uninstall {0} Applications"), targets.Count);
             var msg = targets.Count == 1
-                ? string.Format(LanguageManager.T("Dialogs_ConfirmUninstallSingleMsg", "Are you sure you want to uninstall \"{0}\"?"), targets[0].DisplayName)
-                : string.Format(LanguageManager.T("Dialogs_ConfirmUninstallMultiMsg", "Are you sure you want to uninstall {0} selected applications? They will be processed one at a time."), targets.Count);
-            var btn = LanguageManager.T("Dialogs_ConfirmBtn", "Uninstall");
+                ? string.Format(LanguageManager.T("Lng.Dialogs.ConfirmUninstallSingleMsg", "Are you sure you want to uninstall \"{0}\"?"), targets[0].DisplayName)
+                : string.Format(LanguageManager.T("Lng.Dialogs.ConfirmUninstallMultiMsg", "Are you sure you want to uninstall {0} selected applications? They will be processed one at a time."), targets.Count);
+            var btn = LanguageManager.T("Lng.Dialogs.ConfirmBtn", "Uninstall");
 
             if (!await AppServices.Dialog.ConfirmAsync(title, msg, btn))
                 return;
         }
 
-        if (AppSettings.Instance.CreateRestorePoint)
+        if (_settingsStore.CreateRestorePoint)
         {
             var appDesc = targets.Count == 1 ? targets[0].DisplayName : $"{targets.Count} applications";
-            AppServices.Toast.Show(LanguageManager.T("Toasts_CreatingRestorePoint", "Creating System Restore Point…"), ZToastType.Info);
-            await Task.Run(() => RestorePointService.CreateRestorePoint(appDesc));
+            AppServices.Toast.Show(LanguageManager.T("Lng.Toasts.CreatingRestorePoint", "Creating System Restore Point…"), NotificationKind.Info);
+            await _applicationsService.CreateRestorePointAsync(appDesc);
         }
 
         var successful = new List<ApplicationEntry>();
         var failed = 0;
         var actionName = quiet
-            ? LanguageManager.T("History_ActionQuiet", "Quiet uninstall")
-            : LanguageManager.T("History_ActionStandard", "Uninstall");
+            ? LanguageManager.T("Lng.History.ActionQuiet", "Quiet uninstall")
+            : LanguageManager.T("Lng.History.ActionStandard", "Uninstall");
 
         for (var index = 0; index < targets.Count; index++)
         {
@@ -450,29 +458,25 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
             var startedAt = DateTime.Now;
             entry.IsUninstalling = true;
             StatusText = string.Format(
-                LanguageManager.T("Status_UninstallQueue", "Uninstall queue {0}/{1}: {2}"),
+                LanguageManager.T("Lng.Status.UninstallQueue", "Uninstall queue {0}/{1}: {2}"),
                 index + 1,
                 targets.Count,
                 entry.DisplayName);
 
             try
             {
-                if (AppSettings.Instance.AutoKillProcesses)
+                if (_settingsStore.AutoKillProcesses)
                 {
-                    var processes = await Task.Run(() => ProcessHunterService.FindRunningProcesses(entry));
-                    if (processes.Count > 0)
+                    var killed = await _applicationsService.CloseRunningProcessesAsync(entry);
+                    if (killed > 0)
                     {
-                        var killed = await Task.Run(() => ProcessHunterService.TerminateProcesses(processes));
-                        if (killed > 0)
-                        {
-                            AppServices.Toast.Show(
-                                string.Format(LanguageManager.T("Toasts_KilledProcesses", "Closed {0} locking process(es) for \"{1}\"."), killed, entry.DisplayName),
-                                ZToastType.Info);
-                        }
+                        AppServices.Toast.Show(
+                            string.Format(LanguageManager.T("Lng.Toasts.KilledProcesses", "Closed {0} locking process(es) for \"{1}\"."), killed, entry.DisplayName),
+                            NotificationKind.Info);
                     }
                 }
 
-                var process = UninstallService.Run(entry, quiet);
+                var process = _applicationsService.RunUninstaller(entry, quiet);
                 if (process == null)
                     throw new NoWayToUninstallException();
 
@@ -495,23 +499,23 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
                 if (!uninstallConfirmed)
                 {
                     failed++;
-                    UninstallHistoryService.Add(UninstallHistoryEntry.FromApplication(
+                    _historyService.Add(UninstallHistoryEntry.FromApplication(
                         entry,
                         actionName,
                         UninstallOutcome.NotConfirmed,
                         startedAt,
                         exitCode,
-                        details: LanguageManager.T("History_DetailsStillRegistered", "The uninstaller exited, but the application is still registered.")));
+                        details: LanguageManager.T("Lng.History.DetailsStillRegistered", "The uninstaller exited, but the application is still registered.")));
                     HistoryChanged?.Invoke();
 
                     AppServices.Toast.Show(
-                        string.Format(LanguageManager.T("Toasts_UninstallNotConfirmed", "Uninstallation of \"{0}\" was not confirmed. The application is still registered."), entry.DisplayName),
-                        ZToastType.Warning);
+                        string.Format(LanguageManager.T("Lng.Toasts.UninstallNotConfirmed", "Uninstallation of \"{0}\" was not confirmed. The application is still registered."), entry.DisplayName),
+                        NotificationKind.Warning);
                     continue;
                 }
 
                 successful.Add(entry);
-                UninstallHistoryService.Add(UninstallHistoryEntry.FromApplication(
+                _historyService.Add(UninstallHistoryEntry.FromApplication(
                     entry,
                     actionName,
                     UninstallOutcome.Success,
@@ -529,21 +533,21 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
             catch (NoWayToUninstallException)
             {
                 failed++;
-                UninstallHistoryService.Add(UninstallHistoryEntry.FromApplication(
+                _historyService.Add(UninstallHistoryEntry.FromApplication(
                     entry,
                     actionName,
                     UninstallOutcome.Failed,
                     startedAt,
-                    details: LanguageManager.T("History_DetailsNoUninstaller", "No usable uninstaller was found.")));
+                    details: LanguageManager.T("Lng.History.DetailsNoUninstaller", "No usable uninstaller was found.")));
                 HistoryChanged?.Invoke();
                 AppServices.Toast.Show(
-                    string.Format(LanguageManager.T("Toasts_UninstallerNotFound", "Uninstaller not found for \"{0}\"."), entry.DisplayName),
-                    ZToastType.Error);
+                    string.Format(LanguageManager.T("Lng.Toasts.UninstallerNotFound", "Uninstaller not found for \"{0}\"."), entry.DisplayName),
+                    NotificationKind.Error);
             }
             catch (Exception ex)
             {
                 failed++;
-                UninstallHistoryService.Add(UninstallHistoryEntry.FromApplication(
+                _historyService.Add(UninstallHistoryEntry.FromApplication(
                     entry,
                     actionName,
                     UninstallOutcome.Failed,
@@ -551,8 +555,8 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
                     details: ex.Message));
                 HistoryChanged?.Invoke();
                 AppServices.Toast.Show(
-                    string.Format(LanguageManager.T("Toasts_UninstallFailed", "Failed to uninstall \"{0}\": {1}"), entry.DisplayName, ex.Message),
-                    ZToastType.Error);
+                    string.Format(LanguageManager.T("Lng.Toasts.UninstallFailed", "Failed to uninstall \"{0}\": {1}"), entry.DisplayName, ex.Message),
+                    NotificationKind.Error);
             }
             finally
             {
@@ -564,20 +568,20 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
         UpdateCounts();
 
         StatusText = string.Format(
-            LanguageManager.T("Status_UninstallQueueComplete", "Queue complete: {0} succeeded, {1} failed/not confirmed."),
+            LanguageManager.T("Lng.Status.UninstallQueueComplete", "Queue complete: {0} succeeded, {1} failed/not confirmed."),
             successful.Count,
             failed);
 
         if (successful.Count > 0)
         {
             AppServices.Toast.Show(
-                string.Format(LanguageManager.T("Toasts_UninstallQueueComplete", "Uninstall queue complete: {0} succeeded, {1} need attention."), successful.Count, failed),
-                failed == 0 ? ZToastType.Success : ZToastType.Warning);
+                string.Format(LanguageManager.T("Lng.Toasts.UninstallQueueComplete", "Uninstall queue complete: {0} succeeded, {1} need attention."), successful.Count, failed),
+                failed == 0 ? NotificationKind.Success : NotificationKind.Warning);
         }
 
         // A modal review works naturally for a single uninstall. For batch operations, users can
         // use History -> Scan leftovers so the queue is never blocked by a series of modals.
-        if (successful.Count == 1 && targets.Count == 1 && AppSettings.Instance.EnableDeepClean)
+        if (successful.Count == 1 && targets.Count == 1 && _settingsStore.EnableDeepClean)
         {
             await Task.Delay(500);
             DeepCleanRequested?.Invoke(successful[0]);
@@ -591,37 +595,37 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
         if (File.Exists(path) && !Path.GetExtension(path).Equals(".exe", StringComparison.OrdinalIgnoreCase))
         {
             AppServices.Toast.Show(
-                LanguageManager.T("Toasts_TargetUnsupported", "Drag an EXE file or an application folder."),
-                ZToastType.Warning);
+                LanguageManager.T("Lng.Toasts.TargetUnsupported", "Drag an EXE file or an application folder."),
+                NotificationKind.Warning);
             return;
         }
 
         IsResolvingTarget = true;
-        StatusText = LanguageManager.T("Status_ResolvingTarget", "Resolving force-uninstall target…");
+        StatusText = LanguageManager.T("Lng.Status.ResolvingTarget", "Resolving force-uninstall target…");
         try
         {
             var snapshot = Apps.ToList();
-            var resolved = await Task.Run(() => TargetResolverService.Resolve(
+            var resolved = await _applicationsService.ResolveTargetAsync(
                 path,
                 snapshot,
-                ForceTargetSource.DragDrop));
+                ForceTargetSource.DragDrop);
 
             ForceTarget = resolved;
             StatusText = resolved.IsSafeTarget
-                ? string.Format(LanguageManager.T("Status_TargetResolved", "Target resolved: {0}"), resolved.DisplayName)
-                : LanguageManager.T("Status_TargetBlocked", "Target was resolved but blocked by protected-path safety checks.");
+                ? string.Format(LanguageManager.T("Lng.Status.TargetResolved", "Target resolved: {0}"), resolved.DisplayName)
+                : LanguageManager.T("Lng.Status.TargetBlocked", "Target was resolved but blocked by protected-path safety checks.");
 
             AppServices.Toast.Show(
                 resolved.IsSafeTarget
-                    ? string.Format(LanguageManager.T("Toasts_TargetResolved", "Resolved force-uninstall target: {0}"), resolved.DisplayName)
+                    ? string.Format(LanguageManager.T("Lng.Toasts.TargetResolved", "Resolved force-uninstall target: {0}"), resolved.DisplayName)
                     : resolved.SafetyReason,
-                resolved.IsSafeTarget ? ZToastType.Success : ZToastType.Warning);
+                resolved.IsSafeTarget ? NotificationKind.Success : NotificationKind.Warning);
         }
         catch (Exception ex)
         {
             AppServices.Toast.Show(
-                string.Format(LanguageManager.T("Toasts_TargetResolveFailed", "Could not resolve target: {0}"), ex.Message),
-                ZToastType.Error);
+                string.Format(LanguageManager.T("Lng.Toasts.TargetResolveFailed", "Could not resolve target: {0}"), ex.Message),
+                NotificationKind.Error);
         }
         finally
         {
@@ -646,51 +650,52 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
         _hunterCancellation = new CancellationTokenSource();
         var token = _hunterCancellation.Token;
         IsHunterActive = true;
-        StatusText = LanguageManager.T("Status_HunterWaiting", "Hunter Mode: click the window you want to inspect…");
+        StatusText = LanguageManager.T("Lng.Status.HunterWaiting", "Hunter Mode: click the window you want to inspect…");
         AppServices.Toast.Show(
-            LanguageManager.T("Toasts_HunterStarted", "Hunter Mode is active. Click another application's window to resolve it."),
-            ZToastType.Info);
+            LanguageManager.T("Lng.Toasts.HunterStarted", "Hunter Mode is active. Click another application's window to resolve it."),
+            NotificationKind.Info);
 
         try
         {
-            var captured = await HunterModeService.CaptureNextClickAsync(token);
+            var captured = await _applicationsService.CaptureHunterTargetAsync(token);
             if (captured == null || token.IsCancellationRequested)
             {
-                StatusText = LanguageManager.T("Status_HunterCancelled", "Hunter Mode cancelled.");
+                StatusText = LanguageManager.T("Lng.Status.HunterCancelled", "Hunter Mode cancelled.");
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(captured.ExecutablePath))
             {
-                StatusText = LanguageManager.T("Status_HunterAccessDenied", "Hunter Mode found the window but could not read its executable path.");
+                StatusText = LanguageManager.T("Lng.Status.HunterAccessDenied", "Hunter Mode found the window but could not read its executable path.");
                 AppServices.Toast.Show(
-                    LanguageManager.T("Toasts_HunterAccessDenied", "The selected window belongs to a protected/elevated process; its executable path could not be read."),
-                    ZToastType.Warning);
+                    LanguageManager.T("Lng.Toasts.HunterAccessDenied", "The selected window belongs to a protected/elevated process; its executable path could not be read."),
+                    NotificationKind.Warning);
                 return;
             }
 
             var snapshot = Apps.ToList();
-            var resolved = await Task.Run(() => TargetResolverService.Resolve(
+            var resolved = await _applicationsService.ResolveTargetAsync(
                 captured.ExecutablePath,
                 snapshot,
                 ForceTargetSource.HunterMode,
                 captured.ProcessId,
-                captured.WindowTitle));
+                captured.WindowTitle,
+                token);
 
             ForceTarget = resolved;
-            StatusText = string.Format(LanguageManager.T("Status_HunterResolved", "Hunter target: {0}"), resolved.DisplayName);
+            StatusText = string.Format(LanguageManager.T("Lng.Status.HunterResolved", "Hunter target: {0}"), resolved.DisplayName);
             AppServices.Toast.Show(
-                string.Format(LanguageManager.T("Toasts_HunterResolved", "Hunter Mode resolved: {0}"), resolved.DisplayName),
-                resolved.IsSafeTarget ? ZToastType.Success : ZToastType.Warning);
+                string.Format(LanguageManager.T("Lng.Toasts.HunterResolved", "Hunter Mode resolved: {0}"), resolved.DisplayName),
+                resolved.IsSafeTarget ? NotificationKind.Success : NotificationKind.Warning);
         }
         catch (Exception ex)
         {
             if (!token.IsCancellationRequested)
             {
-                StatusText = LanguageManager.T("Status_HunterFailed", "Hunter Mode could not start or inspect the selected window.");
+                StatusText = LanguageManager.T("Lng.Status.HunterFailed", "Hunter Mode could not start or inspect the selected window.");
                 AppServices.Toast.Show(
-                    string.Format(LanguageManager.T("Toasts_HunterFailed", "Hunter Mode failed: {0}"), ex.Message),
-                    ZToastType.Error);
+                    string.Format(LanguageManager.T("Lng.Toasts.HunterFailed", "Hunter Mode failed: {0}"), ex.Message),
+                    NotificationKind.Error);
             }
         }
         finally
@@ -708,30 +713,30 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
 
         if (!target.CanForceRemove)
         {
-            AppServices.Toast.Show(target.SafetyReason, ZToastType.Warning);
+            AppServices.Toast.Show(target.SafetyReason, NotificationKind.Warning);
             return;
         }
 
-        var title = LanguageManager.T("Dialogs_ForceTargetTitle", "Force Uninstall Target");
+        var title = LanguageManager.T("Lng.Dialogs.ForceTargetTitle", "Force Uninstall Target");
         var message = target.IsRegisteredApplication
             ? string.Format(
-                LanguageManager.T("Dialogs_ForceTargetAppMsg", "\"{0}\" was matched to an installed application ({1}% confidence). Force Uninstall will close matching processes, remove the resolved target path and high-confidence traces, then remove its uninstall registration. Continue?"),
+                LanguageManager.T("Lng.Dialogs.ForceTargetAppMsg", "\"{0}\" was matched to an installed application ({1}% confidence). Force Uninstall will close matching processes, remove the resolved target path and high-confidence traces, then remove its uninstall registration. Continue?"),
                 target.DisplayName,
                 target.ConfidenceScore)
             : string.Format(
-                LanguageManager.T("Dialogs_ForceTargetPathMsg", "No installed application was matched strongly enough. Zidimi will close processes launched from this target and remove only the explicit path:\n{0}\n\nContinue?"),
+                LanguageManager.T("Lng.Dialogs.ForceTargetPathMsg", "No installed application was matched strongly enough. Zidimi will close processes launched from this target and remove only the explicit path:\n{0}\n\nContinue?"),
                 target.RemovalPath);
 
         if (!await AppServices.Dialog.ConfirmAsync(
             title,
             message,
-            LanguageManager.T("Dialogs_ForceRemoveBtn", "Force Uninstall")))
+            LanguageManager.T("Lng.Dialogs.ForceRemoveBtn", "Force Uninstall")))
             return;
 
-        if (AppSettings.Instance.CreateRestorePoint)
+        if (_settingsStore.CreateRestorePoint)
         {
-            AppServices.Toast.Show(LanguageManager.T("Toasts_CreatingRestorePoint", "Creating System Restore Point…"), ZToastType.Info);
-            await Task.Run(() => RestorePointService.CreateRestorePoint(target.DisplayName));
+            AppServices.Toast.Show(LanguageManager.T("Lng.Toasts.CreatingRestorePoint", "Creating System Restore Point…"), NotificationKind.Info);
+            await _applicationsService.CreateRestorePointAsync(target.DisplayName);
         }
 
         var startedAt = DateTime.Now;
@@ -749,32 +754,34 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
             if (target.Application != null)
                 target.Application.IsUninstalling = true;
 
-            StatusText = string.Format(LanguageManager.T("Status_ForceTarget", "Force uninstalling target: {0}"), target.DisplayName);
+            StatusText = string.Format(LanguageManager.T("Lng.Status.ForceTarget", "Force uninstalling target: {0}"), target.DisplayName);
 
             var result = target.Application != null
-                ? await Task.Run(() => ForceUninstallService.Run(
+                ? await _applicationsService.ForceUninstallAsync(
                     target.Application,
-                    AppSettings.Instance.SendToRecycleBin,
-                    target.RemovalPath))
-                : await Task.Run(() => ForceUninstallService.RunPath(
+                    _settingsStore.SendToRecycleBin,
+                    _settingsStore.EnableRecoveryVault,
+                    target.RemovalPath)
+                : await _applicationsService.ForceUninstallPathAsync(
                     target.RemovalPath,
-                    AppSettings.Instance.SendToRecycleBin));
+                    _settingsStore.SendToRecycleBin,
+                    _settingsStore.EnableRecoveryVault);
 
             var registeredSuccess = target.Application == null || result.RegistrationRemoved;
             var targetSuccess = result.ExplicitTargetRemoved;
             var success = registeredSuccess && targetSuccess;
             var outcome = success ? UninstallOutcome.Success : UninstallOutcome.NotConfirmed;
             var details = string.Format(
-                LanguageManager.T("History_ForceTargetDetails", "Source: {0}; closed {1} process(es); removed {2} trace(s); target removed: {3}; registration removed: {4}."),
+                LanguageManager.T("Lng.History.ForceTargetDetails", "Source: {0}; closed {1} process(es); removed {2} trace(s); target removed: {3}; registration removed: {4}."),
                 target.SourceText,
                 result.ProcessesClosed,
                 result.RemovedLeftovers,
                 targetSuccess ? "yes" : "no",
                 target.Application == null ? "n/a" : result.RegistrationRemoved ? "yes" : "no");
 
-            UninstallHistoryService.Add(UninstallHistoryEntry.FromApplication(
+            _historyService.Add(UninstallHistoryEntry.FromApplication(
                 historyApp,
-                LanguageManager.T("History_ActionForceTarget", "Force target"),
+                LanguageManager.T("Lng.History.ActionForceTarget", "Force target"),
                 outcome,
                 startedAt,
                 removedLeftovers: result.RemovedLeftovers,
@@ -795,33 +802,33 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
 
             if (success)
             {
-                StatusText = string.Format(LanguageManager.T("Status_ForceTargetComplete", "Force target removed: {0}"), target.DisplayName);
+                StatusText = string.Format(LanguageManager.T("Lng.Status.ForceTargetComplete", "Force target removed: {0}"), target.DisplayName);
                 AppServices.Toast.Show(
-                    string.Format(LanguageManager.T("Toasts_ForceTargetComplete", "Force Uninstall completed for {0}."), target.DisplayName),
-                    ZToastType.Success);
+                    string.Format(LanguageManager.T("Lng.Toasts.ForceTargetComplete", "Force Uninstall completed for {0}."), target.DisplayName),
+                    NotificationKind.Success);
                 ForceTarget = null;
             }
             else
             {
-                StatusText = LanguageManager.T("Status_ForceTargetAttention", "Force Uninstall finished, but some target state remains and needs review.");
+                StatusText = LanguageManager.T("Lng.Status.ForceTargetAttention", "Force Uninstall finished, but some target state remains and needs review.");
                 AppServices.Toast.Show(
-                    LanguageManager.T("Toasts_ForceTargetAttention", "Force Uninstall finished with remaining state. Review the target and History details."),
-                    ZToastType.Warning);
+                    LanguageManager.T("Lng.Toasts.ForceTargetAttention", "Force Uninstall finished with remaining state. Review the target and History details."),
+                    NotificationKind.Warning);
             }
         }
         catch (Exception ex)
         {
-            UninstallHistoryService.Add(UninstallHistoryEntry.FromApplication(
+            _historyService.Add(UninstallHistoryEntry.FromApplication(
                 historyApp,
-                LanguageManager.T("History_ActionForceTarget", "Force target"),
+                LanguageManager.T("Lng.History.ActionForceTarget", "Force target"),
                 UninstallOutcome.Failed,
                 startedAt,
                 details: ex.Message));
             HistoryChanged?.Invoke();
 
             AppServices.Toast.Show(
-                string.Format(LanguageManager.T("Toasts_ForceTargetFailed", "Force Uninstall failed: {0}"), ex.Message),
-                ZToastType.Error);
+                string.Format(LanguageManager.T("Lng.Toasts.ForceTargetFailed", "Force Uninstall failed: {0}"), ex.Message),
+                NotificationKind.Error);
         }
         finally
         {
@@ -840,22 +847,22 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
             path = Path.GetDirectoryName(path) ?? path;
 
         if (Directory.Exists(path))
-            UninstallService.OpenInExplorer(path);
+            _applicationsService.OpenInExplorer(path);
     }
 
-    private static async Task<bool> WaitForUninstallRegistrationRemovalAsync(ApplicationEntry entry)
+    private async Task<bool> WaitForUninstallRegistrationRemovalAsync(ApplicationEntry entry)
     {
         // Bootstrapper uninstallers sometimes exit before their child process removes the ARP entry.
         var deadline = DateTime.UtcNow.AddSeconds(45);
         while (DateTime.UtcNow < deadline)
         {
-            if (!RegistryService.IsApplicationRegistered(entry))
+            if (!_applicationsService.IsApplicationRegistered(entry))
                 return true;
 
             await Task.Delay(1000);
         }
 
-        return !RegistryService.IsApplicationRegistered(entry);
+        return !_applicationsService.IsApplicationRegistered(entry);
     }
 
     private async Task ForceRemoveAsync(object? param = null)
@@ -863,22 +870,22 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
         var targets = GetTargets(param);
         if (targets.Count == 0) return;
 
-        var title = LanguageManager.T("Dialogs_ForceRemoveTitle", "Force Uninstall");
+        var title = LanguageManager.T("Lng.Dialogs.ForceRemoveTitle", "Force Uninstall");
         var msg = targets.Count == 1
             ? string.Format(
-                LanguageManager.T("Dialogs_ForceRemoveMsg", "Force Uninstall will close matching processes, remove only high-confidence app-owned leftovers, and delete the broken uninstall registration for \"{0}\". Ambiguous traces will be left for review. Continue?"),
+                LanguageManager.T("Lng.Dialogs.ForceRemoveMsg", "Force Uninstall will close matching processes, remove only high-confidence app-owned leftovers, and delete the broken uninstall registration for \"{0}\". Ambiguous traces will be left for review. Continue?"),
                 targets[0].DisplayName)
             : string.Format(
-                LanguageManager.T("Dialogs_ForceRemoveMultiMsg", "Force Uninstall will process {0} applications one at a time. Only high-confidence traces are removed automatically; ambiguous traces are left for review. Continue?"),
+                LanguageManager.T("Lng.Dialogs.ForceRemoveMultiMsg", "Force Uninstall will process {0} applications one at a time. Only high-confidence traces are removed automatically; ambiguous traces are left for review. Continue?"),
                 targets.Count);
-        var btn = LanguageManager.T("Dialogs_ForceRemoveBtn", "Force Uninstall");
+        var btn = LanguageManager.T("Lng.Dialogs.ForceRemoveBtn", "Force Uninstall");
 
         if (!await AppServices.Dialog.ConfirmAsync(title, msg, btn)) return;
 
-        if (AppSettings.Instance.CreateRestorePoint)
+        if (_settingsStore.CreateRestorePoint)
         {
-            AppServices.Toast.Show(LanguageManager.T("Toasts_CreatingRestorePoint", "Creating System Restore Point…"), ZToastType.Info);
-            await Task.Run(() => RestorePointService.CreateRestorePoint(targets.Count == 1 ? targets[0].DisplayName : "Force uninstall batch"));
+            AppServices.Toast.Show(LanguageManager.T("Lng.Toasts.CreatingRestorePoint", "Creating System Restore Point…"), NotificationKind.Info);
+            await _applicationsService.CreateRestorePointAsync(targets.Count == 1 ? targets[0].DisplayName : "Force uninstall batch");
         }
 
         var succeeded = 0;
@@ -891,25 +898,25 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
             var startedAt = DateTime.Now;
             entry.IsUninstalling = true;
             StatusText = string.Format(
-                LanguageManager.T("Status_ForceQueue", "Force uninstall {0}/{1}: {2}"),
+                LanguageManager.T("Lng.Status.ForceQueue", "Force uninstall {0}/{1}: {2}"),
                 index + 1,
                 targets.Count,
                 entry.DisplayName);
 
             try
             {
-                var result = await Task.Run(() => ForceUninstallService.Run(entry, AppSettings.Instance.SendToRecycleBin));
+                var result = await _applicationsService.ForceUninstallAsync(entry, _settingsStore.SendToRecycleBin, _settingsStore.EnableRecoveryVault);
                 var outcome = result.RegistrationRemoved ? UninstallOutcome.Success : UninstallOutcome.NotConfirmed;
                 var details = string.Format(
-                    LanguageManager.T("History_ForceDetails", "Closed {0} process(es); removed {1}/{2} high-confidence traces; {3} trace(s) left for review."),
+                    LanguageManager.T("Lng.History.ForceDetails", "Closed {0} process(es); removed {1}/{2} high-confidence traces; {3} trace(s) left for review."),
                     result.ProcessesClosed,
                     result.RemovedLeftovers,
                     result.HighConfidenceCandidates,
                     result.ReviewCandidates);
 
-                UninstallHistoryService.Add(UninstallHistoryEntry.FromApplication(
+                _historyService.Add(UninstallHistoryEntry.FromApplication(
                     entry,
-                    LanguageManager.T("History_ActionForce", "Force uninstall"),
+                    LanguageManager.T("Lng.History.ActionForce", "Force uninstall"),
                     outcome,
                     startedAt,
                     removedLeftovers: result.RemovedLeftovers,
@@ -936,9 +943,9 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
             catch (Exception ex)
             {
                 needsAttention++;
-                UninstallHistoryService.Add(UninstallHistoryEntry.FromApplication(
+                _historyService.Add(UninstallHistoryEntry.FromApplication(
                     entry,
-                    LanguageManager.T("History_ActionForce", "Force uninstall"),
+                    LanguageManager.T("Lng.History.ActionForce", "Force uninstall"),
                     UninstallOutcome.Failed,
                     startedAt,
                     details: ex.Message));
@@ -953,15 +960,15 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
         UpdateCounts();
         ReloadRequested?.Invoke();
         StatusText = string.Format(
-            LanguageManager.T("Status_ForceQueueComplete", "Force uninstall complete: {0} removed, {1} need attention."),
+            LanguageManager.T("Lng.Status.ForceQueueComplete", "Force uninstall complete: {0} removed, {1} need attention."),
             succeeded,
             needsAttention);
 
         AppServices.Toast.Show(
-            string.Format(LanguageManager.T("Toasts_ForceQueueComplete", "Force uninstall complete: {0} removed, {1} need attention."), succeeded, needsAttention),
-            needsAttention == 0 ? ZToastType.Success : ZToastType.Warning);
+            string.Format(LanguageManager.T("Lng.Toasts.ForceQueueComplete", "Force uninstall complete: {0} removed, {1} need attention."), succeeded, needsAttention),
+            needsAttention == 0 ? NotificationKind.Success : NotificationKind.Warning);
 
-        if (reviewTarget != null && AppSettings.Instance.EnableDeepClean)
+        if (reviewTarget != null && _settingsStore.EnableDeepClean)
         {
             await Task.Delay(300);
             DeepCleanRequested?.Invoke(reviewTarget);
@@ -972,8 +979,8 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
     {
         var entry = SelectedApp;
         if (entry == null) return;
-        if (UninstallService.Modify(entry) == null)
-            AppServices.Toast.Show(LanguageManager.T("Toasts_ModifyNotSupported", "This application does not support Modify."), ZToastType.Warning);
+        if (_applicationsService.Modify(entry) == null)
+            AppServices.Toast.Show(LanguageManager.T("Lng.Toasts.ModifyNotSupported", "This application does not support Modify."), NotificationKind.Warning);
     }
 
     private void OpenLocationSelected()
@@ -982,10 +989,10 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
         if (entry == null) return;
         if (string.IsNullOrWhiteSpace(entry.InstallLocation))
         {
-            AppServices.Toast.Show(LanguageManager.T("Toasts_NoInstallLocation", "No installation folder information available."), ZToastType.Warning);
+            AppServices.Toast.Show(LanguageManager.T("Lng.Toasts.NoInstallLocation", "No installation folder information available."), NotificationKind.Warning);
             return;
         }
-        UninstallService.OpenInExplorer(entry.InstallLocation);
+        _applicationsService.OpenInExplorer(entry.InstallLocation);
     }
 
     private void OpenUrlSelected()
@@ -994,10 +1001,10 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
         if (entry == null) return;
         if (string.IsNullOrWhiteSpace(entry.AboutUrl))
         {
-            AppServices.Toast.Show(LanguageManager.T("Toasts_NoWebsiteUrl", "No website URL available."), ZToastType.Warning);
+            AppServices.Toast.Show(LanguageManager.T("Lng.Toasts.NoWebsiteUrl", "No website URL available."), NotificationKind.Warning);
             return;
         }
-        UninstallService.OpenUrl(entry.AboutUrl);
+        _applicationsService.OpenUrl(entry.AboutUrl);
     }
 
     public void Dispose()
