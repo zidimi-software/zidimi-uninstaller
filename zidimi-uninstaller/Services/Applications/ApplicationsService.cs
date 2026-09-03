@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Windows.Media;
 using Zidimi.Uninstaller.Models;
 using Zidimi.Uninstaller.Services.Abstractions;
 
@@ -14,8 +13,8 @@ public sealed class ApplicationsService : IApplicationsService
     public Task<IReadOnlyList<ApplicationEntry>> GetInstalledApplicationsAsync(CancellationToken cancellationToken = default)
         => Task.Run(_provider.GetInstalledApplications, cancellationToken);
 
-    public Task<ImageSource> GetIconAsync(string? displayIconPath, CancellationToken cancellationToken = default)
-        => Task.Run(() => _provider.GetIcon(displayIconPath), cancellationToken);
+    public Task<byte[]> GetIconDataAsync(string? displayIconPath, CancellationToken cancellationToken = default)
+        => Task.Run(() => _provider.GetIconData(displayIconPath), cancellationToken);
 
     public Task<bool> CreateRestorePointAsync(string description, CancellationToken cancellationToken = default)
         => Task.Run(() => _provider.CreateRestorePoint(description), cancellationToken);

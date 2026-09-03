@@ -23,8 +23,8 @@
     </Style>
 
     <Style TargetType="{x:Type ToolTip}">
-        <Setter Property="Background" Value="{StaticResource ZBrushDark}"/>
-        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Background" Value="{DynamicResource StrongSurfaceBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource AccentForegroundBrush}"/>
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="Padding" Value="8,5"/>
         <Setter Property="BorderThickness" Value="0"/>
@@ -60,13 +60,13 @@
                                 <Thumb MinHeight="28">
                                     <Thumb.Template>
                                         <ControlTemplate TargetType="{x:Type Thumb}">
-                                            <Border x:Name="ThumbBorder" CornerRadius="5" Background="{StaticResource ZBrushLighterGray}" Margin="2"/>
+                                            <Border x:Name="ThumbBorder" CornerRadius="5" Background="{DynamicResource ControlMutedBrush}" Margin="2"/>
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="ThumbBorder" Property="Background" Value="{StaticResource ZBrushMidGray}"/>
+                                                    <Setter TargetName="ThumbBorder" Property="Background" Value="{DynamicResource TextTertiaryBrush}"/>
                                                 </Trigger>
                                                 <Trigger Property="IsDragging" Value="True">
-                                                    <Setter TargetName="ThumbBorder" Property="Background" Value="{StaticResource ZBrushDarkGray}"/>
+                                                    <Setter TargetName="ThumbBorder" Property="Background" Value="{DynamicResource TextSecondaryStrongBrush}"/>
                                                 </Trigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
@@ -92,12 +92,12 @@
 
     <!-- TextBox -->
     <Style TargetType="{x:Type TextBox}">
-        <Setter Property="Background" Value="{StaticResource ZBrushWhite}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource ZBrushBorder}"/>
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="Foreground" Value="{StaticResource ZBrushBlack}"/>
-        <Setter Property="CaretBrush" Value="{StaticResource ZBrushAccent}"/>
-        <Setter Property="SelectionBrush" Value="{StaticResource ZBrushAccent}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+        <Setter Property="CaretBrush" Value="{DynamicResource AccentBrush}"/>
+        <Setter Property="SelectionBrush" Value="{DynamicResource AccentBrush}"/>
         <Setter Property="FontSize" Value="12.5"/>
         <Setter Property="Padding" Value="9,6"/>
         <Setter Property="SnapsToDevicePixels" Value="True"/>
@@ -111,10 +111,10 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource ZBrushMidGray}"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource TextTertiaryBrush}"/>
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource ZBrushAccent}"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
                             <Setter TargetName="Bd" Property="BorderThickness" Value="1.5"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
@@ -136,13 +136,13 @@
 
     <!-- ContextMenu / MenuItem -->
     <Style TargetType="{x:Type ContextMenu}">
-        <Setter Property="Background" Value="{StaticResource ZBrushWhite}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource ZBrushBorder}"/>
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Padding" Value="3"/>
         <Setter Property="Effect">
             <Setter.Value>
-                <DropShadowEffect BlurRadius="16" ShadowDepth="2" Opacity="0.12" Color="#121012"/>
+                <DropShadowEffect BlurRadius="16" ShadowDepth="2" Opacity="0.12" Color="{DynamicResource ShadowEffectColor}"/>
             </Setter.Value>
         </Setter>
         <Setter Property="Template">
@@ -158,7 +158,7 @@
     </Style>
 
     <Style TargetType="{x:Type MenuItem}">
-        <Setter Property="Foreground" Value="{StaticResource ZBrushBlack}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
         <Setter Property="FontSize" Value="12.5"/>
         <Setter Property="Padding" Value="8,5"/>
         <Setter Property="Cursor" Value="Hand"/>
@@ -180,7 +180,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsHighlighted" Value="True">
-                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource ZBrushAccentTint}"/>
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.5"/>
@@ -206,7 +206,7 @@
                 </Grid.ColumnDefinitions>
                 <Path Grid.Column="1"
                       Data="M 0,0 L 4,4 L 8,0"
-                      Stroke="{StaticResource ZBrushGray}"
+                      Stroke="{DynamicResource TextSecondaryBrush}"
                       StrokeThickness="1.6"
                       Stretch="None"
                       HorizontalAlignment="Center"
@@ -216,11 +216,11 @@
         </Border>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource ZBrushMidGray}"/>
-                <Setter TargetName="Bd" Property="Background" Value="{StaticResource ZBrushCard}"/>
+                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource TextTertiaryBrush}"/>
+                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SurfaceSecondaryBrush}"/>
             </Trigger>
             <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource ZBrushAccent}"/>
+                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
                 <Setter Property="Opacity" Value="0.5"/>
@@ -230,10 +230,10 @@
 
     <!-- ComboBox -->
     <Style TargetType="{x:Type ComboBox}">
-        <Setter Property="Background" Value="{StaticResource ZBrushWhite}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource ZBrushBorder}"/>
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="Foreground" Value="{StaticResource ZBrushBlack}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
         <Setter Property="Padding" Value="10,6,24,6"/>
         <Setter Property="FontSize" Value="12.5"/>
         <Setter Property="Cursor" Value="Hand"/>
@@ -268,8 +268,8 @@
                                PopupAnimation="Fade"
                                Focusable="False"
                                StaysOpen="False">
-                            <Border Background="{StaticResource ZBrushWhite}"
-                                    BorderBrush="{StaticResource ZBrushBorder}"
+                            <Border Background="{DynamicResource SurfaceBrush}"
+                                    BorderBrush="{DynamicResource BorderBrush}"
                                     BorderThickness="1"
                                     CornerRadius="8"
                                     Margin="0,3,0,0"
@@ -277,7 +277,7 @@
                                     MaxHeight="{TemplateBinding MaxDropDownHeight}"
                                     Padding="3">
                                 <Border.Effect>
-                                    <DropShadowEffect BlurRadius="16" ShadowDepth="4" Opacity="0.16" Color="#000000"/>
+                                    <DropShadowEffect BlurRadius="16" ShadowDepth="4" Opacity="0.16" Color="{DynamicResource ShadowEffectColor}"/>
                                 </Border.Effect>
                                 <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
                                     <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
@@ -299,7 +299,7 @@
     </Style>
 
     <Style TargetType="{x:Type ComboBoxItem}">
-        <Setter Property="Foreground" Value="{StaticResource ZBrushBlack}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
         <Setter Property="Padding" Value="8,5"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="SnapsToDevicePixels" Value="True"/>
@@ -312,10 +312,10 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsHighlighted" Value="True">
-                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource ZBrushAccentTint}"/>
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource ZBrushAccentTint}"/>
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -338,16 +338,16 @@
                 <ControlTemplate TargetType="{x:Type ListBoxItem}">
                     <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="8">
                         <Grid>
-                            <Border x:Name="Indicator" Width="3" Background="{StaticResource ZBrushAccent}" CornerRadius="1.5" HorizontalAlignment="Left" Visibility="Collapsed"/>
+                            <Border x:Name="Indicator" Width="3" Background="{DynamicResource AccentBrush}" CornerRadius="1.5" HorizontalAlignment="Left" Visibility="Collapsed"/>
                             <ContentPresenter Margin="{TemplateBinding Padding}"/>
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bd" Property="Background" Value="#0F121012"/>
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource HoverOverlayBrush}"/>
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource ZBrushAccentTint}"/>
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
                             <Setter TargetName="Indicator" Property="Visibility" Value="Visible"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -374,10 +374,10 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bd" Property="Background" Value="#0F121012"/>
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource HoverOverlayBrush}"/>
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource ZBrushAccentTint}"/>
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

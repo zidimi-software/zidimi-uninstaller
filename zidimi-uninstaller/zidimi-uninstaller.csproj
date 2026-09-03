@@ -7,19 +7,15 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <ApplicationIcon>zidimi-icon.ico</ApplicationIcon>
+    <ApplicationIcon>icon_all_res.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>2.0.4</Version>
+    <Version>2.1.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
-    <Resource Include="zidimi-icon.ico" />
-    <None Update="zidimi-icon.ico">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
+    <Resource Include="icon_all_res.ico" />
   </ItemGroup>
-
-  <ItemGroup>
+<ItemGroup>
     <None Update="Languages\*.lng">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

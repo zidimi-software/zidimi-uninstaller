@@ -12,7 +12,7 @@
             Padding="22" Width="660" MaxWidth="700"
             HorizontalAlignment="Center" VerticalAlignment="Center">
         <Border.Effect>
-            <DropShadowEffect BlurRadius="18" ShadowDepth="4" Opacity="0.18" Color="#000000"/>
+            <DropShadowEffect BlurRadius="18" ShadowDepth="4" Opacity="0.18" Color="{DynamicResource ShadowColor}"/>
         </Border.Effect>
 
         <StackPanel>
@@ -25,7 +25,7 @@
                 </Grid.ColumnDefinitions>
 
                 <Border Width="46" Height="46" CornerRadius="11" Background="{DynamicResource SurfaceSecondaryBrush}" VerticalAlignment="Center">
-                    <Image Source="{Binding SelectedEntry.Icon}" Width="32" Height="32" Stretch="Uniform"
+                    <Image Source="{Binding SelectedEntry.IconData, Converter={StaticResource IconDataToImage}}" Width="32" Height="32" Stretch="Uniform"
                            RenderOptions.BitmapScalingMode="HighQuality"/>
                 </Border>
 

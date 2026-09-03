@@ -45,7 +45,7 @@
                      Background="Transparent">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <Border Background="{StaticResource ZBrushWhite}" CornerRadius="12"
+                        <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="12"
                                 BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                                 Padding="13,9" Margin="0,3">
                             <Grid>
@@ -59,8 +59,8 @@
                                 </Grid.ColumnDefinitions>
 
                                 <!-- App Icon -->
-                                <Border Width="44" Height="44" CornerRadius="10" Background="{StaticResource ZBrushCard}" VerticalAlignment="Center">
-                                    <Image Source="{Binding Icon}" Width="28" Height="28" Stretch="Uniform"
+                                <Border Width="44" Height="44" CornerRadius="10" Background="{DynamicResource SurfaceSecondaryBrush}" VerticalAlignment="Center">
+                                    <Image Source="{Binding IconData, Converter={StaticResource IconDataToImage}}" Width="28" Height="28" Stretch="Uniform"
                                            RenderOptions.BitmapScalingMode="HighQuality"/>
                                 </Border>
 

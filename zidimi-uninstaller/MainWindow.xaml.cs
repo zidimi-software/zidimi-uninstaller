@@ -1,6 +1,5 @@
 using System.Windows;
 using Zidimi.Uninstaller.Controls;
-using Zidimi.Uninstaller.Infrastructure.Composition;
 using Zidimi.Uninstaller.ViewModels;
 
 namespace Zidimi.Uninstaller;
@@ -9,9 +8,9 @@ public partial class MainWindow : ZidimiWindow
 {
     private readonly MainViewModel _viewModel;
 
-    public MainWindow()
+    public MainWindow(MainViewModel viewModel)
     {
-        _viewModel = AppCompositionRoot.CreateMainViewModel();
+        _viewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
         InitializeComponent();
         DataContext = _viewModel;
 
@@ -39,14 +38,14 @@ public partial class MainWindow : ZidimiWindow
 
     private Task<bool> ConfirmAsync(string title, string message, string confirmText, string cancelText)
     {
-        var result = new TaskCompletionSource<bool>();
+        var result = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         ConfigureDialog(title, message, confirmText, cancelText, hideCancel: false, result);
         return result.Task;
     }
 
     private Task<bool> ShowMessageAsync(string title, string message)
     {
-        var result = new TaskCompletionSource<bool>();
+        var result = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         ConfigureDialog(
             title,
             message,
@@ -72,11 +71,5 @@ public partial class MainWindow : ZidimiWindow
         ConfirmDialog.HideCancel = hideCancel;
         ConfirmDialog.OnResult = value => result.TrySetResult(value);
         ConfirmDialog.IsOpen = true;
-    }
-
-    private void OnModalBackdropMouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
-    {
-        if (ReferenceEquals(e.OriginalSource, sender))
-            System.Media.SystemSounds.Beep.Play();
     }
 }

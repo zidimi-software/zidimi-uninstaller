@@ -16,7 +16,7 @@
         </Grid.RowDefinitions>
 
         <!-- Hero health summary: full-width so status text never competes with stat cards. -->
-        <controls:ZidimiCard Grid.Row="0" Margin="0,0,0,5" Padding="15,12">
+        <controls:ZidimiCard Grid.Row="0" Margin="0,0,0,0" Padding="15,12">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -25,7 +25,7 @@
 
                 <Border Width="58" Height="58" CornerRadius="29"
                         Background="{DynamicResource AccentSoftBrush}"
-                        BorderBrush="#40EA0232" BorderThickness="1"
+                        BorderBrush="{DynamicResource AccentBorderBrush}" BorderThickness="1"
                         VerticalAlignment="Center">
                     <TextBlock Text="{Binding ScoreText}" FontSize="20" FontWeight="SemiBold"
                                Foreground="{DynamicResource AccentBrush}"
@@ -43,32 +43,32 @@
                     </WrapPanel>
                     <TextBlock Text="{Binding [Lng.SoftwareHealth.ScoreDisclaimer], Source={x:Static services:LanguageManager.Instance}}"
                                Margin="0,5,0,0" FontSize="10.4"
-                               Foreground="{StaticResource ZBrushMidGray}"
+                               Foreground="{DynamicResource TextTertiaryBrush}"
                                TextWrapping="Wrap"/>
                 </StackPanel>
             </Grid>
         </controls:ZidimiCard>
 
         <!-- Compact stats get their own row, removing pressure from the overall-health card. -->
-        <Grid Grid.Row="1" Margin="-4,0,-4,0">
+        <Grid Grid.Row="1" Margin="-3,3,-3,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
             <controls:ZidimiStatCard Grid.Column="0" Margin="4" Icon="{StaticResource StrokeIconError}"
-                                IconBrush="{StaticResource ZBrushBrown}" Value="{Binding CriticalCount}"
+                                IconBrush="{DynamicResource DangerBrush}" Value="{Binding CriticalCount}"
                                 Label="{Binding [Lng.SoftwareHealth.Critical], Source={x:Static services:LanguageManager.Instance}}"/>
             <controls:ZidimiStatCard Grid.Column="1" Margin="4" Icon="{StaticResource StrokeIconWarning}"
-                                IconBrush="{StaticResource ZBrushBrown}" Value="{Binding WarningCount}"
+                                IconBrush="{DynamicResource DangerBrush}" Value="{Binding WarningCount}"
                                 Label="{Binding [Lng.SoftwareHealth.Warnings], Source={x:Static services:LanguageManager.Instance}}"/>
             <controls:ZidimiStatCard Grid.Column="2" Margin="4" Icon="{StaticResource StrokeIconInfo}"
-                                IconBrush="{StaticResource ZBrushDarkGray}" Value="{Binding InfoCount}"
+                                IconBrush="{DynamicResource TextSecondaryBrush}" Value="{Binding InfoCount}"
                                 Label="{Binding [Lng.SoftwareHealth.Info], Source={x:Static services:LanguageManager.Instance}}"/>
         </Grid>
 
         <!-- Lightweight information banner. -->
-        <Border Grid.Row="2" Margin="0,5,0,0" Padding="12,9"
+        <Border Grid.Row="2" Margin="0,3,0,0" Padding="12,9"
                 Background="{DynamicResource SurfaceSecondaryBrush}"
                 BorderBrush="{DynamicResource BorderBrush}"
                 BorderThickness="1" CornerRadius="9">
@@ -79,7 +79,7 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
                     <TextBlock Text="{Binding [Lng.SoftwareHealth.Description], Source={x:Static services:LanguageManager.Instance}}"
-                               FontSize="11.6" Foreground="{StaticResource ZBrushDarkGray}"
+                               FontSize="11.6" Foreground="{DynamicResource TextSecondaryBrush}"
                                TextWrapping="Wrap"/>
                     <TextBlock Text="{Binding StatusText}" Margin="0,3,0,0" FontSize="10.5"
                                Foreground="{DynamicResource TextSecondaryBrush}"
@@ -94,7 +94,7 @@
             </Grid>
         </Border>
 
-        <controls:ZidimiCard Grid.Row="3" Margin="0,5,0,0" Padding="14">
+        <controls:ZidimiCard Grid.Row="3" Margin="0,6,0,0" Padding="14">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -138,22 +138,11 @@
                                             <RowDefinition Height="Auto"/>
                                         </Grid.RowDefinitions>
 
-                                        <Grid Grid.Row="0">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="{Binding Title}"
-                                                       FontSize="12.8" FontWeight="SemiBold"
-                                                       Foreground="{DynamicResource TextPrimaryBrush}"
-                                                       TextWrapping="Wrap" VerticalAlignment="Center"/>
-                                            <controls:ZidimiBadge Grid.Column="1" Content="{Binding Count}" Variant="Neutral"
-                                                             Margin="8,0,0,0" VerticalAlignment="Center"/>
-                                            <controls:ZidimiBadge Grid.Column="2" Content="{Binding SeverityText}"
-                                                             Variant="{Binding SeverityBadgeVariant}"
-                                                             Margin="6,0,0,0" VerticalAlignment="Center"/>
-                                        </Grid>
+                                       
+                                        <TextBlock Grid.Row="0" Text="{Binding Title}"
+                                                    FontSize="12.8" FontWeight="SemiBold"
+                                                    Foreground="{DynamicResource TextPrimaryBrush}"
+                                                    TextWrapping="Wrap" VerticalAlignment="Center"/>    
 
                                         <TextBlock Grid.Row="1" Text="{Binding Description}"
                                                    Margin="0,5,0,0" FontSize="10.9"
@@ -161,17 +150,33 @@
                                                    TextWrapping="Wrap"/>
                                         <TextBlock Grid.Row="2" Text="{Binding Category}"
                                                    Margin="0,4,0,0" FontSize="10.3"
-                                                   Foreground="{StaticResource ZBrushMidGray}"
+                                                   Foreground="{DynamicResource TextTertiaryBrush}"
                                                    TextWrapping="Wrap"/>
                                     </Grid>
 
-                                    <controls:ZidimiButton Grid.Column="1"
-                                                      Content="{Binding [Lng.SoftwareHealth.Review], Source={x:Static services:LanguageManager.Instance}}"
-                                                      Variant="Ghost"
-                                                      Icon="{StaticResource StrokeIconLaunch}"
-                                                      Command="{Binding DataContext.OpenIssueCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
-                                                      CommandParameter="{Binding}"
-                                                      VerticalAlignment="Center"/>
+                                    <Grid Grid.Column="1">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <controls:ZidimiBadge Grid.Column="0" Content="{Binding Count}" Variant="Neutral"
+                                                              Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                        
+                                        <controls:ZidimiBadge Grid.Column="1" Content="{Binding SeverityText}"
+                                                              Variant="{Binding SeverityBadgeVariant}"
+                                                              Margin="6,0,0,0" VerticalAlignment="Center"/>
+
+                                        <controls:ZidimiButton Grid.Column="2"
+                                                Content="{Binding [Lng.SoftwareHealth.Review], Source={x:Static services:LanguageManager.Instance}}"
+                                                Variant="Ghost"
+                                                Icon="{StaticResource StrokeIconLaunch}"
+                                                Command="{Binding DataContext.OpenIssueCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                                CommandParameter="{Binding}"
+                                                VerticalAlignment="Center"/>
+                                    </Grid>
+                                  
                                 </Grid>
                             </Border>
                         </DataTemplate>

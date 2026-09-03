@@ -1,6 +1,5 @@
 using Zidimi.Uninstaller.Platform.Windows;
 using System.Diagnostics;
-using System.Windows.Media;
 using Zidimi.Uninstaller.Models;
 using Zidimi.Uninstaller.Services.Abstractions;
 
@@ -9,7 +8,7 @@ namespace Zidimi.Uninstaller.Platform.Windows.Applications;
 public sealed class WindowsApplicationsProvider : IApplicationsProvider
 {
     public IReadOnlyList<ApplicationEntry> GetInstalledApplications() => RegistryService.GetInstalledApplications();
-    public ImageSource GetIcon(string? displayIconPath) => IconService.GetIcon(displayIconPath);
+    public byte[] GetIconData(string? displayIconPath) => IconDataService.GetIconData(displayIconPath);
     public bool CreateRestorePoint(string description) => RestorePointService.CreateRestorePoint(description);
 
     public int CloseRunningProcesses(ApplicationEntry application)

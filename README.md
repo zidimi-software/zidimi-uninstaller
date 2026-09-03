@@ -7,7 +7,7 @@ A modern, fast, and thorough software management and uninstallation utility for 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D4?style=flat-square&logo=windows)](https://github.com/khanh779-9/zidimi-uninstaller)
 [![.NET](https://img.shields.io/badge/.NET-8.0--windows-512BD4?style=flat-square&logo=dotnet)](https://dotnet.microsoft.com/)
 
-[Download Latest Release (v2.0.4)](https://github.com/khanh779-9/zidimi-uninstaller/releases/latest) | [View Releases](https://github.com/khanh779-9/zidimi-uninstaller/releases) | [Report an Issue](https://github.com/khanh779-9/zidimi-uninstaller/issues)
+[Download Latest Release (v2.1.0)](https://github.com/khanh779-9/zidimi-uninstaller/releases/latest) | [View Releases](https://github.com/khanh779-9/zidimi-uninstaller/releases) | [Report an Issue](https://github.com/khanh779-9/zidimi-uninstaller/issues)
 
 ---
 
@@ -75,6 +75,7 @@ A modern, fast, and thorough software management and uninstallation utility for 
 | Automatic Process Termination before Uninstall | Not Available | Supported |
 | Automatic System Restore Point Creation | Not Available | Supported |
 | Multi-language Support with Dynamic Hot-Switching | System Language Dependent | 7 Built-in Languages |
+| Dark & Light Theme Support (Dynamic Switching) | System Dependent | Supported (Custom Semantic Palettes) |
 | Portable Execution (No Installation Required) | Not Applicable | Supported |
 
 ---
@@ -122,7 +123,7 @@ A modern, fast, and thorough software management and uninstallation utility for 
 Zidimi Uninstaller is distributed as a standalone portable package that does not require prior installation.
 
 1. Navigate to the [Releases](https://github.com/khanh779-9/zidimi-uninstaller/releases) page.
-2. Download the latest release zip archive (`zidimi-uninstaller-v2.0.4.zip`).
+2. Download the latest release zip archive (`zidimi-uninstaller-v2.1.0.zip`).
 3. Extract the contents to any preferred folder.
 4. Launch `zidimi-uninstaller.exe` (Administrator privileges are recommended for complete system modifications).
 
@@ -243,6 +244,7 @@ Language selection can be changed on the fly in the Settings view without restar
 | `CreateRestorePoint` | `false` | Creates a Windows System Restore point prior to executing uninstalls. |
 | `AutoKillProcesses` | `true` | Automatically detects and stops associated running processes before uninstalling. |
 | `SendToRecycleBin` | `true` | Sends leftover files to the Recycle Bin instead of deleting them permanently. |
+| `UseDarkTheme` | `false` | Enables dark theme mode across all UI views and components. |
 
 Settings are persisted in `%LocalAppData%\ZidimiUninstaller\settings.json`.
 

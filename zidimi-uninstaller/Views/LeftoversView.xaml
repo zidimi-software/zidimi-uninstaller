@@ -147,13 +147,13 @@
                                                Margin="0,2,0,0"/>
                                     <TextBlock Text="{Binding Evidence}"
                                                FontSize="11"
-                                               Foreground="{StaticResource ZBrushMidGray}"
+                                               Foreground="{DynamicResource TextTertiaryBrush}"
                                                TextTrimming="CharacterEllipsis"
                                                Margin="0,2,0,0"
                                                ToolTip="{Binding Evidence}"/>
                                     <TextBlock Text="{Binding Path}"
                                                FontSize="11.5"
-                                               Foreground="{StaticResource ZBrushMidGray}"
+                                               Foreground="{DynamicResource TextTertiaryBrush}"
                                                TextTrimming="CharacterEllipsis"
                                                Margin="0,2,0,0"
                                                ToolTip="{Binding Path}"/>

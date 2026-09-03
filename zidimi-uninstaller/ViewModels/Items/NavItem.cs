@@ -1,9 +1,10 @@
 using System.Windows.Media;
+using Zidimi.Uninstaller.Models;
 
 namespace Zidimi.Uninstaller.ViewModels.Items;
 public class NavItem : ObservableObject
 {
-    public string Key { get; init; } = string.Empty;
+    public AppSection Section { get; init; }
 
     private string _title = string.Empty;
     public string Title

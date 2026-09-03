@@ -14,14 +14,14 @@
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <Border x:Name="IconWrap" Width="38" Height="38" CornerRadius="8" Background="{StaticResource ZBrushSurfaceMuted}" BorderBrush="{StaticResource ZBrushBorder}" BorderThickness="1">
+                            <Border x:Name="IconWrap" Width="38" Height="38" CornerRadius="8" Background="{DynamicResource SurfaceSecondaryBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                                 <Image x:Name="IconImage" Source="{TemplateBinding Icon}" Width="24" Height="24" Stretch="Uniform"
                                        RenderOptions.BitmapScalingMode="HighQuality" SnapsToDevicePixels="True"/>
                             </Border>
                             <StackPanel Grid.Column="1" Margin="10,0,10,0" VerticalAlignment="Center">
                                 <TextBlock Text="{TemplateBinding Title}" FontSize="12.8" FontWeight="SemiBold"
-                                           Foreground="{StaticResource ZBrushBlack}" TextTrimming="CharacterEllipsis"/>
-                                <TextBlock Text="{TemplateBinding Subtitle}" FontSize="11.5" Foreground="{StaticResource ZBrushGray}"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{TemplateBinding Subtitle}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"
                                            TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
                             </StackPanel>
                             <ContentPresenter Grid.Column="2" Content="{TemplateBinding Content}" VerticalAlignment="Center"/>

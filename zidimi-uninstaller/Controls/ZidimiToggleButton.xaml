@@ -13,23 +13,23 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type controls:ZidimiToggleButton}">
                     <Grid Background="Transparent">
-                        <Border x:Name="Track" CornerRadius="11" Background="{StaticResource ZBrushLighterGray}" BorderBrush="{StaticResource ZBrushBorderStrong}" BorderThickness="1">
-                            <Border x:Name="Thumb" Width="16" Height="16" CornerRadius="8" Background="White" HorizontalAlignment="Left" Margin="3,0">
+                        <Border x:Name="Track" CornerRadius="11" Background="{DynamicResource ControlMutedBrush}" BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1">
+                            <Border x:Name="Thumb" Width="16" Height="16" CornerRadius="8" Background="{DynamicResource AccentForegroundBrush}" HorizontalAlignment="Left" Margin="3,0">
                                 <Border.RenderTransform>
                                     <TranslateTransform/>
                                 </Border.RenderTransform>
                                 <Border.Effect>
-                                    <DropShadowEffect BlurRadius="3" ShadowDepth="1" Opacity="0.16" Color="#121012"/>
+                                    <DropShadowEffect BlurRadius="3" ShadowDepth="1" Opacity="0.16" Color="{DynamicResource ShadowEffectColor}"/>
                                 </Border.Effect>
                             </Border>
                         </Border>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="Track" Property="Background" Value="{StaticResource ZBrushAccent}"/>
+                            <Setter TargetName="Track" Property="Background" Value="{DynamicResource AccentBrush}"/>
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Track" Property="BorderBrush" Value="{StaticResource ZBrushAccent}"/>
+                            <Setter TargetName="Track" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
                             <Setter TargetName="Track" Property="BorderThickness" Value="2"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">

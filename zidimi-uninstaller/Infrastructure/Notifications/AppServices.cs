@@ -1,6 +1,4 @@
-using Zidimi.Uninstaller.Infrastructure.Notifications;
-
-namespace Zidimi.Uninstaller.Infrastructure.Composition;
+namespace Zidimi.Uninstaller.Infrastructure.Notifications;
 public class DialogService
 {
     private readonly SemaphoreSlim _dialogGate = new(1, 1);

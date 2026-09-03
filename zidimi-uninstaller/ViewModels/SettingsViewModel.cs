@@ -1,9 +1,8 @@
 using System;
 using System.Collections.ObjectModel;
-using System.IO;
-using System.Reflection;
 using Zidimi.Uninstaller.Services.Abstractions;
 using Zidimi.Uninstaller.Infrastructure.Notifications;
+using Zidimi.Uninstaller.Infrastructure.Appearance;
 
 namespace Zidimi.Uninstaller.ViewModels;
 
@@ -11,6 +10,8 @@ public class SettingsViewModel : ObservableObject
 {
     private readonly ISettingsService _settingsService;
     private readonly ISettingsStore _settingsStore;
+    private readonly IAppElevationService _appElevationService;
+    private bool _bypassUacViaTaskScheduler;
 
     public bool HideSystemComponents
     {
@@ -108,40 +109,23 @@ public class SettingsViewModel : ObservableObject
         }
     }
 
-    public bool BypassUacViaTaskScheduler
+
+    public bool UseDarkTheme
     {
-        get => _settingsService.IsElevationTaskRegistered();
+        get => _settingsStore.UseDarkTheme;
         set
         {
-            if (value)
-            {
-                var ok = _settingsService.RegisterElevationTask();
-                if (ok)
-                {
-                    AppServices.Toast.Show(LanguageManager.Instance["Lng.Toasts.TaskSchedulerRegistered"], NotificationKind.Success);
-                }
-                else
-                {
-                    AppServices.Toast.Show(LanguageManager.Instance["Lng.Toasts.TaskSchedulerFailed"], NotificationKind.Error);
-                }
-            }
-            else
-            {
-                var ok = _settingsService.UnregisterElevationTask();
-                if (ok || !_settingsService.IsElevationTaskRegistered())
-                {
-                    AppServices.Toast.Show(LanguageManager.Instance["Lng.Toasts.TaskSchedulerRemoved"], NotificationKind.Info);
-                }
-                else
-                {
-                    AppServices.Toast.Show(LanguageManager.Instance["Lng.Toasts.TaskSchedulerFailed"], NotificationKind.Error);
-                }
-            }
+            if (_settingsStore.UseDarkTheme == value) return;
+            _settingsStore.UseDarkTheme = value;
+            _settingsStore.Save();
+            ThemeManager.Apply(value);
             OnPropertyChanged();
         }
     }
 
-    public bool IsAdministrator => _settingsService.IsAdministrator();
+    public bool BypassUacViaTaskScheduler => _bypassUacViaTaskScheduler;
+
+    public bool IsAdministrator => _appElevationService.IsAdministrator;
 
     public ObservableCollection<LanguageInfo> AvailableLanguages => LanguageManager.Instance.AvailableLanguages;
 
@@ -158,43 +142,62 @@ public class SettingsViewModel : ObservableObject
         }
     }
 
-    public string AppVersion { get; }
-    public string SettingsPath { get; }
 
     public RelayCommand ClearIconCacheCommand { get; }
     public RelayCommand ReloadDataCommand { get; }
-    public RelayCommand ReloadCommand => ReloadDataCommand;
-    public RelayCommand CreateNoUacShortcutCommand { get; }
+    public AsyncRelayCommand ToggleBypassUacCommand { get; }
+    public AsyncRelayCommand CreateNoUacShortcutCommand { get; }
     public event Action? ReloadDataRequested;
 
-    public SettingsViewModel(ISettingsService settingsService, ISettingsStore settingsStore)
+    public SettingsViewModel(
+        ISettingsService settingsService,
+        ISettingsStore settingsStore,
+        IAppElevationService appElevationService)
     {
         _settingsService = settingsService;
         _settingsStore = settingsStore;
-        AppVersion = (Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3)) ?? "1.0.0";
-        SettingsPath = _settingsStore.FilePath;
-
+        _appElevationService = appElevationService;
+        RefreshElevationState();
         ClearIconCacheCommand = new RelayCommand(_ =>
         {
             _settingsService.ClearIconCache();
             AppServices.Toast.Show(LanguageManager.Instance["Lng.Toasts.CacheCleared"], NotificationKind.Success);
         });
 
-        CreateNoUacShortcutCommand = new RelayCommand(_ =>
+        ToggleBypassUacCommand = new AsyncRelayCommand(async parameter =>
         {
-            var taskReady = _settingsService.IsElevationTaskRegistered() || _settingsService.RegisterElevationTask();
-            var success = taskReady && _settingsService.CreateNoUacDesktopShortcut();
-            if (success)
-            {
-                OnPropertyChanged(nameof(BypassUacViaTaskScheduler));
-                AppServices.Toast.Show(LanguageManager.Instance["Lng.Toasts.ShortcutCreated"], NotificationKind.Success);
-            }
-            else
-            {
-                AppServices.Toast.Show(LanguageManager.Instance["Lng.Toasts.ShortcutFailed"], NotificationKind.Error);
-            }
+            var enabled = parameter is bool value && value;
+            var success = await _appElevationService.SetEnabledAsync(enabled, CancellationToken.None);
+            RefreshElevationState();
+
+            AppServices.Toast.Show(
+                LanguageManager.Instance[success
+                    ? enabled ? "Lng.Toasts.TaskSchedulerRegistered" : "Lng.Toasts.TaskSchedulerRemoved"
+                    : "Lng.Toasts.TaskSchedulerFailed"],
+                success
+                    ? enabled ? NotificationKind.Success : NotificationKind.Info
+                    : NotificationKind.Error);
+        });
+
+        CreateNoUacShortcutCommand = new AsyncRelayCommand(async _ =>
+        {
+            var taskReady = _appElevationService.IsEnabled ||
+                            await _appElevationService.SetEnabledAsync(true, CancellationToken.None);
+            RefreshElevationState();
+
+            var success = taskReady && _appElevationService.CreateNoUacDesktopShortcut();
+            AppServices.Toast.Show(
+                LanguageManager.Instance[success ? "Lng.Toasts.ShortcutCreated" : "Lng.Toasts.ShortcutFailed"],
+                success ? NotificationKind.Success : NotificationKind.Error);
         });
 
         ReloadDataCommand = new RelayCommand(_ => ReloadDataRequested?.Invoke());
+    }
+
+    private void RefreshElevationState()
+    {
+        _bypassUacViaTaskScheduler = _appElevationService.IsEnabled;
+        OnPropertyChanged(nameof(BypassUacViaTaskScheduler));
+        OnPropertyChanged(nameof(IsAdministrator));
     }
 }

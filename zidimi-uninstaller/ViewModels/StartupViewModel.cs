@@ -139,11 +139,11 @@ public class StartupViewModel : ObservableObject
     {
         foreach (var entry in Entries.ToList())
         {
-            if (entry.Icon != null) continue;
+            if (entry.IconData is { Length: > 0 }) continue;
             try
             {
                 var iconPath = !string.IsNullOrWhiteSpace(entry.ExecutablePath) ? entry.ExecutablePath : entry.Command;
-                entry.Icon = await _startupService.GetIconAsync(iconPath);
+                entry.IconData = await _startupService.GetIconDataAsync(iconPath);
             }
             catch
             {

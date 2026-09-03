@@ -78,7 +78,7 @@
                     Padding="12"
                     CornerRadius="10"
                     Background="{DynamicResource AccentSoftBrush}"
-                    BorderBrush="#36EA0232"
+                    BorderBrush="{DynamicResource AccentBorderSoftBrush}"
                     BorderThickness="1"
                     Visibility="{Binding ForceTarget, Converter={StaticResource NotNullToVis}}">
                 <Grid>
@@ -121,6 +121,7 @@
                                           Command="{Binding OpenForceTargetLocationCommand}"
                                           Margin="0,0,6,0"/>
                         <controls:ZidimiButton Content="{Binding [Lng.Apps.ForceTarget], Source={x:Static services:LanguageManager.Instance}}"
+                                          Variant="Danger"
                                           Icon="{StaticResource StrokeIconTrash}"
                                           Command="{Binding ForceResolvedTargetCommand}"
                                           IsEnabled="{Binding ForceTarget.CanForceRemove}"
@@ -157,7 +158,7 @@
         <!-- Multi-selection bar uses a second row for actions so localization cannot overlap the count. -->
         <Border Grid.Row="1"
                 Background="{DynamicResource AccentSoftBrush}"
-                BorderBrush="#36EA0232"
+                BorderBrush="{DynamicResource AccentBorderSoftBrush}"
                 BorderThickness="1"
                 CornerRadius="10"
                 Padding="10,8"
@@ -191,6 +192,7 @@
                                       Command="{Binding QuietUninstallCommand}"
                                       Margin="0,0,8,0"/>
                     <controls:ZidimiButton Content="{Binding [Lng.Apps.Uninstall], Source={x:Static services:LanguageManager.Instance}}"
+                                      Variant="Danger"
                                       Icon="{StaticResource StrokeIconTrash}"
                                       Command="{Binding UninstallCommand}"/>
                 </WrapPanel>
@@ -205,7 +207,7 @@
                      Background="Transparent">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <controls:ZidimiAppCard Icon="{Binding Icon}"
+                        <controls:ZidimiAppCard Icon="{Binding IconData, Converter={StaticResource IconDataToImage}}"
                                            Title="{Binding DisplayName}"
                                            Subtitle="{Binding Summary}">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -244,7 +246,7 @@
                     Padding="12"
                     Visibility="{Binding SelectedApp, Converter={StaticResource NotNullToVis}}">
                 <Border.Effect>
-                    <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.10" Color="#000000"/>
+                    <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.10" Color="{DynamicResource ShadowColor}"/>
                 </Border.Effect>
                 <Grid>
                     <Grid.RowDefinitions>
@@ -262,7 +264,7 @@
                                     Background="{DynamicResource SurfaceSecondaryBrush}"
                                     BorderBrush="{DynamicResource BorderBrush}"
                                     BorderThickness="1">
-                                <Image Source="{Binding SelectedApp.Icon}" Width="23" Height="23" Stretch="Uniform"/>
+                                <Image Source="{Binding SelectedApp.IconData, Converter={StaticResource IconDataToImage}}" Width="23" Height="23" Stretch="Uniform"/>
                             </Border>
                             <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
                                 <TextBlock Text="{Binding SelectedApp.DisplayName}"
@@ -284,6 +286,7 @@
 
                     <WrapPanel Grid.Row="1" Margin="0,10,0,0">
                         <controls:ZidimiButton Content="{Binding [Lng.Apps.Uninstall], Source={x:Static services:LanguageManager.Instance}}"
+                                          Variant="Danger"
                                           Icon="{StaticResource StrokeIconTrash}"
                                           Command="{Binding UninstallCommand}"
                                           Margin="0,0,8,6"/>
@@ -292,7 +295,7 @@
                                           Command="{Binding QuietUninstallCommand}"
                                           Margin="0,0,8,6"/>
                         <controls:ZidimiButton Content="{Binding [Lng.Apps.DeleteRegistry], Source={x:Static services:LanguageManager.Instance}}"
-                                          Variant="Secondary"
+                                          Variant="Danger"
                                           Icon="{StaticResource StrokeIconTarget}"
                                           Command="{Binding ForceRemoveCommand}"
                                           CommandParameter="{Binding SelectedApp}"

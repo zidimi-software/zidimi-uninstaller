@@ -4,7 +4,7 @@ using System.Windows.Media;
 
 namespace Zidimi.Uninstaller.Controls;
 
-public enum ZIconButtonVariant { Default, Sidebar, Close }
+public enum ZIconButtonVariant { Default, Sidebar, Close, Danger }
 public class ZidimiIconButton : Button
 {
     static ZidimiIconButton()

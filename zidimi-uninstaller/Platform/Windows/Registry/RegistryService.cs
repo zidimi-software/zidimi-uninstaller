@@ -6,6 +6,20 @@ using System.IO;
 namespace Zidimi.Uninstaller.Platform.Windows;
 public static class RegistryService
 {
+    private static RegistryArchitecture ToModelRegistryArchitecture(RegistryView view) => view switch
+    {
+        RegistryView.Registry64 => RegistryArchitecture.Registry64,
+        RegistryView.Registry32 => RegistryArchitecture.Registry32,
+        _ => RegistryArchitecture.Default
+    };
+
+    private static RegistryView ToNativeRegistryView(RegistryArchitecture architecture) => architecture switch
+    {
+        RegistryArchitecture.Registry64 => RegistryView.Registry64,
+        RegistryArchitecture.Registry32 => RegistryView.Registry32,
+        _ => RegistryView.Default
+    };
+
     private const string UninstallPath = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
 
     public static List<ApplicationEntry> GetInstalledApplications()
@@ -95,7 +109,7 @@ public static class RegistryService
             RegistryPath = key.Name,
             RegistryKeyName = keyName,
             Is64Bit = view == RegistryView.Registry64,
-            RegistryView = view,
+            RegistryArchitecture = ToModelRegistryArchitecture(view),
             IsSystemComponent = GetInt(key, "SystemComponent") != 0,
             IsProtected = GetInt(key, "NoRemove") != 0,
             IsUpdate = GetIsUpdate(key, keyName),
@@ -269,7 +283,7 @@ public static class RegistryService
 
                     if (hive.HasValue)
                     {
-                        using var baseKey = RegistryKey.OpenBaseKey(hive.Value, target.RegistryView);
+                        using var baseKey = RegistryKey.OpenBaseKey(hive.Value, ToNativeRegistryView(target.RegistryArchitecture));
                         using var key = baseKey.OpenSubKey(subPath, writable: false);
                         return key != null;
                     }
@@ -278,7 +292,7 @@ public static class RegistryService
 
             // Fallback for incomplete application snapshots (for example imported/history entries).
             return GetInstalledApplications().Any(entry =>
-                entry.RegistryView == target.RegistryView
+                entry.RegistryArchitecture == target.RegistryArchitecture
                 && entry.RegistryKeyName.Equals(target.RegistryKeyName, StringComparison.OrdinalIgnoreCase)
                 && entry.DisplayName.Equals(target.DisplayName, StringComparison.OrdinalIgnoreCase));
         }
@@ -310,7 +324,7 @@ public static class RegistryService
             var parentPath = subPath[..lastSlash];
             var keyName = subPath[(lastSlash + 1)..];
 
-            using var baseKey = RegistryKey.OpenBaseKey(hive, entry.RegistryView);
+            using var baseKey = RegistryKey.OpenBaseKey(hive, ToNativeRegistryView(entry.RegistryArchitecture));
             using var parentKey = baseKey.OpenSubKey(parentPath, writable: true);
             if (parentKey == null) return true;
 

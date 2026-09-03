@@ -1,7 +1,5 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System.Windows.Media;
-using Microsoft.Win32;
 
 namespace Zidimi.Uninstaller.Models;
 public class ApplicationEntry : INotifyPropertyChanged
@@ -31,7 +29,7 @@ public class ApplicationEntry : INotifyPropertyChanged
     public bool IsProtected { get; set; }
     public bool IsUpdate { get; set; }
     public bool Is64Bit { get; set; }
-    public RegistryView RegistryView { get; set; } = RegistryView.Default;
+    public RegistryArchitecture RegistryArchitecture { get; set; } = RegistryArchitecture.Default;
     public bool IsBroken { get; set; }
 
     public bool CanUninstall => !string.IsNullOrWhiteSpace(UninstallString) && !IsBroken;
@@ -79,12 +77,12 @@ public class ApplicationEntry : INotifyPropertyChanged
 
     internal string CacheKey => string.IsNullOrEmpty(RegistryPath) ? DisplayName : RegistryPath;
 
-    private ImageSource? _icon;
+    private byte[]? _iconData;
 
-    public ImageSource? Icon
+    public byte[]? IconData
     {
-        get => _icon;
-        set { _icon = value; OnPropertyChanged(); }
+        get => _iconData;
+        set { _iconData = value; OnPropertyChanged(); }
     }
 
     public static string FormatSize(long bytes)

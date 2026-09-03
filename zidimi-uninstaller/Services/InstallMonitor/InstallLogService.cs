@@ -140,12 +140,6 @@ public static class InstallLogService
         return 0;
     }
 
-    private static string NormalizePath(string? path)
-    {
-        if (string.IsNullOrWhiteSpace(path)) return string.Empty;
-        try { return Path.GetFullPath(path).TrimEnd('\\', '/'); }
-        catch { return path.Trim().TrimEnd('\\', '/'); }
-    }
 
     private static bool PathsEqual(string first, string second)
     {

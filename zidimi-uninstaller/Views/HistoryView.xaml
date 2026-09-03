@@ -90,11 +90,11 @@
                                     <TextBlock Text="{Binding CleanupText}"
                                                Margin="0,3,0,0"
                                                FontSize="11.5"
-                                               Foreground="{StaticResource ZBrushMidGray}"/>
+                                               Foreground="{DynamicResource TextTertiaryBrush}"/>
                                     <TextBlock Text="{Binding Details}"
                                                Margin="0,3,0,0"
                                                FontSize="11.5"
-                                               Foreground="{StaticResource ZBrushMidGray}"
+                                               Foreground="{DynamicResource TextTertiaryBrush}"
                                                TextTrimming="CharacterEllipsis"
                                                ToolTip="{Binding Details}"/>
                                 </StackPanel>

@@ -299,10 +299,10 @@ public class ApplicationsViewModel : ObservableObject, IDisposable
     {
         foreach (var entry in Apps.ToList())
         {
-            if (entry.Icon != null) continue;
+            if (entry.IconData is { Length: > 0 }) continue;
             try
             {
-                entry.Icon = await _applicationsService.GetIconAsync(entry.DisplayIconPath);
+                entry.IconData = await _applicationsService.GetIconDataAsync(entry.DisplayIconPath);
             }
             catch
             {

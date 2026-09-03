@@ -1,6 +1,5 @@
 using Zidimi.Uninstaller.Infrastructure.Formatting;
 using System;
-using Zidimi.Uninstaller.ViewModels;
 
 namespace Zidimi.Uninstaller.Models;
 

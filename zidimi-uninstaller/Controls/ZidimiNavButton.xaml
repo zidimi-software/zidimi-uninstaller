@@ -4,7 +4,7 @@
     <Style TargetType="{x:Type controls:ZidimiNavButton}">
         <Setter Property="Height" Value="38"/>
         <Setter Property="Margin" Value="0,1"/>
-        <Setter Property="Foreground" Value="{StaticResource ZBrushSidebarText}"/>
+        <Setter Property="Foreground" Value="{DynamicResource SidebarTextBrush}"/>
         <Setter Property="FontSize" Value="12.5"/>
         <Setter Property="FontWeight" Value="Medium"/>
         <Setter Property="Cursor" Value="Hand"/>
@@ -31,7 +31,7 @@
                                     Width="3" Height="18"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Center"
-                                    Background="{StaticResource ZBrushAccent}"
+                                    Background="{DynamicResource AccentBrush}"
                                     CornerRadius="2"
                                     Visibility="Collapsed"/>
 
@@ -59,16 +59,16 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="{StaticResource ZBrushSidebarHover}"/>
-                            <Setter Property="Foreground" Value="White"/>
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SidebarHoverBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource AccentForegroundBrush}"/>
                         </Trigger>
                         <Trigger Property="IsActive" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="{StaticResource ZBrushSidebarActive}"/>
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SidebarActiveBrush}"/>
                             <Setter TargetName="Indicator" Property="Visibility" Value="Visible"/>
-                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="Foreground" Value="{DynamicResource AccentForegroundBrush}"/>
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource ZBrushAccent}"/>
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Root" Property="Opacity" Value="0.82"/>

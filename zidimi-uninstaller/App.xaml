@@ -1,8 +1,7 @@
 <Application x:Class="Zidimi.Uninstaller.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:Zidimi.Uninstaller"
-             StartupUri="MainWindow.xaml">
+             xmlns:local="clr-namespace:Zidimi.Uninstaller">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -21,17 +20,15 @@
                 <ResourceDictionary Source="Controls/ZidimiCheckBox.xaml"/>
                 <ResourceDictionary Source="Controls/ZidimiSearchBox.xaml"/>
                 <ResourceDictionary Source="Controls/ZidimiToggleButton.xaml"/>
-                <ResourceDictionary Source="Controls/ZidimiToggleSwitch.xaml"/>
                 <ResourceDictionary Source="Controls/ZidimiProgressRing.xaml"/>
-                <ResourceDictionary Source="Controls/ZidimiProgressBar.xaml"/>
                 <ResourceDictionary Source="Controls/ZidimiSectionHeader.xaml"/>
                 <ResourceDictionary Source="Controls/ZidimiStatCard.xaml"/>
                 <ResourceDictionary Source="Controls/ZidimiEmptyState.xaml"/>
                 <ResourceDictionary Source="Controls/ZidimiToggleRow.xaml"/>
                 <ResourceDictionary Source="Controls/ZidimiAppCard.xaml"/>
                 <ResourceDictionary Source="Controls/ZidimiInfoRow.xaml"/>
-                <ResourceDictionary Source="Controls/ZidimiIconText.xaml"/>
                 <ResourceDictionary Source="Controls/ZidimiDialog.xaml"/>
+                <ResourceDictionary Source="Controls/ZidimiModalOverlay.xaml"/>
                 <ResourceDictionary Source="Controls/ZidimiToastHost.xaml"/>
                 <ResourceDictionary Source="Controls/ZidimiWindow.xaml"/>
             </ResourceDictionary.MergedDictionaries>

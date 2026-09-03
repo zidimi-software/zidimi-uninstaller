@@ -1,4 +1,3 @@
-using System.Windows.Media;
 using Zidimi.Uninstaller.Models;
 using Zidimi.Uninstaller.Services.Abstractions;
 
@@ -13,8 +12,8 @@ public sealed class StartupService : IStartupService
     public Task<IReadOnlyList<StartupEntry>> GetEntriesAsync(CancellationToken cancellationToken = default)
         => Task.Run(_provider.GetEntries, cancellationToken);
 
-    public Task<ImageSource> GetIconAsync(string? path, CancellationToken cancellationToken = default)
-        => Task.Run(() => _provider.GetIcon(path), cancellationToken);
+    public Task<byte[]> GetIconDataAsync(string? path, CancellationToken cancellationToken = default)
+        => Task.Run(() => _provider.GetIconData(path), cancellationToken);
 
     public bool SetEnabled(StartupEntry entry, bool enabled) => _provider.SetEnabled(entry, enabled);
     public void OpenRegistryKey(string keyPath) => _provider.OpenRegistryKey(keyPath);

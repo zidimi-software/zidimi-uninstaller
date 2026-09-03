@@ -5,11 +5,8 @@
     <conv:BoolToVisibilityConverter x:Key="BoolToVis"/>
     <conv:BoolToVisibilityConverter x:Key="InverseBoolToVis" Invert="True"/>
     <conv:InverseBoolConverter x:Key="InverseBool"/>
-    <conv:NullOrEmptyToVisibilityConverter x:Key="NullToVis" ShowWhenEmpty="True"/>
     <conv:NullOrEmptyToVisibilityConverter x:Key="NotNullToVis" ShowWhenEmpty="False"/>
-    <conv:BoolToOpacityConverter x:Key="BoolToOpacity"/>
-    <conv:IntToVisibilityConverter x:Key="IntToVis" ShowWhenZero="False"/>
-    <conv:IntToVisibilityConverter x:Key="ZeroToVis" ShowWhenZero="True"/>
     <conv:UninstallerTypeToBadgeConverter x:Key="KindToBadge"/>
+    <conv:ByteArrayToImageSourceConverter x:Key="IconDataToImage"/>
 
 </ResourceDictionary>

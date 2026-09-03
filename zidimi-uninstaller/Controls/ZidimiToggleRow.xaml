@@ -16,8 +16,8 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center">
                             <TextBlock Text="{TemplateBinding Title}" FontSize="13" FontWeight="SemiBold"
-                                       Foreground="{StaticResource ZBrushBlack}"/>
-                            <TextBlock Text="{TemplateBinding Subtitle}" FontSize="11.5" Foreground="{StaticResource ZBrushGray}"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{TemplateBinding Subtitle}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"
                                        TextWrapping="Wrap" Margin="0,2,0,0"/>
                         </StackPanel>
                         <ContentPresenter Grid.Column="1" Content="{TemplateBinding Content}"

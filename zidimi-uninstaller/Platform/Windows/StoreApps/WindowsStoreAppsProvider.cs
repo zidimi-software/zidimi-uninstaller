@@ -10,7 +10,7 @@ public sealed class WindowsStoreAppsProvider : IStoreAppsProvider
     {
         var apps = StoreAppService.GetStoreApps();
         foreach (var app in apps)
-            app.Icon = WindowsStoreAppIconResolver.Resolve(app);
+            app.IconData = WindowsStoreAppIconResolver.Resolve(app);
         return apps;
     }
     public bool Uninstall(StoreAppEntry entry) => StoreAppService.Uninstall(entry);

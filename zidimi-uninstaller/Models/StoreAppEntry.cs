@@ -1,6 +1,5 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System.Windows.Media;
 
 namespace Zidimi.Uninstaller.Models;
 public class StoreAppEntry : INotifyPropertyChanged
@@ -52,14 +51,14 @@ public class StoreAppEntry : INotifyPropertyChanged
         }
     }
 
-    private ImageSource? _icon;
-    public ImageSource? Icon
+    private byte[]? _iconData;
+    public byte[]? IconData
     {
-        get => _icon;
+        get => _iconData;
         set
         {
-            if (ReferenceEquals(_icon, value)) return;
-            _icon = value;
+            if (ReferenceEquals(_iconData, value)) return;
+            _iconData = value;
             OnPropertyChanged();
         }
     }

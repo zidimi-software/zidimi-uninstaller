@@ -1,7 +1,5 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System.Windows.Media;
-using Microsoft.Win32;
 
 namespace Zidimi.Uninstaller.Models;
 public class StartupEntry : INotifyPropertyChanged
@@ -19,8 +17,8 @@ public class StartupEntry : INotifyPropertyChanged
     public string Version { get; set; } = string.Empty;
     public bool IsMachine { get; set; }
     public bool IsFolderEntry { get; set; }
-    public RegistryView RegistryView { get; set; } = RegistryView.Default;
-    public RegistryValueKind RegistryValueKind { get; set; } = RegistryValueKind.String;
+    public RegistryArchitecture RegistryArchitecture { get; set; } = RegistryArchitecture.Default;
+    public RegistryDataKind RegistryDataKind { get; set; } = RegistryDataKind.String;
 
     public string ScopeText => IsMachine ? LanguageManager.T("Lng.Scope.Machine", "Machine") : LanguageManager.T("Lng.Scope.User", "User");
     public string LocationShort => Location.StartsWith("HKEY_LOCAL_MACHINE", StringComparison.OrdinalIgnoreCase) || Location.Contains("Common", StringComparison.OrdinalIgnoreCase) ? "HKLM" : "HKCU";
@@ -45,11 +43,11 @@ public class StartupEntry : INotifyPropertyChanged
     public string StatusText => IsEnabled ? LanguageManager.T("Lng.Features.StatusEnabled", "Enabled") : LanguageManager.T("Lng.Features.StatusDisabled", "Disabled");
     public string StatusBadgeVariant => IsEnabled ? "Success" : "Neutral";
 
-    private ImageSource? _icon;
-    public ImageSource? Icon
+    private byte[]? _iconData;
+    public byte[]? IconData
     {
-        get => _icon;
-        set { _icon = value; OnPropertyChanged(); }
+        get => _iconData;
+        set { _iconData = value; OnPropertyChanged(); }
     }
 
     public override string ToString() => Name;

@@ -1,5 +1,4 @@
 using System.IO;
-using System.Windows.Media;
 using System.Xml.Linq;
 using Zidimi.Uninstaller.Models;
 using Zidimi.Uninstaller.Platform.Windows;
@@ -8,7 +7,7 @@ namespace Zidimi.Uninstaller.Platform.Windows.StoreApps;
 
 internal static class WindowsStoreAppIconResolver
 {
-    public static ImageSource? Resolve(StoreAppEntry entry)
+    public static byte[]? Resolve(StoreAppEntry entry)
     {
         try
         {
@@ -19,7 +18,7 @@ internal static class WindowsStoreAppIconResolver
             {
                 var resolved = ResolveAssetVariant(candidate);
                 if (resolved is not null)
-                    return IconService.GetIcon(resolved);
+                    return IconDataService.GetIconData(resolved);
             }
 
             var assets = Path.Combine(entry.InstallLocation, "Assets");
@@ -31,7 +30,7 @@ internal static class WindowsStoreAppIconResolver
                 .OrderBy(AssetScore)
                 .FirstOrDefault();
 
-            return fallback is null ? null : IconService.GetIcon(fallback);
+            return fallback is null ? null : IconDataService.GetIconData(fallback);
         }
         catch
         {

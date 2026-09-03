@@ -8,7 +8,7 @@
     <!-- ZidimiWindow buttons -->
     <Style x:Key="ZidimiWindowBarButtonStyle" TargetType="{x:Type Button}">
         <Setter Property="Width" Value="46"/>
-        <Setter Property="Foreground" Value="{StaticResource ZBrushLighterGray}"/>
+        <Setter Property="Foreground" Value="{DynamicResource SidebarTextBrush}"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="Template">
@@ -19,11 +19,11 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bd" Property="Background" Value="#3D525153"/>
-                            <Setter Property="Foreground" Value="White"/>
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource WindowChromeHoverBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource AccentForegroundBrush}"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Bd" Property="Background" Value="#52FFFFFF"/>
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource WindowChromePressedBrush}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -34,7 +34,7 @@
     <Style x:Key="ZidimiWindowCloseButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource ZidimiWindowBarButtonStyle}">
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="{StaticResource ZBrushAccent}"/>
+                <Setter Property="Background" Value="{DynamicResource DangerBrush}"/>
             </Trigger>
         </Style.Triggers>
     </Style>
@@ -43,16 +43,16 @@
     <Style x:Key="ZidimiWindowStyle" TargetType="{x:Type controls:ZidimiWindow}">
         <Setter Property="WindowStyle" Value="None"/>
         <Setter Property="ResizeMode" Value="CanResize"/>
-        <Setter Property="Background" Value="{StaticResource ZBrushWhite}"/>
-        <Setter Property="Foreground" Value="{StaticResource ZBrushBlack}"/>
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
         <Setter Property="FontFamily" Value="Segoe UI"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type controls:ZidimiWindow}">
                     <Grid Background="Transparent" x:Name="WindowGrid">
                         <Border x:Name="ChromeBorder"
-                                Background="{StaticResource ZBrushWhite}"
-                                BorderBrush="{StaticResource ZBrushLightGray}"
+                                Background="{DynamicResource SurfaceBrush}"
+                                BorderBrush="{DynamicResource DisabledSurfaceBrush}"
                                 BorderThickness="1">
                             <Grid>
                                 <Grid.RowDefinitions>
@@ -61,7 +61,7 @@
                                 </Grid.RowDefinitions>
 
                                 <!-- Title bar -->
-                                <Border Grid.Row="0" Background="{StaticResource ZBrushDark}">
+                                <Border Grid.Row="0" Background="{DynamicResource StrongSurfaceBrush}">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto"/>
@@ -69,14 +69,18 @@
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
 
-                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
-                                            <Image Source="/zidimi-icon.ico" Height="24" Width="24"/>
-                                   
-                                        </StackPanel>
-
+                                        <Image x:Name="WindowIcon" Source="{TemplateBinding Icon}"
+                                                Width="22"
+                                                Height="22"
+                                                Margin="8,0,0,0"
+                                                UseLayoutRounding="True"
+                                                SnapsToDevicePixels="True"
+                                                VerticalAlignment="Center"
+                                                Stretch="Uniform"/>
+                                        
                                         <TextBlock Grid.Column="1" Text="{TemplateBinding Title}"
-                                                   Foreground="{StaticResource ZBrushLighterGray}" FontSize="16"
-                                                   VerticalAlignment="Center" HorizontalAlignment="Left" Margin="20,0,0,0"
+                                                   Foreground="{DynamicResource SidebarTextBrush}" FontSize="14"
+                                                   VerticalAlignment="Center" HorizontalAlignment="Left" Margin="8,0,0,0"
                                                    TextTrimming="CharacterEllipsis"/>
 
                                         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Stretch">

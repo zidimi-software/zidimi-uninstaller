@@ -12,7 +12,7 @@
             Padding="22" Width="660" MaxWidth="700"
             HorizontalAlignment="Center" VerticalAlignment="Center">
         <Border.Effect>
-            <DropShadowEffect BlurRadius="18" ShadowDepth="4" Opacity="0.18" Color="#000000"/>
+            <DropShadowEffect BlurRadius="18" ShadowDepth="4" Opacity="0.18" Color="{DynamicResource ShadowColor}"/>
         </Border.Effect>
 
         <StackPanel>
@@ -25,7 +25,7 @@
                 </Grid.ColumnDefinitions>
 
                 <Border Width="52" Height="52" CornerRadius="13" Background="{DynamicResource SurfaceSecondaryBrush}" VerticalAlignment="Center">
-                    <Image Source="{Binding SelectedApp.Icon}" Width="36" Height="36" Stretch="Uniform"
+                    <Image Source="{Binding SelectedApp.IconData, Converter={StaticResource IconDataToImage}}" Width="36" Height="36" Stretch="Uniform"
                            RenderOptions.BitmapScalingMode="HighQuality"/>
                 </Border>
 
@@ -78,7 +78,7 @@
             <!-- Single Unified WrapPanel for all action buttons -->
             <WrapPanel HorizontalAlignment="Right" Orientation="Horizontal">
                 <controls:ZidimiButton Content="{Binding [Lng.Apps.Uninstall], Source={x:Static services:LanguageManager.Instance}}"
-                                  Variant="Primary" Icon="{StaticResource StrokeIconTrash}"
+                                  Variant="Danger" Icon="{StaticResource StrokeIconTrash}"
                                   Command="{Binding UninstallCommand}" CommandParameter="{Binding SelectedApp}" Margin="0,0,8,8"/>
                 <controls:ZidimiButton Content="{Binding [Lng.Apps.QuietUninstall], Source={x:Static services:LanguageManager.Instance}}"
                                   Variant="Secondary"

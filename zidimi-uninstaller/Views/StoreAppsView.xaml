@@ -46,6 +46,7 @@
                            TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
                 <controls:ZidimiButton Grid.Column="1"
                                   Content="{Binding [Lng.Store.UninstallSelected], Source={x:Static services:LanguageManager.Instance}}"
+                                  Variant="Danger"
                                   Icon="{StaticResource StrokeIconTrash}"
                                   Command="{Binding UninstallCommand}"/>
             </Grid>
@@ -60,7 +61,7 @@
                      Background="Transparent">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <controls:ZidimiAppCard Icon="{Binding Icon}"
+                        <controls:ZidimiAppCard Icon="{Binding IconData, Converter={StaticResource IconDataToImage}}"
                                            Title="{Binding DisplayName}"
                                            Subtitle="{Binding Summary}">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">

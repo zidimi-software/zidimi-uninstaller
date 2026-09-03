@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Zidimi.Uninstaller.ViewModels;
 
 namespace Zidimi.Uninstaller.Models;
 

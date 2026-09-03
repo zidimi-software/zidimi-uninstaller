@@ -13,7 +13,7 @@
                           Height="{TemplateBinding RingSize}"
                           SnapsToDevicePixels="True">
                         <Ellipse Margin="2.5"
-                                 Stroke="#26EA0232"
+                                 Stroke="{DynamicResource AccentBorderSoftBrush}"
                                  StrokeThickness="2.5"/>
 
                         <Viewbox x:Name="PART_Indicator"
@@ -23,7 +23,7 @@
                             <Canvas Width="24" Height="24">
                                 <Path Data="M12,3 A9,9 0 0 1 21,12 A9,9 0 0 1 12,21"
                                       Fill="Transparent"
-                                      Stroke="{StaticResource ZBrushAccent}"
+                                      Stroke="{DynamicResource AccentBrush}"
                                       StrokeThickness="2.5"
                                       StrokeStartLineCap="Round"
                                       StrokeEndLineCap="Round"/>

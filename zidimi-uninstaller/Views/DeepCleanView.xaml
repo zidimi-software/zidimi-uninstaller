@@ -8,10 +8,10 @@
              xmlns:services="clr-namespace:Zidimi.Uninstaller.Infrastructure.Localization"
              mc:Ignorable="d"
              d:DesignHeight="600" d:DesignWidth="800">
-    <Border Background="{StaticResource ZBrushWhite}" CornerRadius="16" BorderBrush="{DynamicResource BorderBrush}"
+    <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="16" BorderBrush="{DynamicResource BorderBrush}"
             BorderThickness="1" Padding="20" MaxWidth="700" MaxHeight="560">
         <Border.Effect>
-            <DropShadowEffect BlurRadius="16" ShadowDepth="3" Opacity="0.14" Color="#000000"/>
+            <DropShadowEffect BlurRadius="16" ShadowDepth="3" Opacity="0.14" Color="{DynamicResource ShadowColor}"/>
         </Border.Effect>
         <Grid>
             <Grid.RowDefinitions>
@@ -45,13 +45,13 @@
             </Grid>
 
             <!-- Items List -->
-            <Border Grid.Row="1" Background="{StaticResource ZBrushCard}" CornerRadius="10" Padding="8" Margin="0,0,0,16">
+            <Border Grid.Row="1" Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="10" Padding="8" Margin="0,0,0,16">
                 <ListBox ItemsSource="{Binding Items}"
                          Background="Transparent" BorderThickness="0"
                          ScrollViewer.VerticalScrollBarVisibility="Auto">
                     <ListBox.ItemTemplate>
                         <DataTemplate DataType="{x:Type models:LeftoverItem}">
-                            <Border Background="{StaticResource ZBrushWhite}" CornerRadius="8" Padding="10,8" Margin="0,3">
+                            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="8" Padding="10,8" Margin="0,3">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto"/>
@@ -74,7 +74,7 @@
                                         <TextBlock Text="{Binding Evidence}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"
                                                    Margin="0,2,0,0" TextTrimming="CharacterEllipsis"
                                                    ToolTip="{Binding Evidence}"/>
-                                        <TextBlock Text="{Binding Path}" FontSize="10.8" Foreground="{StaticResource ZBrushMidGray}"
+                                        <TextBlock Text="{Binding Path}" FontSize="10.8" Foreground="{DynamicResource TextTertiaryBrush}"
                                                    Margin="0,2,0,0" TextTrimming="CharacterEllipsis"
                                                    ToolTip="{Binding Path}"/>
                                     </StackPanel>
@@ -131,7 +131,7 @@
 
             <!-- Scan overlay is shown immediately when Deep Clean opens. -->
             <Border Grid.Row="0" Grid.RowSpan="3"
-                    Background="#F2FFFFFF"
+                    Background="{DynamicResource OverlaySurfaceStrongBrush}"
                     CornerRadius="16"
                     Visibility="{Binding IsScanning, Converter={StaticResource BoolToVis}}"
                     Panel.ZIndex="20">
@@ -145,7 +145,7 @@
             </Border>
 
             <!-- Cleaning Progress Overlay -->
-            <Border Grid.Row="0" Grid.RowSpan="3" Background="#D9FFFFFF" CornerRadius="16"
+            <Border Grid.Row="0" Grid.RowSpan="3" Background="{DynamicResource OverlaySurfaceBrush}" CornerRadius="16"
                     Visibility="{Binding IsCleaning, Converter={StaticResource BoolToVis}}"
                     Panel.ZIndex="21">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">

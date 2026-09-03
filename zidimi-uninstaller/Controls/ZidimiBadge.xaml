@@ -2,13 +2,13 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:controls="clr-namespace:Zidimi.Uninstaller.Controls">
     <Style TargetType="{x:Type controls:ZidimiBadge}">
-        <Setter Property="Foreground" Value="{StaticResource ZBrushDarkGray}"/>
-        <Setter Property="Background" Value="{StaticResource ZBrushSurfaceMuted}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource ZBrushBorder}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryStrongBrush}"/>
+        <Setter Property="Background" Value="{DynamicResource SurfaceSecondaryBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontSize" Value="10"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="Padding" Value="7,3"/>
+        <Setter Property="Padding" Value="5,2"/>
         <Setter Property="MinHeight" Value="21"/>
         <Setter Property="SnapsToDevicePixels" Value="True"/>
         <Setter Property="UseLayoutRounding" Value="True"/>
@@ -18,7 +18,7 @@
                     <Border Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="7"
+                            CornerRadius="3"
                             Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True">
                         <ContentPresenter ContentSource="Content"
@@ -31,24 +31,24 @@
         </Setter>
         <Style.Triggers>
             <Trigger Property="Variant" Value="Accent">
-                <Setter Property="Background" Value="{StaticResource ZBrushAccentTint}"/>
-                <Setter Property="BorderBrush" Value="#40EA0232"/>
-                <Setter Property="Foreground" Value="{StaticResource ZBrushAccent}"/>
+                <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource AccentBorderBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
             </Trigger>
             <Trigger Property="Variant" Value="Danger">
-                <Setter Property="Background" Value="#FDE5E9"/>
-                <Setter Property="BorderBrush" Value="#E8BCC4"/>
-                <Setter Property="Foreground" Value="{StaticResource ZBrushBrown}"/>
+                <Setter Property="Background" Value="{DynamicResource DangerSoftBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource DangerBorderBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
             </Trigger>
             <Trigger Property="Variant" Value="Info">
-                <Setter Property="Background" Value="#EAF3FB"/>
-                <Setter Property="BorderBrush" Value="#C7DDF2"/>
-                <Setter Property="Foreground" Value="#0B5CAD"/>
+                <Setter Property="Background" Value="{DynamicResource InfoSoftBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource InfoBorderBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource InfoBrush}"/>
             </Trigger>
             <Trigger Property="Variant" Value="Success">
-                <Setter Property="Background" Value="#E8F5EC"/>
-                <Setter Property="BorderBrush" Value="#C8E5D1"/>
-                <Setter Property="Foreground" Value="#1E7A3C"/>
+                <Setter Property="Background" Value="{DynamicResource SuccessSoftBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource SuccessBorderBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}"/>
             </Trigger>
         </Style.Triggers>
     </Style>

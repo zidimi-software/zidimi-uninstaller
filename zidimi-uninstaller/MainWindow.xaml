@@ -10,9 +10,9 @@
                WindowStyle="SingleBorderWindow"
                Title="Zidimi Uninstaller" Height="680" Width="1040"
                MinHeight="540" MinWidth="820"
-               Background="{StaticResource ZBrushWhite}"
+               Background="{DynamicResource SurfaceBrush}"
                WindowStartupLocation="CenterScreen"
-               Icon="pack://application:,,,/zidimi-icon.ico"
+               Icon="/icon_all_res.ico"
                
                UseLayoutRounding="True"
                SnapsToDevicePixels="True"
@@ -36,7 +36,7 @@
 
             <Border Grid.Row="0"
                     Padding="18,13,18,11"
-                    BorderBrush="{StaticResource ZBrushLightGray}"
+                    BorderBrush="{DynamicResource BorderBrush}"
                     BorderThickness="0,0,0,1">
                 <StackPanel>
                     <TextBlock Text="{Binding PageTitle}"
@@ -99,45 +99,30 @@
         <controls:ZidimiDialog Grid.Column="0" Grid.ColumnSpan="2" x:Name="ConfirmDialog"
                           Panel.ZIndex="100"/>
 
-        <!-- About Modal Overlay -->
-        <Grid Grid.Column="0" Grid.ColumnSpan="2" Background="#7F000000"
-              Visibility="{Binding IsAboutModalOpen, Converter={StaticResource BoolToVis}}"
-              PreviewMouseDown="OnModalBackdropMouseDown"
-              Panel.ZIndex="110">
-            <views:AboutModal DataContext="{Binding}"
-                              HorizontalAlignment="Center" VerticalAlignment="Center"
-                              Margin="18"/>
-        </Grid>
+        <!-- Modal overlays: each hosts one modal view behind a dimmed, click-to-beep backdrop. -->
+        <controls:ZidimiModalOverlay Grid.Column="0" Grid.ColumnSpan="2"
+                                      IsOpen="{Binding IsAboutModalOpen}"
+                                      Panel.ZIndex="110">
+            <views:AboutModal DataContext="{Binding}"/>
+        </controls:ZidimiModalOverlay>
 
-        <!-- Application Details Modal Overlay -->
-        <Grid Grid.Column="0" Grid.ColumnSpan="2" Background="#7F000000"
-              Visibility="{Binding Applications.IsDetailsModalOpen, Converter={StaticResource BoolToVis}}"
-              PreviewMouseDown="OnModalBackdropMouseDown"
-              Panel.ZIndex="105">
-            <views:AppDetailsModal DataContext="{Binding Applications}"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center"
-                                   Margin="18"/>
-        </Grid>
+        <controls:ZidimiModalOverlay Grid.Column="0" Grid.ColumnSpan="2"
+                                      IsOpen="{Binding Applications.IsDetailsModalOpen}"
+                                      Panel.ZIndex="105">
+            <views:AppDetailsModal DataContext="{Binding Applications}"/>
+        </controls:ZidimiModalOverlay>
 
-        <!-- Startup Details Modal Overlay -->
-        <Grid Grid.Column="0" Grid.ColumnSpan="2" Background="#7F000000"
-              Visibility="{Binding Startup.IsDetailsModalOpen, Converter={StaticResource BoolToVis}}"
-              PreviewMouseDown="OnModalBackdropMouseDown"
-              Panel.ZIndex="106">
-            <views:StartupDetailsModal DataContext="{Binding Startup}"
-                                       HorizontalAlignment="Center" VerticalAlignment="Center"
-                                       Margin="18"/>
-        </Grid>
+        <controls:ZidimiModalOverlay Grid.Column="0" Grid.ColumnSpan="2"
+                                      IsOpen="{Binding Startup.IsDetailsModalOpen}"
+                                      Panel.ZIndex="106">
+            <views:StartupDetailsModal DataContext="{Binding Startup}"/>
+        </controls:ZidimiModalOverlay>
 
-        <!-- Deep Clean Modal Overlay -->
-        <Grid Grid.Column="0" Grid.ColumnSpan="2" Background="#7F000000"
-              Visibility="{Binding DeepClean.IsOpen, Converter={StaticResource BoolToVis}}"
-              PreviewMouseDown="OnModalBackdropMouseDown"
-              Panel.ZIndex="95">
-            <views:DeepCleanView DataContext="{Binding DeepClean}"
-                                 HorizontalAlignment="Center" VerticalAlignment="Center"
-                                 Margin="18"/>
-        </Grid>
+        <controls:ZidimiModalOverlay Grid.Column="0" Grid.ColumnSpan="2"
+                                      IsOpen="{Binding DeepClean.IsOpen}"
+                                      Panel.ZIndex="95">
+            <views:DeepCleanView DataContext="{Binding DeepClean}"/>
+        </controls:ZidimiModalOverlay>
 
         <!-- Toast notifications -->
         <controls:ZidimiToastHost Grid.Column="1" x:Name="ToastHost"

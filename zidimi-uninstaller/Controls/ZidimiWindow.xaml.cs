@@ -8,6 +8,7 @@ namespace Zidimi.Uninstaller.Controls;
 public class ZidimiWindow : Window
 {
     private Grid? WindowGrid => Template.FindName("WindowGrid", this) as Grid;
+    Image? WindowIcon;
 
     public ZidimiWindow()
     {
@@ -19,7 +20,16 @@ public class ZidimiWindow : Window
         Style = (Style)FindResource("ZidimiWindowStyle");
         StateChanged += OnWindowStateChanged;
         ApplyChrome();
+
+        WindowIcon = Template.FindName("WindowIcon", this) as Image;
+        if (WindowIcon != null && WindowIcon.Source != null)
+        {
+            WindowIcon.Visibility = Visibility.Collapsed;
+        }
+
     }
+
+
 
     private void ApplyChrome()
     {

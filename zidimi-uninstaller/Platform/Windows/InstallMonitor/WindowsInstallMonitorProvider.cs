@@ -4,25 +4,30 @@ using System.Diagnostics;
 using System.IO;
 using Zidimi.Uninstaller.Models;
 using Zidimi.Uninstaller.Services.Abstractions;
+using Zidimi.Uninstaller.Infrastructure.Diagnostics;
 
 namespace Zidimi.Uninstaller.Platform.Windows.InstallMonitor;
 
 public sealed class WindowsInstallMonitorProvider : IInstallMonitorProvider
 {
     private readonly InstallMonitorService _monitor = new();
+    private readonly IAppLogger _logger;
+
+    public WindowsInstallMonitorProvider(IAppLogger? logger = null)
+        => _logger = logger ?? NullAppLogger.Instance;
 
     public int ObservedChangeCount => _monitor.ObservedChangeCount;
     public bool WatcherOverflowed => _monitor.WatcherOverflowed;
 
-    public Task BeginAsync(string? installerPath = null) => _monitor.BeginAsync(installerPath);
+    public Task BeginAsync(string? installerPath = null, CancellationToken cancellationToken = default) => _monitor.BeginAsync(installerPath, cancellationToken);
 
     public void LaunchInstaller(string installerPath)
     {
         _monitor.LaunchInstaller(installerPath);
     }
 
-    public Task<IReadOnlyList<InstallLogEntry>> FinishAsync() => _monitor.FinishAsync();
-    public Task CancelAsync() => _monitor.CancelAsync();
+    public Task<IReadOnlyList<InstallLogEntry>> FinishAsync(CancellationToken cancellationToken = default) => _monitor.FinishAsync(cancellationToken);
+    public Task CancelAsync(CancellationToken cancellationToken = default) => _monitor.CancelAsync(cancellationToken);
 
     public IReadOnlyList<ApplicationEntry> GetInstalledApplications()
         => RegistryService.GetInstalledApplications();
@@ -68,9 +73,9 @@ public sealed class WindowsInstallMonitorProvider : IInstallMonitorProvider
                 UseShellExecute = true
             });
         }
-        catch (Win32Exception)
+        catch (Win32Exception ex)
         {
-            // Shell launch is best-effort.
+            _logger.Warning("InstallMonitor.OpenLogFolder", $"Failed to open log folder: {path}", ex, ex.NativeErrorCode);
         }
     }
 

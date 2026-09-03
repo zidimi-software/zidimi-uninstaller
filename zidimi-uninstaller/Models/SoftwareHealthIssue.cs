@@ -1,5 +1,3 @@
-using Zidimi.Uninstaller.ViewModels;
-
 namespace Zidimi.Uninstaller.Models;
 
 public enum SoftwareHealthSeverity
@@ -9,26 +7,24 @@ public enum SoftwareHealthSeverity
     Critical
 }
 
-public sealed class SoftwareHealthIssue : ObservableObject
+public enum SoftwareHealthIssueKind
 {
-    public string Category { get; init; } = string.Empty;
-    public string Title { get; init; } = string.Empty;
-    public string Description { get; init; } = string.Empty;
-    public int Count { get; init; }
-    public SoftwareHealthSeverity Severity { get; init; }
-    public string NavigationKey { get; init; } = string.Empty;
-
-    public string SeverityText => Severity switch
-    {
-        SoftwareHealthSeverity.Critical => LanguageManager.T("Lng.SoftwareHealth.SeverityCritical", "Needs attention"),
-        SoftwareHealthSeverity.Warning => LanguageManager.T("Lng.SoftwareHealth.SeverityWarning", "Warning"),
-        _ => LanguageManager.T("Lng.SoftwareHealth.SeverityInfo", "Info")
-    };
-
-    public string SeverityBadgeVariant => Severity switch
-    {
-        SoftwareHealthSeverity.Critical => "Danger",
-        SoftwareHealthSeverity.Warning => "Info",
-        _ => "Neutral"
-    };
+    BrokenUninstallers,
+    UpdatesAvailable,
+    BrokenStartupEntries,
+    ElevatedBrowserExtensions,
+    UnresolvedInstallLogs,
+    ConfirmedLeftovers,
+    NoObviousIssues
 }
+
+/// <summary>
+/// Semantic health finding. User-facing wording is intentionally owned by presentation.
+/// SecondaryCount is used by findings that need two numeric dimensions (for example high/elevated extensions).
+/// </summary>
+public sealed record SoftwareHealthIssue(
+    SoftwareHealthIssueKind Kind,
+    int Count,
+    SoftwareHealthSeverity Severity,
+    AppSection NavigationSection,
+    int SecondaryCount = 0);

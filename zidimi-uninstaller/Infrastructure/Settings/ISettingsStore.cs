@@ -15,7 +15,8 @@ public interface ISettingsStore
     bool SendToRecycleBin { get; set; }
     bool EnableRecoveryVault { get; set; }
     string DisplayLanguage { get; set; }
-    string FilePath { get; }
+    bool UseDarkTheme { get; set; }
+    bool BypassUacViaTaskScheduler { get; set; }
 
     void Save();
 }

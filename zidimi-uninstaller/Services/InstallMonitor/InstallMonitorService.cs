@@ -12,10 +12,10 @@ public sealed class InstallMonitorService : IInstallMonitorService
     public int ObservedChangeCount => _provider.ObservedChangeCount;
     public bool WatcherOverflowed => _provider.WatcherOverflowed;
 
-    public Task BeginAsync(string? installerPath = null) => _provider.BeginAsync(installerPath);
+    public Task BeginAsync(string? installerPath = null, CancellationToken cancellationToken = default) => _provider.BeginAsync(installerPath, cancellationToken);
     public void LaunchInstaller(string installerPath) => _provider.LaunchInstaller(installerPath);
-    public Task<IReadOnlyList<InstallLogEntry>> FinishAsync() => _provider.FinishAsync();
-    public Task CancelAsync() => _provider.CancelAsync();
+    public Task<IReadOnlyList<InstallLogEntry>> FinishAsync(CancellationToken cancellationToken = default) => _provider.FinishAsync(cancellationToken);
+    public Task CancelAsync(CancellationToken cancellationToken = default) => _provider.CancelAsync(cancellationToken);
 
     public IReadOnlyList<InstallLogEntry> LoadLogs()
     {

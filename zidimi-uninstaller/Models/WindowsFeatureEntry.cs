@@ -1,4 +1,3 @@
-using Zidimi.Uninstaller.ViewModels;
 
 namespace Zidimi.Uninstaller.Models;
 public class WindowsFeatureEntry : ObservableObject

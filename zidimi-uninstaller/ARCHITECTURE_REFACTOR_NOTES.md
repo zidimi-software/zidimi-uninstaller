@@ -1,55 +1,96 @@
-# Zidimi Uninstaller — Refactor v3 notes
+# Zidimi Uninstaller — Refactor notes
 
-This pass is intentionally **pragmatic**: the ecosystem guide is used to organize ownership and dependency direction, while optional examples/catalogs are only adopted when they fit Zidimi Uninstaller.
+The ecosystem guide is treated as a **reference architecture**, not something to mirror mechanically. This project keeps product-specific capability and avoids adding unused layers/API wrappers solely for structural similarity.
 
-## Structural changes
+## Earlier structural/runtime hardening retained
 
-- Preserved `Zidimi.Uninstaller.*` as the canonical namespace.
-- Kept `Views -> ViewModels -> Services.Abstractions -> Services/Platform` dependency direction.
-- Split every feature provider contract into its own `IFooProvider.cs` file.
-- Removed ViewModel dependency on `Controls` by moving toast semantics to `Infrastructure/Notifications/NotificationKind`.
-- Normalized Windows implementation ownership into feature/system folders, including:
-  - `Platform/Windows/TaskScheduler/`
-  - `Platform/Windows/WindowsFeatures/`
-  - `Platform/Windows/StoreApps/`
-  - `Platform/Windows/Startup/`
-  - `Platform/Windows/InstallMonitor/`
-  - `Platform/Windows/BrowserExtensions/`
-  - `Platform/Windows/DeepClean/`
-  - `Platform/Windows/RecoveryVault/`
-  - `Platform/Windows/Uninstall/`
-  - `Platform/Windows/FileSystem/`
-- Kept Task Scheduler as a real platform subsystem because the product uses it.
-- Did not add unused native APIs, an elevation broker, or artificial native-file splits solely to mirror examples in the guide.
-- Removed unused `AppSettingKeys`; strongly typed `ISettingsStore` remains the settings abstraction.
+- Preserved `Zidimi.Uninstaller.*` as canonical root namespace.
+- Feature contracts live in `Services/Abstractions`; use-case orchestration in `Services/<Feature>`; Windows implementation under `Platform/Windows/<Area>`.
+- Kept Task Scheduler because the product actually uses No-UAC scheduled-task capability.
+- Removed ViewModel dependency on branded controls for toast semantics by using `Infrastructure/Notifications/NotificationKind`.
+- Hardened scheduled-task executable validation, Install Monitor finish/cancel race handling, DISM/WinGet timeout behavior, WiX Burn classification, Startup writes, Recovery Vault/install-history IDs, shared install-path safety, safe filesystem enumeration, per-key language fallback, and serialized dialog requests.
+- Fixed the WPF `Color` XAML parse crash caused by `{StaticResource ...}` being placed as `Color` element text.
 
-## Runtime/logic fixes
+## 2026-09-03 architecture follow-up
 
-- Detect stale No-UAC scheduled tasks by validating the task executable action.
-- Make actual scheduled-task state the No-UAC setting source of truth.
-- Fix Install Monitor cancel/finish race and empty capture logs.
-- Stop killing DISM/WinGet installer trees on short UI timeouts.
-- Correct WiX Burn `Package Cache\\{GUID}` classification so it is not sent through MSI uninstall logic.
-- Prevent Startup enable/disable from silently overwriting files.
-- Make Registry startup restore tolerant of missing Run/RunOnce keys.
-- Stop contaminating parseable stdout with stderr warnings.
-- Harden Recovery Vault and install-history IDs/paths against tampered JSON path traversal.
-- Treat overlapping registered install folders as shared across Deep Clean, Force Uninstall, target resolution, and Install Monitor.
-- Do not preselect shared install locations for destructive cleanup.
-- Add safe recursive filesystem enumeration that ignores inaccessible paths and skips reparse points.
-- Add English-per-key localization fallback via baseline + selected-language overlay.
-- Serialize modal dialog requests to prevent callback overwrite/deadlock-like hangs.
-- Replace undefined XAML resources `AccentBrushLight` and `BorderBrushStrong` with existing semantic dynamic resources.
+### Theme / presentation
 
-## Build/runtime verification
+- Migrated Views, `MainWindow`, and branded Controls to semantic theme resources.
+- Removed all remaining `ZBrush*` / `ZColor*` lookups and the 52 unused legacy palette aliases.
+- Expanded semantic tokens for sidebar/surface/overlay/state/shadow needs.
+- Implemented a real `Dark.xaml` palette while retaining exact Light/Dark key parity.
+- Added `Infrastructure/Appearance/ThemeManager` for runtime dictionary replacement.
+- Added persisted `UseDarkTheme` setting and Settings UI toggle.
+- Added `Settings.DarkTheme` and `Settings.DarkThemeDesc` to all 7 language packs.
 
-Static validation is included in `ARCHITECTURE_COMPLIANCE_REPORT.md`.
+### Model / contract boundaries
 
-A real `dotnet build`/MSBuild and Windows integration test remain required because the refactor environment does not contain the .NET SDK and cannot execute WPF/Registry/Task Scheduler/DISM/WinGet behavior directly.
+- Added neutral `RegistryArchitecture` and `RegistryDataKind` enums in Models.
+- Moved `RegistryView` / `RegistryValueKind` mapping to Windows adapter code.
+- Preserved legacy `disabled-startup.json` property names for backward compatibility.
+- Replaced WPF `ImageSource` on application/startup/store-app models and service contracts with neutral PNG bytes (`IconData`).
+- Added `Platform/Windows/Shell/IconDataService` and presentation-only `ByteArrayToImageSourceConverter`.
 
-## 2026-09-03 follow-up
+### Navigation
 
-- Fixed the runtime `XamlParseException` caused by semantic `<Color>` aliases containing `{StaticResource ...}` as element text in both `Themes/Light.xaml` and `Themes/Dark.xaml`.
-- Preserved all semantic resource key names and brush contracts; only the invalid Color declarations were changed to valid literal Color values.
-- Re-ran static XAML/resource/theme/language validation after the fix.
-- Re-audited the project against the ecosystem guide and documented remaining PARTIAL areas in `ARCHITECTURE_COMPLIANCE_REPORT.md` rather than claiming full 100% compliance.
+- Added `AppSection` enum.
+- Updated `NavItem`, shell navigation, and Software Health issue navigation to use enum identity instead of route magic strings.
+
+### Cancellation
+
+- Added `CancellationToken` to Install Monitor Begin/Finish/Cancel service and provider contracts.
+- Propagated cancellation through the Windows implementation gate/snapshot/delay flow.
+
+### Localization ownership
+
+- Reworked Software Health to return semantic `SoftwareHealthIssue` data only.
+- Added `ViewModels/Items/SoftwareHealthIssueItem` for localized title/description/badge presentation.
+- `Services/` now contains zero `LanguageManager` calls.
+
+### Composition root
+
+- Removed `StartupUri` from `App.xaml`.
+- Moved concrete provider/service wiring into `App.xaml.cs`.
+- `MainWindow` now receives `MainViewModel` rather than constructing the application graph.
+- Removed old `Infrastructure/Composition/AppCompositionRoot`.
+- Moved static dialog/toast bridge to `Infrastructure/Notifications/AppServices`.
+
+### Diagnostics
+
+- Added `IAppLogger`, `FileAppLogger`, and `NullAppLogger`.
+- Added the Logs path to application metadata.
+- Injected logger into touched Windows providers.
+- Added dispatcher/AppDomain/unobserved-task exception logging as a last line of defense without swallowing exceptions.
+
+## 2026-09-03 color, logic & cleanup follow-up
+
+- Changed the canonical brand accent in both Light/Dark themes to `#21AA5E` and rebuilt its soft/hover/pressed/border/sidebar-active variants.
+- Dashboard stat semantics are now: installed apps = Accent, Store apps = Info, Startup items = Warning, total size = neutral. Startup no longer uses the too-light `AccentSoftBrush` as a stroke.
+- Decoupled destructive UI from the old red brand accent: window/icon Close hover and uninstall/force-delete/delete-backup actions now use Danger semantics. Recovery Vault error text also uses `DangerBrush` instead of the brand accent.
+- Fixed Dashboard recent-item aggregation so 6-7 dated entries are still filled to the 8-item target when additional applications exist.
+- Reload requests now wait for the shell reload gate instead of being silently dropped while another reload is active.
+- Hardened `ZidimiDialog` against duplicate template event subscriptions and a close-animation/reopen race; dialog continuations are scheduled asynchronously.
+- Removed three unused branded controls (`ZidimiProgressBar`, `ZidimiIconText`, `ZidimiToggleSwitch`), 48 unused legacy icon geometries, unused converter resources/classes, dead view-model/settings properties/helpers, two unused `.ico` assets, and a stale service-abstraction migration README.
+- `Platform/Windows/**` was intentionally not modified. SHA-256 comparison confirms all 35 files are byte-identical before/after this pass.
+
+## Deliberately deferred follow-ups
+
+- Seven `Models/*Entry` / item types still own observable selection/loading/display state. Moving these to `ViewModels/Items` should be a feature-by-feature migration with WPF compile/runtime tests.
+- Model/Platform localization still exists; migrate to semantic result/error codes per feature rather than changing persisted/system evidence contracts in bulk.
+- Logger coverage should be expanded selectively across meaningful native/system failures, not blindly added to every expected best-effort catch.
+- `IApplicationsService` still exposes `System.Diagnostics.Process?` for uninstall/modify execution. A future uninstall-orchestration pass can replace this with a neutral execution result and move process waiting fully behind the service boundary.
+
+## Static validation snapshot
+
+- 43/43 XAML files XML-parse, 0 errors.
+- 164 C# files pass lightweight delimiter/comment/string balance scan.
+- 136 unique explicit keyed XAML resources; 723 project resource references; 0 unresolved; 0 definition-only dead keys.
+- Light/Dark = 95/95 resource keys; 0 mismatch.
+- 0 legacy `ZBrush*` / `ZColor*`; 0 feature-UI literal HEX colors.
+- 7 language packs x 668 keys; 0 missing/extra/duplicate.
+- Models/Services contain no WPF `ImageSource`/`System.Windows` types.
+- Services and ViewModels do not import concrete `Platform.Windows` implementations.
+- Concrete Windows provider creation exists only in `App.xaml.cs`.
+- Native import declarations remain inside `Platform`.
+
+A real Windows/.NET 8 build and smoke test is still required because this audit environment has no .NET SDK/MSBuild/WPF runtime.

@@ -11,14 +11,14 @@
                             <ColumnDefinition Width="115"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="{TemplateBinding Label}" Foreground="{StaticResource ZBrushGray}" FontSize="11.8" VerticalAlignment="Top"/>
+                        <TextBlock Text="{TemplateBinding Label}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.8" VerticalAlignment="Top"/>
                         <TextBlock x:Name="ValueText" Grid.Column="1" Text="{TemplateBinding Value}"
-                                   Foreground="{StaticResource ZBrushBlack}" FontSize="11.8" VerticalAlignment="Top"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" FontSize="11.8" VerticalAlignment="Top"
                                    TextWrapping="Wrap" Margin="10,0,0,0"/>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsAccent" Value="True">
-                            <Setter TargetName="ValueText" Property="Foreground" Value="{StaticResource ZBrushAccent}"/>
+                            <Setter TargetName="ValueText" Property="Foreground" Value="{DynamicResource AccentBrush}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

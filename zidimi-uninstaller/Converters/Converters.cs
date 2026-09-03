@@ -1,6 +1,8 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
+using System.Windows.Media.Imaging;
+using System.IO;
 using Zidimi.Uninstaller.Controls;
 using Zidimi.Uninstaller.Models;
 
@@ -45,29 +47,7 @@ public class InverseBoolConverter : IValueConverter
         => value is not bool b || !b;
 }
 
-public class BoolToOpacityConverter : IValueConverter
-{
-    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
-        => value is bool b && b ? 1.0 : 0.4;
 
-    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
-        => Binding.DoNothing;
-}
-
-public class IntToVisibilityConverter : IValueConverter
-{
-    public bool ShowWhenZero { get; set; }
-
-    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        var n = value is int i ? i : 0;
-        var show = ShowWhenZero ? n == 0 : n > 0;
-        return show ? Visibility.Visible : Visibility.Collapsed;
-    }
-
-    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
-        => Binding.DoNothing;
-}
 
 public class UninstallerTypeToBadgeConverter : IValueConverter
 {
@@ -83,6 +63,34 @@ public class UninstallerTypeToBadgeConverter : IValueConverter
                 _ => ZBadgeVariant.Neutral
             }
             : ZBadgeVariant.Neutral;
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+        => Binding.DoNothing;
+}
+
+public class ByteArrayToImageSourceConverter : IValueConverter
+{
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (value is not byte[] bytes || bytes.Length == 0)
+            return null;
+
+        try
+        {
+            using var stream = new MemoryStream(bytes, writable: false);
+            var image = new BitmapImage();
+            image.BeginInit();
+            image.CacheOption = BitmapCacheOption.OnLoad;
+            image.StreamSource = stream;
+            image.EndInit();
+            image.Freeze();
+            return image;
+        }
+        catch
+        {
+            return null;
+        }
+    }
 
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
         => Binding.DoNothing;

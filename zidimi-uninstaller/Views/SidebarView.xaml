@@ -8,8 +8,8 @@
              mc:Ignorable="d"
              d:DesignWidth="216" d:DesignHeight="680"
              Width="216">
-    <Border Background="{StaticResource ZBrushDark}"
-            BorderBrush="{StaticResource ZBrushSidebarBorder}"
+    <Border Background="{DynamicResource SidebarBackgroundBrush}"
+            BorderBrush="{DynamicResource SidebarBorderBrush}"
             BorderThickness="0,0,1,0">
         <Grid Margin="8,10,8,10">
             <Grid.RowDefinitions>
@@ -32,7 +32,7 @@
                                                  IsActive="{Binding IsActive}"
                                                  AutomationProperties.Name="{Binding Title}"
                                                  Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
-                                                 CommandParameter="{Binding Key}"/>
+                                                 CommandParameter="{Binding Section}"/>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
@@ -46,7 +46,7 @@
 
                 <Border Height="1"
                         Margin="0,0,0,9"
-                        Background="{StaticResource ZBrushSidebarBorder}"/>
+                        Background="{DynamicResource SidebarBorderBrush}"/>
 
                 <Grid Grid.Row="1">
                     <Grid.ColumnDefinitions>
@@ -57,25 +57,25 @@
                     <Border Padding="6,3"
                             HorizontalAlignment="Left"
                             VerticalAlignment="Center"
-                            Background="#14FFFFFF"
+                            Background="{DynamicResource SidebarSubtleBrush}"
                             CornerRadius="6">
                         <TextBlock Text="{Binding AppVersion, StringFormat=Version {0}}"
                                    FontSize="10.5"
-                                   Foreground="{StaticResource ZBrushSidebarText}"/>
+                                   Foreground="{DynamicResource SidebarTextBrush}"/>
                     </Border>
 
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
                         <controls:ZidimiIconButton Icon="{StaticResource StrokeIconReloadAll}"
                                               Variant="Sidebar"
                                               GlyphSize="14"
-                                              Foreground="{StaticResource ZBrushSidebarText}"
+                                              Foreground="{DynamicResource SidebarTextBrush}"
                                               Command="{Binding ReloadAllCommand}"
                                               ToolTip="{Binding [Lng.Sidebar.ReloadAll], Source={x:Static services:LanguageManager.Instance}}"
                                               AutomationProperties.Name="{Binding [Lng.Sidebar.ReloadAll], Source={x:Static services:LanguageManager.Instance}}"/>
                         <controls:ZidimiIconButton Icon="{StaticResource StrokeIconInfo}"
                                               Variant="Sidebar"
                                               GlyphSize="14"
-                                              Foreground="{StaticResource ZBrushSidebarText}"
+                                              Foreground="{DynamicResource SidebarTextBrush}"
                                               Margin="3,0,0,0"
                                               Command="{Binding OpenAboutCommand}"
                                               ToolTip="{Binding [Lng.Sidebar.About], Source={x:Static services:LanguageManager.Instance}}"

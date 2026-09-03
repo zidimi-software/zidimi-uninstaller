@@ -13,26 +13,32 @@
                                      Subtitle="{Binding [Lng.Settings.SectionSubtitle], Source={x:Static services:LanguageManager.Instance}}"
                                      Icon="{StaticResource StrokeIconSettings}"/>
 
-            <!-- Display Language -->
+            <!-- Appearance -->
             <controls:ZidimiCard Margin="0,18,0,0" Padding="16,11">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="{Binding [Lng.Settings.LanguageHeader], Source={x:Static services:LanguageManager.Instance}}"
-                                   FontWeight="SemiBold" FontSize="14"
-                                   Foreground="{DynamicResource TextPrimaryBrush}"/>
-                        <TextBlock Text="{Binding [Lng.Settings.LanguageSubtitle], Source={x:Static services:LanguageManager.Instance}}"
-                                   FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0"/>
-                    </StackPanel>
-                    <ComboBox Grid.Column="1"
-                              ItemsSource="{Binding AvailableLanguages}"
-                              SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
-                              DisplayMemberPath="Name"
-                              Width="180" VerticalAlignment="Center"/>
-                </Grid>
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding [Lng.Settings.LanguageHeader], Source={x:Static services:LanguageManager.Instance}}"
+                                       FontWeight="SemiBold" FontSize="14"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{Binding [Lng.Settings.LanguageSubtitle], Source={x:Static services:LanguageManager.Instance}}"
+                                       FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0"/>
+                        </StackPanel>
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding AvailableLanguages}"
+                                  SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                                  DisplayMemberPath="Name"
+                                  Width="180" VerticalAlignment="Center"/>
+                    </Grid>
+                    <Separator Height="1" Background="{DynamicResource BorderBrush}" Margin="0,10,0,6"/>
+                    <controls:ZidimiToggleRow Title="{Binding [Lng.Settings.DarkTheme], Source={x:Static services:LanguageManager.Instance}}"
+                                             Subtitle="{Binding [Lng.Settings.DarkThemeDesc], Source={x:Static services:LanguageManager.Instance}}"
+                                             IsOn="{Binding UseDarkTheme, Mode=TwoWay}"/>
+                </StackPanel>
             </controls:ZidimiCard>
 
             <!-- Uninstall & Protection -->
@@ -45,19 +51,19 @@
                                          Subtitle="{Binding [Lng.Settings.HideSystemDesc], Source={x:Static services:LanguageManager.Instance}}"
                                          IsOn="{Binding HideSystemComponents, Mode=TwoWay}"
                                          Margin="0,8,0,0"/>
-                    <Separator Height="1" Background="{StaticResource ZBrushLightGray}" Margin="0,6"/>
+                    <Separator Height="1" Background="{DynamicResource BorderBrush}" Margin="0,6"/>
                     <controls:ZidimiToggleRow Title="{Binding [Lng.Settings.PreferQuiet], Source={x:Static services:LanguageManager.Instance}}"
                                          Subtitle="{Binding [Lng.Settings.PreferQuietDesc], Source={x:Static services:LanguageManager.Instance}}"
                                          IsOn="{Binding PreferQuietUninstall, Mode=TwoWay}"/>
-                    <Separator Height="1" Background="{StaticResource ZBrushLightGray}" Margin="0,6"/>
+                    <Separator Height="1" Background="{DynamicResource BorderBrush}" Margin="0,6"/>
                     <controls:ZidimiToggleRow Title="{Binding [Lng.Settings.ConfirmBefore], Source={x:Static services:LanguageManager.Instance}}"
                                          Subtitle="{Binding [Lng.Settings.ConfirmBeforeDesc], Source={x:Static services:LanguageManager.Instance}}"
                                          IsOn="{Binding ConfirmBeforeUninstall, Mode=TwoWay}"/>
-                    <Separator Height="1" Background="{StaticResource ZBrushLightGray}" Margin="0,6"/>
+                    <Separator Height="1" Background="{DynamicResource BorderBrush}" Margin="0,6"/>
                     <controls:ZidimiToggleRow Title="{Binding [Lng.Settings.AutoKill], Source={x:Static services:LanguageManager.Instance}}"
                                          Subtitle="{Binding [Lng.Settings.AutoKillDesc], Source={x:Static services:LanguageManager.Instance}}"
                                          IsOn="{Binding AutoKillProcesses, Mode=TwoWay}"/>
-                    <Separator Height="1" Background="{StaticResource ZBrushLightGray}" Margin="0,6"/>
+                    <Separator Height="1" Background="{DynamicResource BorderBrush}" Margin="0,6"/>
                     <controls:ZidimiToggleRow Title="{Binding [Lng.Settings.RestorePoint], Source={x:Static services:LanguageManager.Instance}}"
                                          Subtitle="{Binding [Lng.Settings.RestorePointDesc], Source={x:Static services:LanguageManager.Instance}}"
                                          IsOn="{Binding CreateRestorePoint, Mode=TwoWay}"/>
@@ -74,11 +80,11 @@
                                          Subtitle="{Binding [Lng.Settings.AutoDeepCleanDesc], Source={x:Static services:LanguageManager.Instance}}"
                                          IsOn="{Binding EnableDeepClean, Mode=TwoWay}"
                                          Margin="0,8,0,0"/>
-                    <Separator Height="1" Background="{StaticResource ZBrushLightGray}" Margin="0,6"/>
+                    <Separator Height="1" Background="{DynamicResource BorderBrush}" Margin="0,6"/>
                     <controls:ZidimiToggleRow Title="{Binding [Lng.Settings.RecycleBin], Source={x:Static services:LanguageManager.Instance}}"
                                          Subtitle="{Binding [Lng.Settings.RecycleBinDesc], Source={x:Static services:LanguageManager.Instance}}"
                                          IsOn="{Binding SendToRecycleBin, Mode=TwoWay}"/>
-                    <Separator Height="1" Background="{StaticResource ZBrushLightGray}" Margin="0,6"/>
+                    <Separator Height="1" Background="{DynamicResource BorderBrush}" Margin="0,6"/>
                     <controls:ZidimiToggleRow Title="{Binding [Lng.RecoveryVaultV2.Settings_RecoveryVault], Source={x:Static services:LanguageManager.Instance}}"
                                          Subtitle="{Binding [Lng.RecoveryVaultV2.Settings_RecoveryVaultDesc], Source={x:Static services:LanguageManager.Instance}}"
                                          IsOn="{Binding EnableRecoveryVault, Mode=TwoWay}"/>
@@ -91,11 +97,25 @@
                     <controls:ZidimiSectionHeader Title="{Binding [Lng.Settings.ElevationHeader], Source={x:Static services:LanguageManager.Instance}}"
                                              Subtitle="{Binding [Lng.Settings.ElevationSubtitle], Source={x:Static services:LanguageManager.Instance}}"
                                              Icon="{StaticResource StrokeIconShield}"/>
-                    <controls:ZidimiToggleRow Title="{Binding [Lng.Settings.BypassUac], Source={x:Static services:LanguageManager.Instance}}"
-                                         Subtitle="{Binding [Lng.Settings.BypassUacDesc], Source={x:Static services:LanguageManager.Instance}}"
-                                         IsOn="{Binding BypassUacViaTaskScheduler, Mode=TwoWay}"
-                                         Margin="0,8,0,0"/>
-                    <Separator Height="1" Background="{StaticResource ZBrushLightGray}" Margin="0,6"/>
+                    <Grid Margin="8,17,8,9">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding [Lng.Settings.BypassUac], Source={x:Static services:LanguageManager.Instance}}"
+                                       FontSize="13" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{Binding [Lng.Settings.BypassUacDesc], Source={x:Static services:LanguageManager.Instance}}"
+                                       FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"
+                                       TextWrapping="Wrap" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <controls:ZidimiToggleButton Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center"
+                                                     IsChecked="{Binding BypassUacViaTaskScheduler, Mode=OneWay}"
+                                                     Command="{Binding ToggleBypassUacCommand}"
+                                                     CommandParameter="{Binding IsChecked, RelativeSource={RelativeSource Self}}"/>
+                    </Grid>
+                    <Separator Height="1" Background="{DynamicResource BorderBrush}" Margin="0,6"/>
                     <Grid Margin="0,8,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>

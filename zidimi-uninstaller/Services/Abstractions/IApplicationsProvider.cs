@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Windows.Media;
 using Zidimi.Uninstaller.Models;
 
 namespace Zidimi.Uninstaller.Services.Abstractions;
@@ -7,7 +6,7 @@ namespace Zidimi.Uninstaller.Services.Abstractions;
 public interface IApplicationsProvider
 {
     IReadOnlyList<ApplicationEntry> GetInstalledApplications();
-    ImageSource GetIcon(string? displayIconPath);
+    byte[] GetIconData(string? displayIconPath);
     bool CreateRestorePoint(string description);
     int CloseRunningProcesses(ApplicationEntry application);
     Process? RunUninstaller(ApplicationEntry application, bool quiet);

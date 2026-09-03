@@ -38,7 +38,7 @@
                                       Command="{Binding OpenFolderCommand}"
                                       Margin="0,0,8,0"/>
                     <controls:ZidimiButton Content="{Binding [Lng.RecoveryVaultV2.RecoveryVault_ClearRestored], Source={x:Static services:LanguageManager.Instance}}"
-                                      Variant="Ghost"
+                                      Variant="Danger"
                                       Icon="{StaticResource StrokeIconTrash}"
                                       Command="{Binding ClearRestoredCommand}"
                                       Margin="0,0,8,0"/>
@@ -94,7 +94,7 @@
                                             <TextBlock Text="{Binding Summary}"
                                                        Margin="0,3,0,0"
                                                        FontSize="10.8"
-                                                       Foreground="{StaticResource ZBrushMidGray}"/>
+                                                       Foreground="{DynamicResource TextTertiaryBrush}"/>
                                         </StackPanel>
                                         <controls:ZidimiBadge Grid.Column="1"
                                                          Content="{Binding StatusText}"
@@ -146,7 +146,7 @@
                             <TextBlock Text="{Binding SelectedEntry.LastError}"
                                        Margin="0,4,0,0"
                                        FontSize="10.8"
-                                       Foreground="{DynamicResource AccentBrush}"
+                                       Foreground="{DynamicResource DangerBrush}"
                                        TextWrapping="Wrap"/>
                         </StackPanel>
                         <WrapPanel Grid.Column="1" Margin="12,0,0,0">
@@ -157,6 +157,7 @@
                                               Command="{Binding RestoreSelectedCommand}"
                                               Margin="0,0,7,0"/>
                             <controls:ZidimiIconButton Icon="{StaticResource StrokeIconTrash}"
+                                                  Variant="Danger"
                                                   Command="{Binding DeleteSelectedCommand}"
                                                   ToolTip="{Binding [Lng.RecoveryVaultV2.RecoveryVault_Delete], Source={x:Static services:LanguageManager.Instance}}"/>
                         </WrapPanel>
@@ -196,11 +197,11 @@
                                                            ToolTip="{Binding OriginalPath}"/>
                                                 <TextBlock Text="{Binding Note}"
                                                            Margin="0,2,0,0" FontSize="10.5"
-                                                           Foreground="{StaticResource ZBrushMidGray}"
+                                                           Foreground="{DynamicResource TextTertiaryBrush}"
                                                            TextWrapping="Wrap"/>
                                                 <TextBlock Text="{Binding RestoreError}"
                                                            Margin="0,2,0,0" FontSize="10.5"
-                                                           Foreground="{DynamicResource AccentBrush}"
+                                                           Foreground="{DynamicResource DangerBrush}"
                                                            TextWrapping="Wrap"/>
                                             </StackPanel>
                                             <controls:ZidimiBadge Grid.Column="2"

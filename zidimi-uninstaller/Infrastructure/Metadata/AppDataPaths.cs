@@ -27,6 +27,8 @@ public static class AppDataPaths
         Path.Combine(ProductRoot, "Startup", "disabled-startup.json"),
         Path.Combine(LegacyRoot, "disabled-startup.json"));
 
+    public static string LogsDirectory => Path.Combine(ProductRoot, "Logs");
+
     public static string InstallLogsDirectory => EnsureMigratedDirectory(
         Path.Combine(ProductRoot, "InstallMonitor", "Logs"),
         Path.Combine(LegacyRoot, "install-logs"));

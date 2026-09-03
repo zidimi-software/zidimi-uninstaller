@@ -1,5 +1,4 @@
 using System.Collections.ObjectModel;
-using System.Reflection;
 using Zidimi.Uninstaller.Models;
 
 namespace Zidimi.Uninstaller.ViewModels;
@@ -26,7 +25,6 @@ public class DashboardViewModel : ObservableObject
     private bool _isLoading = true;
     public bool IsLoading { get => _isLoading; set => SetProperty(ref _isLoading, value); }
 
-    public string Version { get; }
 
     public AsyncRelayCommand RescanCommand { get; }
     public AsyncRelayCommand ReloadAllCommand { get; }
@@ -36,7 +34,6 @@ public class DashboardViewModel : ObservableObject
 
     public DashboardViewModel()
     {
-        Version = Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3) ?? "1.0.0";
         RescanCommand = new AsyncRelayCommand(_ => InvokeAsync(RescanRequested));
         ReloadAllCommand = new AsyncRelayCommand(_ => InvokeAsync(ReloadAllRequested));
     }
@@ -56,7 +53,7 @@ public class DashboardViewModel : ObservableObject
             .Take(8)
             .ToList();
 
-        if (recentList.Count < 6)
+        if (recentList.Count < 8)
             recentList.AddRange(appList.Except(recentList).Take(8 - recentList.Count));
 
         foreach (var app in recentList)

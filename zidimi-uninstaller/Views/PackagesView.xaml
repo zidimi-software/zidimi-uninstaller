@@ -52,7 +52,7 @@
                                                   CommandParameter="{Binding}"
                                                   Visibility="{Binding HasUpdate, Converter={StaticResource BoolToVis}}"/>
 
-                                <controls:ZidimiButton Content="{Binding [Lng.Packages.Uninstall], Source={x:Static services:LanguageManager.Instance}}" Variant="Ghost"
+                                <controls:ZidimiButton Content="{Binding [Lng.Packages.Uninstall], Source={x:Static services:LanguageManager.Instance}}" Variant="Danger"
                                                   Command="{Binding DataContext.UninstallCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                   CommandParameter="{Binding}"/>
                             </WrapPanel>

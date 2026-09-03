@@ -2,8 +2,8 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:controls="clr-namespace:Zidimi.Uninstaller.Controls">
     <Style TargetType="{x:Type controls:ZidimiCard}">
-        <Setter Property="Background" Value="{StaticResource ZBrushSurface}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource ZBrushBorder}"/>
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="CornerRadius" Value="10"/>
         <Setter Property="Padding" Value="16"/>
@@ -11,7 +11,7 @@
         <Setter Property="UseLayoutRounding" Value="True"/>
         <Setter Property="Effect">
             <Setter.Value>
-                <DropShadowEffect BlurRadius="10" ShadowDepth="1" Direction="270" Opacity="0.035" Color="#121012"/>
+                <DropShadowEffect BlurRadius="10" ShadowDepth="1" Direction="270" Opacity="0.035" Color="{DynamicResource ShadowEffectColor}"/>
             </Setter.Value>
         </Setter>
     </Style>

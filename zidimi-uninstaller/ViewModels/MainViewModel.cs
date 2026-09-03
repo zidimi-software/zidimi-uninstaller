@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
 using Zidimi.Uninstaller.Services.Abstractions;
+using Zidimi.Uninstaller.Models;
 
 namespace Zidimi.Uninstaller.ViewModels;
 
@@ -16,7 +17,7 @@ public class MainViewModel : ObservableObject, IDisposable
     private readonly IApplicationsService _applicationsService;
     private readonly ISettingsStore _settingsStore;
     private sealed record NavigationDefinition(
-        string Key,
+        AppSection Section,
         string NavTextKey,
         string NavFallback,
         string TitleKey,
@@ -27,8 +28,8 @@ public class MainViewModel : ObservableObject, IDisposable
         object ViewModel);
 
     private readonly IReadOnlyList<NavigationDefinition> _navigation;
-    private readonly IReadOnlyDictionary<string, NavigationDefinition> _navigationByKey;
-    private string _currentKey = "dashboard";
+    private readonly IReadOnlyDictionary<AppSection, NavigationDefinition> _navigationBySection;
+    private AppSection _currentSection = AppSection.Dashboard;
     private object? _currentView;
     private string _pageTitle = string.Empty;
     private string _pageSubtitle = string.Empty;
@@ -101,11 +102,12 @@ public class MainViewModel : ObservableObject, IDisposable
         IInstallMonitorService installMonitorService,
         IUninstallHistoryService historyService,
         ISoftwareHealthService softwareHealthService,
-        ISettingsStore settingsStore)
+        ISettingsStore settingsStore,
+        IAppElevationService appElevationService)
     {
         _applicationsService = applicationsService;
         _settingsStore = settingsStore;
-        AppVersion = Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3) ?? "2.0.4";
+        AppVersion = Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3) ?? "2.1.0";
 
         Dashboard = new DashboardViewModel();
         Applications = new ApplicationsViewModel(applicationsService, historyService, settingsStore);
@@ -113,7 +115,7 @@ public class MainViewModel : ObservableObject, IDisposable
         Startup = new StartupViewModel(startupService);
         Packages = new PackagesViewModel(packagesService);
         WindowsFeatures = new WindowsFeaturesViewModel(windowsFeaturesService);
-        Settings = new SettingsViewModel(settingsService, settingsStore);
+        Settings = new SettingsViewModel(settingsService, settingsStore, appElevationService);
         DeepClean = new DeepCleanViewModel(deepCleanService, settingsStore);
         Leftovers = new LeftoversViewModel(leftoversService, settingsStore);
         History = new HistoryViewModel(historyService);
@@ -123,9 +125,9 @@ public class MainViewModel : ObservableObject, IDisposable
         RecoveryVault = new RecoveryVaultViewModel(recoveryVaultService);
 
         _navigation = CreateNavigationDefinitions();
-        _navigationByKey = _navigation.ToDictionary(item => item.Key, StringComparer.OrdinalIgnoreCase);
+        _navigationBySection = _navigation.ToDictionary(item => item.Section);
 
-        NavigateCommand = new RelayCommand(parameter => Navigate(parameter as string ?? "dashboard"));
+        NavigateCommand = new RelayCommand(parameter => Navigate(parameter is AppSection section ? section : AppSection.Dashboard));
         ReloadAllCommand = new AsyncRelayCommand(async _ => await ReloadAllAsync());
         OpenAboutCommand = new RelayCommand(_ => IsAboutModalOpen = true);
         CloseAboutCommand = new RelayCommand(_ => IsAboutModalOpen = false);
@@ -162,36 +164,35 @@ public class MainViewModel : ObservableObject, IDisposable
         LanguageManager.Instance.LanguageChanged += OnLanguageChanged;
 
         RefreshNavigationLabels();
-        Navigate(_currentKey);
+        Navigate(_currentSection);
     }
 
-    public void Navigate(string key)
+    public void Navigate(AppSection section)
     {
-        if (!_navigationByKey.TryGetValue(key, out var destination))
+        if (!_navigationBySection.TryGetValue(section, out var destination))
             return;
 
-        if (string.Equals(destination.Key, "apps", StringComparison.OrdinalIgnoreCase))
+        if (destination.Section == AppSection.Applications)
             Applications.HideSystemComponents = _settingsStore.HideSystemComponents;
-        if (string.Equals(destination.Key, "health", StringComparison.OrdinalIgnoreCase))
+        if (destination.Section == AppSection.SoftwareHealth)
             RefreshSoftwareHealthSnapshot();
-        if (string.Equals(destination.Key, "recovery", StringComparison.OrdinalIgnoreCase))
+        if (destination.Section == AppSection.RecoveryVault)
             RecoveryVault.Load();
 
-        _currentKey = destination.Key;
+        _currentSection = destination.Section;
         PageTitle = LanguageManager.T(destination.TitleKey, destination.TitleFallback);
         PageSubtitle = LanguageManager.T(destination.SubtitleKey, destination.SubtitleFallback);
         CurrentView = destination.ViewModel;
 
         foreach (var navItem in NavItems)
-            navItem.IsActive = string.Equals(navItem.Key, destination.Key, StringComparison.OrdinalIgnoreCase);
+            navItem.IsActive = navItem.Section == destination.Section;
     }
 
     public Task InitializeAsync() => _initializationTask ??= ReloadAllAsync();
 
     public async Task ReloadAllAsync()
     {
-        if (!await _reloadGate.WaitAsync(0))
-            return;
+        await _reloadGate.WaitAsync();
 
         try
         {
@@ -205,8 +206,7 @@ public class MainViewModel : ObservableObject, IDisposable
 
     private async Task ReloadDashboardAsync()
     {
-        if (!await _reloadGate.WaitAsync(0))
-            return;
+        await _reloadGate.WaitAsync();
 
         try
         {
@@ -226,6 +226,7 @@ public class MainViewModel : ObservableObject, IDisposable
         History.Dispose();
         InstallMonitor.Dispose();
         RecoveryVault.Dispose();
+        SoftwareHealth.Dispose();
         GC.SuppressFinalize(this);
     }
 
@@ -233,7 +234,7 @@ public class MainViewModel : ObservableObject, IDisposable
     {
         RefreshNavigationLabels();
         RefreshSoftwareHealthSnapshot();
-        Navigate(_currentKey);
+        Navigate(_currentSection);
     }
 
     private void RefreshNavigationLabels()
@@ -241,7 +242,7 @@ public class MainViewModel : ObservableObject, IDisposable
         foreach (var definition in _navigation)
         {
             var title = LanguageManager.T(definition.NavTextKey, definition.NavFallback);
-            var existing = NavItems.FirstOrDefault(item => item.Key == definition.Key);
+            var existing = NavItems.FirstOrDefault(item => item.Section == definition.Section);
 
             if (existing is not null)
             {
@@ -251,7 +252,7 @@ public class MainViewModel : ObservableObject, IDisposable
 
             NavItems.Add(new NavItem
             {
-                Key = definition.Key,
+                Section = definition.Section,
                 Title = title,
                 Icon = FindGeometry(definition.IconResourceKey)
             });
@@ -310,67 +311,67 @@ public class MainViewModel : ObservableObject, IDisposable
     private IReadOnlyList<NavigationDefinition> CreateNavigationDefinitions() =>
     [
         new(
-            "dashboard", "Lng.Sidebar.Dashboard", "Dashboard",
+            AppSection.Dashboard, "Lng.Sidebar.Dashboard", "Dashboard",
             "Lng.Pages.DashboardTitle", "Dashboard",
             "Lng.Pages.DashboardSubtitle", "Quick overview of installed applications",
             "StrokeIconDashboard", Dashboard),
         new(
-            "health", "Lng.Sidebar.SoftwareHealth", "Software Health",
+            AppSection.SoftwareHealth, "Lng.Sidebar.SoftwareHealth", "Software Health",
             "Lng.Pages.SoftwareHealthTitle", "Software Health",
             "Lng.Pages.SoftwareHealthSubtitle", "Review software maintenance signals from loaded system data",
             "StrokeIconShield", SoftwareHealth),
         new(
-            "apps", "Lng.Sidebar.Applications", "Applications",
+            AppSection.Applications, "Lng.Sidebar.Applications", "Applications",
             "Lng.Pages.AppsTitle", "Installed Applications",
             "Lng.Pages.AppsSubtitle", "Manage and uninstall software",
             "StrokeIconApps", Applications),
         new(
-            "store", "Lng.Sidebar.StoreApps", "Store Apps",
+            AppSection.StoreApps, "Lng.Sidebar.StoreApps", "Store Apps",
             "Lng.Pages.StoreTitle", "Microsoft Store Apps",
             "Lng.Pages.StoreSubtitle", "Manage UWP/MSIX packages",
             "StrokeIconStore", StoreApps),
         new(
-            "packages", "Lng.Sidebar.Packages", "WinGet",
+            AppSection.Packages, "Lng.Sidebar.Packages", "WinGet",
             "Lng.Pages.PackagesTitle", "WinGet Packages",
             "Lng.Pages.PackagesSubtitle", "Manage modern software packages",
             "StrokeIconFolder", Packages),
         new(
-            "features", "Lng.Sidebar.Features", "Features",
+            AppSection.WindowsFeatures, "Lng.Sidebar.Features", "Features",
             "Lng.Pages.FeaturesTitle", "Windows Features",
             "Lng.Pages.FeaturesSubtitle", "Enable or disable optional features (DISM)",
             "StrokeIconShield", WindowsFeatures),
         new(
-            "startup", "Lng.Sidebar.Startup", "Startup",
+            AppSection.Startup, "Lng.Sidebar.Startup", "Startup",
             "Lng.Pages.StartupTitle", "Windows Startup",
             "Lng.Pages.StartupSubtitle", "Manage auto-start programs",
             "StrokeIconStartup", Startup),
         new(
-            "extensions", "Lng.Sidebar.BrowserExtensions", "Browser Extensions",
+            AppSection.BrowserExtensions, "Lng.Sidebar.BrowserExtensions", "Browser Extensions",
             "Lng.Pages.BrowserExtensionsTitle", "Browser Extensions",
             "Lng.Pages.BrowserExtensionsSubtitle", "Review extensions, profiles, permissions, and capability signals",
             "StrokeIconGlobe", BrowserExtensions),
         new(
-            "monitor", "Lng.Sidebar.InstallMonitor", "Install Monitor",
+            AppSection.InstallMonitor, "Lng.Sidebar.InstallMonitor", "Install Monitor",
             "Lng.Pages.InstallMonitorTitle", "Install Monitor",
             "Lng.Pages.InstallMonitorSubtitle", "Record installation changes and review logged programs",
             "StrokeIconMemory", InstallMonitor),
         new(
-            "leftovers", "Lng.Sidebar.Leftovers", "Trace Cleaner",
+            AppSection.Leftovers, "Lng.Sidebar.Leftovers", "Trace Cleaner",
             "Lng.Pages.LeftoversTitle", "Leftovers Cleaner",
             "Lng.Pages.LeftoversSubtitle", "Scan and clean orphaned files, folders, and registry keys",
             "StrokeIconTrash", Leftovers),
         new(
-            "recovery", "Lng.RecoveryVaultV2.Sidebar_RecoveryVault", "Recovery Vault",
+            AppSection.RecoveryVault, "Lng.RecoveryVaultV2.Sidebar_RecoveryVault", "Recovery Vault",
             "Lng.RecoveryVaultV2.Pages_RecoveryVaultTitle", "Recovery Vault",
             "Lng.RecoveryVaultV2.Pages_RecoveryVaultSubtitle", "Restore protected cleanup transactions without overwriting newer data",
             "StrokeIconRestore", RecoveryVault),
         new(
-            "history", "Lng.Sidebar.History", "History",
+            AppSection.History, "Lng.Sidebar.History", "History",
             "Lng.Pages.HistoryTitle", "Uninstall History",
             "Lng.Pages.HistorySubtitle", "Review completed, failed, and force-uninstall operations",
             "StrokeIconClock", History),
         new(
-            "settings", "Lng.Sidebar.Settings", "Settings",
+            AppSection.Settings, "Lng.Sidebar.Settings", "Settings",
             "Lng.Pages.SettingsTitle", "Preferences",
             "Lng.Pages.SettingsSubtitle", "Application behavior and configuration",
             "StrokeIconSettings", Settings)

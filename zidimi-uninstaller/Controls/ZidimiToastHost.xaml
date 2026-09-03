@@ -12,11 +12,11 @@
                                   HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,14,14">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border x:Name="ToastCard" Background="{StaticResource ZBrushSurface}" CornerRadius="10"
-                                        BorderBrush="{StaticResource ZBrushBorderStrong}" BorderThickness="1"
+                                <Border x:Name="ToastCard" Background="{DynamicResource SurfaceBrush}" CornerRadius="10"
+                                        BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
                                         Margin="0,5" Padding="12,9" MinWidth="270" MaxWidth="360" HorizontalAlignment="Right">
                                     <Border.Effect>
-                                        <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.10" Color="#121012"/>
+                                        <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.10" Color="{DynamicResource ShadowEffectColor}"/>
                                     </Border.Effect>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
@@ -24,24 +24,24 @@
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
                                         <Border x:Name="AccentBar" Width="3" CornerRadius="1.5"
-                                                Background="{StaticResource ZBrushAccent}" VerticalAlignment="Stretch"/>
+                                                Background="{DynamicResource AccentBrush}" VerticalAlignment="Stretch"/>
                                         <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
                                             <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="12.5"
-                                                       Foreground="{StaticResource ZBrushBlack}"/>
-                                            <TextBlock Text="{Binding Message}" FontSize="11.5" Foreground="{StaticResource ZBrushGray}"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                            <TextBlock Text="{Binding Message}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"
                                                        TextWrapping="Wrap" Margin="0,2,0,0"/>
                                         </StackPanel>
                                     </Grid>
                                 </Border>
                                 <DataTemplate.Triggers>
                                     <DataTrigger Binding="{Binding Type}" Value="Success">
-                                        <Setter TargetName="AccentBar" Property="Background" Value="#1E7A3C"/>
+                                        <Setter TargetName="AccentBar" Property="Background" Value="{DynamicResource SuccessBrush}"/>
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding Type}" Value="Warning">
-                                        <Setter TargetName="AccentBar" Property="Background" Value="#9A6700"/>
+                                        <Setter TargetName="AccentBar" Property="Background" Value="{DynamicResource WarningBrush}"/>
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding Type}" Value="Error">
-                                        <Setter TargetName="AccentBar" Property="Background" Value="{StaticResource ZBrushBrown}"/>
+                                        <Setter TargetName="AccentBar" Property="Background" Value="{DynamicResource DangerBrush}"/>
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding IsClosing}" Value="True">
                                         <Setter TargetName="ToastCard" Property="Opacity" Value="0"/>

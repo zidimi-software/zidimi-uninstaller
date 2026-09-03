@@ -9,14 +9,14 @@ using Zidimi.Uninstaller.Services.Abstractions;
 
 namespace Zidimi.Uninstaller.ViewModels;
 
-public sealed class SoftwareHealthViewModel : ObservableObject
+public sealed class SoftwareHealthViewModel : ObservableObject, IDisposable
 {
     private readonly ISoftwareHealthService _softwareHealthService;
     private int _score = 100;
     private bool _isLoading;
     private string _statusText = string.Empty;
 
-    public ObservableCollection<SoftwareHealthIssue> Issues { get; } = new();
+    public ObservableCollection<SoftwareHealthIssueItem> Issues { get; } = new();
 
     public int Score
     {
@@ -65,11 +65,12 @@ public sealed class SoftwareHealthViewModel : ObservableObject
     public RelayCommand OpenIssueCommand { get; }
 
     public event Func<Task>? RefreshRequested;
-    public event Action<string>? NavigateRequested;
+    public event Action<AppSection>? NavigateRequested;
 
     public SoftwareHealthViewModel(ISoftwareHealthService softwareHealthService)
     {
         _softwareHealthService = softwareHealthService;
+        LanguageManager.Instance.LanguageChanged += OnLanguageChanged;
         RefreshCommand = new AsyncRelayCommand(async _ =>
         {
             IsLoading = true;
@@ -78,8 +79,8 @@ public sealed class SoftwareHealthViewModel : ObservableObject
         });
         OpenIssueCommand = new RelayCommand(p =>
         {
-            if (p is SoftwareHealthIssue issue && !string.IsNullOrWhiteSpace(issue.NavigationKey))
-                NavigateRequested?.Invoke(issue.NavigationKey);
+            if (p is SoftwareHealthIssueItem issue)
+                NavigateRequested?.Invoke(issue.NavigationSection);
         });
     }
 
@@ -97,8 +98,8 @@ public sealed class SoftwareHealthViewModel : ObservableObject
         foreach (var issue in result.Issues
                      .OrderByDescending(i => i.Severity)
                      .ThenByDescending(i => i.Count)
-                     .ThenBy(i => i.Title, StringComparer.OrdinalIgnoreCase))
-            Issues.Add(issue);
+                     .ThenBy(i => i.Kind))
+            Issues.Add(new SoftwareHealthIssueItem(issue));
 
         StatusText = string.Format(
             LanguageManager.T("Lng.SoftwareHealth.Status", "Health score {0}/100 from currently loaded software data."),
@@ -109,5 +110,18 @@ public sealed class SoftwareHealthViewModel : ObservableObject
         OnPropertyChanged(nameof(CriticalCount));
         OnPropertyChanged(nameof(WarningCount));
         OnPropertyChanged(nameof(InfoCount));
+    }
+
+    private void OnLanguageChanged()
+    {
+        OnPropertyChanged(nameof(HealthStateText));
+        foreach (var issue in Issues)
+            issue.RefreshLocalization();
+    }
+
+    public void Dispose()
+    {
+        LanguageManager.Instance.LanguageChanged -= OnLanguageChanged;
+        GC.SuppressFinalize(this);
     }
 }

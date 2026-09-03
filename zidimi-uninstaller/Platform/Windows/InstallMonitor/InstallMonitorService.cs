@@ -39,9 +39,9 @@ public sealed class InstallMonitorService : IDisposable
     public int ObservedChangeCount => _fileChanges.Count;
     public bool WatcherOverflowed => _watcherOverflowed;
 
-    public async Task BeginAsync(string? installerPath = null)
+    public async Task BeginAsync(string? installerPath = null, CancellationToken cancellationToken = default)
     {
-        await _stateGate.WaitAsync();
+        await _stateGate.WaitAsync(cancellationToken);
         try
         {
             ThrowIfDisposed();
@@ -52,10 +52,11 @@ public sealed class InstallMonitorService : IDisposable
             _watcherOverflowed = false;
             _fileChanges.Clear();
 
-            _beforeApplicationEntries = await Task.Run(RegistryService.GetInstalledApplications);
-            var beforeWindowsTask = Task.Run(WindowsArtifactService.CaptureInstallationSnapshot);
-            var beforeRegistryTask = Task.Run(CaptureRegistryKeySnapshot);
+            _beforeApplicationEntries = await Task.Run(RegistryService.GetInstalledApplications, cancellationToken);
+            var beforeWindowsTask = Task.Run(WindowsArtifactService.CaptureInstallationSnapshot, cancellationToken);
+            var beforeRegistryTask = Task.Run(CaptureRegistryKeySnapshot, cancellationToken);
             await Task.WhenAll(beforeWindowsTask, beforeRegistryTask);
+            cancellationToken.ThrowIfCancellationRequested();
             _before = new InstallMonitorSnapshot
             {
                 CapturedAt = DateTime.Now,
@@ -108,9 +109,9 @@ public sealed class InstallMonitorService : IDisposable
         });
     }
 
-    public async Task<IReadOnlyList<InstallLogEntry>> FinishAsync()
+    public async Task<IReadOnlyList<InstallLogEntry>> FinishAsync(CancellationToken cancellationToken = default)
     {
-        await _stateGate.WaitAsync();
+        await _stateGate.WaitAsync(cancellationToken);
         try
         {
             ThrowIfDisposed();
@@ -121,11 +122,12 @@ public sealed class InstallMonitorService : IDisposable
             IsMonitoring = false;
 
             // Give late installer writes a small opportunity to settle before reading the final state.
-            await Task.Delay(500);
-            var afterAppsTask = Task.Run(RegistryService.GetInstalledApplications);
-            var afterWindowsTask = Task.Run(WindowsArtifactService.CaptureInstallationSnapshot);
-            var afterRegistryTask = Task.Run(CaptureRegistryKeySnapshot);
+            await Task.Delay(500, cancellationToken);
+            var afterAppsTask = Task.Run(RegistryService.GetInstalledApplications, cancellationToken);
+            var afterWindowsTask = Task.Run(WindowsArtifactService.CaptureInstallationSnapshot, cancellationToken);
+            var afterRegistryTask = Task.Run(CaptureRegistryKeySnapshot, cancellationToken);
             await Task.WhenAll(afterAppsTask, afterWindowsTask, afterRegistryTask);
+            cancellationToken.ThrowIfCancellationRequested();
             var afterApps = afterAppsTask.Result;
             var afterWindows = afterWindowsTask.Result;
 
@@ -173,9 +175,9 @@ public sealed class InstallMonitorService : IDisposable
         }
     }
 
-    public async Task CancelAsync()
+    public async Task CancelAsync(CancellationToken cancellationToken = default)
     {
-        await _stateGate.WaitAsync();
+        await _stateGate.WaitAsync(cancellationToken);
         try
         {
             if (_disposed) return;
@@ -635,8 +637,8 @@ public sealed class InstallMonitorService : IDisposable
 
     private static string ApplicationIdentity(ApplicationEntry app)
         => !string.IsNullOrWhiteSpace(app.RegistryPath)
-            ? $"{app.RegistryView}|{app.RegistryPath}"
-            : $"{app.RegistryView}|{app.RegistryKeyName}|{app.DisplayName}";
+            ? $"{app.RegistryArchitecture}|{app.RegistryPath}"
+            : $"{app.RegistryArchitecture}|{app.RegistryKeyName}|{app.DisplayName}";
 
     private static string ApplicationFingerprint(ApplicationEntry app)
         => string.Join("\u001F", new[]

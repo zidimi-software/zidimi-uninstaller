@@ -15,10 +15,11 @@ public sealed class AppSettings : ISettingsStore
     public bool SendToRecycleBin { get; set; } = true;
     public bool EnableRecoveryVault { get; set; } = true;
     public string DisplayLanguage { get; set; } = "en-US";
+    public bool UseDarkTheme { get; set; } = false;
+    public bool BypassUacViaTaskScheduler { get; set; } = false;
 
     private static string SettingsPath => AppDataPaths.SettingsFile;
 
-    public string FilePath => SettingsPath;
     private static AppSettings? _instance;
 
     public static AppSettings Instance => _instance ??= Load();

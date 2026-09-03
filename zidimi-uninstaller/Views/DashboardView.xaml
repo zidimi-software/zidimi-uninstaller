@@ -14,7 +14,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- 2x2 keeps the cards readable even at the minimum window width. -->
+        <!-- Four equal-width summary cards; icon color follows semantic meaning. -->
         <Grid Grid.Row="0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
@@ -22,34 +22,30 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
-
-            <controls:ZidimiStatCard Grid.Row="0" Grid.Column="0" Margin="4"
+            <controls:ZidimiStatCard Grid.Column="0" Margin="0"
                                 Icon="{StaticResource StrokeIconApps}"
                                 IconBrush="{DynamicResource AccentBrush}"
                                 Value="{Binding AppCount}"
                                 Label="{Binding [Lng.Dashboard.AppCount], Source={x:Static services:LanguageManager.Instance}}"/>
-            <controls:ZidimiStatCard Grid.Row="0" Grid.Column="1" Margin="4"
+            <controls:ZidimiStatCard Grid.Column="1" Margin="6 0 0 0"
                                 Icon="{StaticResource StrokeIconStore}"
-                                IconBrush="{StaticResource ZBrushBrown}"
+                                IconBrush="{DynamicResource InfoBrush}"
                                 Value="{Binding StoreAppCount}"
                                 Label="{Binding [Lng.Dashboard.StoreAppCount], Source={x:Static services:LanguageManager.Instance}}"/>
-            <controls:ZidimiStatCard Grid.Row="0" Grid.Column="2" Margin="4"
+            <controls:ZidimiStatCard Grid.Column="2" Margin="6 0 0 0"
                                 Icon="{StaticResource StrokeIconStartup}"
-                                IconBrush="{DynamicResource AccentSoftBrush}"
+                                IconBrush="{DynamicResource WarningBrush}"
                                 Value="{Binding StartupCount}"
                                 Label="{Binding [Lng.Dashboard.StartupCount], Source={x:Static services:LanguageManager.Instance}}"/>
-            <controls:ZidimiStatCard Grid.Row="0" Grid.Column="3" Margin="4"
+            <controls:ZidimiStatCard Grid.Column="3" Margin="6 0 0 0"
                                 Icon="{StaticResource StrokeIconMemory}"
-                                IconBrush="{StaticResource ZBrushDarkGray}"
+                                IconBrush="{DynamicResource TextSecondaryBrush}"
                                 Value="{Binding TotalSizeText}"
                                 Label="{Binding [Lng.Dashboard.TotalSize], Source={x:Static services:LanguageManager.Instance}}"/>
         </Grid>
 
         <Border Grid.Row="1"
-                Margin="0,12,0,0"
+                Margin="0,6,0,0"
                 Padding="12"
                 Background="{DynamicResource SurfaceSecondaryBrush}"
                 BorderBrush="{DynamicResource BorderBrush}"
@@ -67,7 +63,7 @@
             </WrapPanel>
         </Border>
 
-        <controls:ZidimiCard Grid.Row="2" Margin="0,12,0,0" Padding="15,13">
+        <controls:ZidimiCard Grid.Row="2" Margin="0,6,0,0" Padding="15,13">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -89,7 +85,7 @@
                          Margin="0,8,0,0">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <controls:ZidimiAppCard Icon="{Binding Icon}"
+                            <controls:ZidimiAppCard Icon="{Binding IconData, Converter={StaticResource IconDataToImage}}"
                                                Title="{Binding DisplayName}"
                                                Subtitle="{Binding Summary}">
                                 <controls:ZidimiBadge Content="{Binding KindText}"

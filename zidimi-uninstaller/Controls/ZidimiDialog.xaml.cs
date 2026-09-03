@@ -6,6 +6,7 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 
 namespace Zidimi.Uninstaller.Controls;
+
 public class ZidimiDialog : ContentControl
 {
     static ZidimiDialog()
@@ -69,11 +70,13 @@ public class ZidimiDialog : ContentControl
 
     public static readonly DependencyProperty ButtonsContentProperty =
         DependencyProperty.Register(nameof(ButtonsContent), typeof(object), typeof(ZidimiDialog), new PropertyMetadata(null));
+
     public object? ButtonsContent
     {
         get => GetValue(ButtonsContentProperty);
         set => SetValue(ButtonsContentProperty, value);
     }
+
     public Action<bool>? OnResult { get; set; }
 
     public static readonly DependencyProperty IsOpenProperty =
@@ -96,48 +99,87 @@ public class ZidimiDialog : ContentControl
 
     public override void OnApplyTemplate()
     {
+        DetachTemplatePartHandlers();
         base.OnApplyTemplate();
+
         _overlay = GetTemplateChild("PART_Overlay") as Border;
         _card = GetTemplateChild("PART_Card") as Border;
         _confirmButton = GetTemplateChild("PART_ConfirmButton") as ButtonBase;
         _cancelButton = GetTemplateChild("PART_CancelButton") as ButtonBase;
 
+        AttachTemplatePartHandlers();
+        UpdateOpenState();
+    }
+
+    private void AttachTemplatePartHandlers()
+    {
         if (_confirmButton != null)
-            _confirmButton.Click += (_, _) => CloseWithResult(true);
+            _confirmButton.Click += OnConfirmButtonClick;
+
         if (_cancelButton != null)
-            _cancelButton.Click += (_, _) => CloseWithResult(false);
+            _cancelButton.Click += OnCancelButtonClick;
 
         if (_overlay != null)
         {
             _overlay.Focusable = true;
-            _overlay.KeyDown += (_, e) =>
-            {
-                if (e.Key == Key.Escape) CloseWithResult(false);
-            };
-            _overlay.PreviewMouseDown += (_, e) =>
-            {
-                if (e.OriginalSource == _overlay)
-                {
-                    System.Media.SystemSounds.Beep.Play();
-                }
-            };
+            _overlay.KeyDown += OnOverlayKeyDown;
+            _overlay.PreviewMouseDown += OnOverlayPreviewMouseDown;
         }
-        UpdateOpenState();
+    }
+
+    private void DetachTemplatePartHandlers()
+    {
+        if (_confirmButton != null)
+            _confirmButton.Click -= OnConfirmButtonClick;
+
+        if (_cancelButton != null)
+            _cancelButton.Click -= OnCancelButtonClick;
+
+        if (_overlay != null)
+        {
+            _overlay.KeyDown -= OnOverlayKeyDown;
+            _overlay.PreviewMouseDown -= OnOverlayPreviewMouseDown;
+        }
+    }
+
+    private void OnConfirmButtonClick(object sender, RoutedEventArgs e)
+        => CloseWithResult(true);
+
+    private void OnCancelButtonClick(object sender, RoutedEventArgs e)
+        => CloseWithResult(false);
+
+    private void OnOverlayKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape)
+            CloseWithResult(false);
+    }
+
+    private void OnOverlayPreviewMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (ReferenceEquals(e.OriginalSource, _overlay))
+            System.Media.SystemSounds.Beep.Play();
     }
 
     private void CloseWithResult(bool result)
     {
-        if (!IsOpen) return;
+        if (!IsOpen)
+            return;
+
+        var callback = OnResult;
+        OnResult = null;
         IsOpen = false;
-        OnResult?.Invoke(result);
+        callback?.Invoke(result);
     }
 
     private void UpdateOpenState()
     {
-        if (_overlay == null || _card == null) return;
+        if (_overlay == null || _card == null)
+            return;
 
         if (IsOpen)
         {
+            // Cancel any pending close animation before reopening the same dialog.
+            _overlay.BeginAnimation(UIElement.OpacityProperty, null);
             _overlay.Visibility = Visibility.Visible;
             _overlay.Opacity = 0;
             _overlay.BeginAnimation(UIElement.OpacityProperty,
@@ -151,12 +193,16 @@ public class ZidimiDialog : ContentControl
             scale.BeginAnimation(ScaleTransform.ScaleYProperty,
                 new DoubleAnimation(0.94, 1, TimeSpan.FromMilliseconds(180)));
             _overlay.Focus();
+            return;
         }
-        else
+
+        var animation = new DoubleAnimation(_overlay.Opacity, 0, TimeSpan.FromMilliseconds(140));
+        animation.Completed += (_, _) =>
         {
-            var anim = new DoubleAnimation(_overlay.Opacity, 0, TimeSpan.FromMilliseconds(140));
-            anim.Completed += (_, _) => _overlay.Visibility = Visibility.Collapsed;
-            _overlay.BeginAnimation(UIElement.OpacityProperty, anim);
-        }
+            // A queued dialog may already have reopened this control while the close animation was running.
+            if (!IsOpen && _overlay != null)
+                _overlay.Visibility = Visibility.Collapsed;
+        };
+        _overlay.BeginAnimation(UIElement.OpacityProperty, animation);
     }
 }

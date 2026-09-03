@@ -7,10 +7,10 @@ public interface IInstallMonitorService : IDisposable
     int ObservedChangeCount { get; }
     bool WatcherOverflowed { get; }
 
-    Task BeginAsync(string? installerPath = null);
+    Task BeginAsync(string? installerPath = null, CancellationToken cancellationToken = default);
     void LaunchInstaller(string installerPath);
-    Task<IReadOnlyList<InstallLogEntry>> FinishAsync();
-    Task CancelAsync();
+    Task<IReadOnlyList<InstallLogEntry>> FinishAsync(CancellationToken cancellationToken = default);
+    Task CancelAsync(CancellationToken cancellationToken = default);
 
     IReadOnlyList<InstallLogEntry> LoadLogs();
     bool DeleteLog(string id);

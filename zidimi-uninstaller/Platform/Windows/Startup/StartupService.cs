@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Microsoft.Win32;
 using Zidimi.Uninstaller.Models;
 using Zidimi.Uninstaller.Infrastructure.Metadata;
@@ -9,14 +10,42 @@ namespace Zidimi.Uninstaller.Platform.Windows;
 
 public static class StartupService
 {
+    private static RegistryArchitecture ToModelRegistryArchitecture(RegistryView view) => view switch
+    {
+        RegistryView.Registry64 => RegistryArchitecture.Registry64,
+        RegistryView.Registry32 => RegistryArchitecture.Registry32,
+        _ => RegistryArchitecture.Default
+    };
+
+    private static RegistryDataKind ToModelRegistryDataKind(RegistryValueKind kind)
+        => Enum.TryParse<RegistryDataKind>(kind.ToString(), ignoreCase: false, out var mapped)
+            ? mapped
+            : RegistryDataKind.Unknown;
+
+    private static RegistryView ToNativeRegistryView(RegistryArchitecture architecture) => architecture switch
+    {
+        RegistryArchitecture.Registry64 => RegistryView.Registry64,
+        RegistryArchitecture.Registry32 => RegistryView.Registry32,
+        _ => RegistryView.Default
+    };
+
+    private static RegistryValueKind ToNativeRegistryValueKind(RegistryDataKind kind)
+        => Enum.TryParse<RegistryValueKind>(kind.ToString(), ignoreCase: false, out var mapped)
+            ? mapped
+            : RegistryValueKind.String;
+
     private sealed class DisabledRegistryStartup
     {
         public string Name { get; set; } = string.Empty;
         public string Command { get; set; } = string.Empty;
         public string Location { get; set; } = string.Empty;
         public bool IsMachine { get; set; }
-        public RegistryView RegistryView { get; set; } = RegistryView.Default;
-        public RegistryValueKind RegistryValueKind { get; set; } = RegistryValueKind.String;
+        // Preserve the existing JSON field names so older disabled-startup.json files remain readable.
+        [JsonPropertyName("RegistryView")]
+        public RegistryArchitecture RegistryArchitecture { get; set; } = RegistryArchitecture.Default;
+
+        [JsonPropertyName("RegistryValueKind")]
+        public RegistryDataKind RegistryDataKind { get; set; } = RegistryDataKind.String;
     }
 
     private static readonly object DisabledStoreLock = new();
@@ -73,8 +102,8 @@ public static class StartupService
                     Location = key.Name,
                     IsMachine = isMachine,
                     IsFolderEntry = false,
-                    RegistryView = view,
-                    RegistryValueKind = key.GetValueKind(valueName)
+                    RegistryArchitecture = ToModelRegistryArchitecture(view),
+                    RegistryDataKind = ToModelRegistryDataKind(key.GetValueKind(valueName))
                 };
                 PopulateMetadata(entry);
                 list.Add(entry);
@@ -238,7 +267,7 @@ public static class StartupService
             else
             {
                 var (hive, subPath) = ParseFullPath(entry.Location);
-                using var baseKey = RegistryKey.OpenBaseKey(hive, entry.RegistryView);
+                using var baseKey = RegistryKey.OpenBaseKey(hive, ToNativeRegistryView(entry.RegistryArchitecture));
                 if (baseKey == null) return false;
 
                 using var key = enabled
@@ -248,7 +277,7 @@ public static class StartupService
                 if (enabled)
                 {
                     if (key == null) return false;
-                    key.SetValue(entry.Name, entry.Command, entry.RegistryValueKind);
+                    key.SetValue(entry.Name, entry.Command, ToNativeRegistryValueKind(entry.RegistryDataKind));
                     try { RemoveDisabledRegistryEntry(entry); } catch { }
                 }
                 else
@@ -286,7 +315,7 @@ public static class StartupService
             if (list.Any(e => !e.IsFolderEntry
                            && e.Name.Equals(saved.Name, StringComparison.OrdinalIgnoreCase)
                            && e.Location.Equals(saved.Location, StringComparison.OrdinalIgnoreCase)
-                           && e.RegistryView == saved.RegistryView))
+                           && e.RegistryArchitecture == saved.RegistryArchitecture))
                 continue;
 
             var entry = new StartupEntry
@@ -297,8 +326,8 @@ public static class StartupService
                 Location = saved.Location,
                 IsMachine = saved.IsMachine,
                 IsFolderEntry = false,
-                RegistryView = saved.RegistryView,
-                RegistryValueKind = saved.RegistryValueKind,
+                RegistryArchitecture = saved.RegistryArchitecture,
+                RegistryDataKind = saved.RegistryDataKind,
                 IsEnabled = false
             };
             PopulateMetadata(entry);
@@ -332,15 +361,15 @@ public static class StartupService
             var entries = LoadDisabledRegistryEntriesUnsafe();
             entries.RemoveAll(x => x.Name.Equals(entry.Name, StringComparison.OrdinalIgnoreCase)
                                 && x.Location.Equals(entry.Location, StringComparison.OrdinalIgnoreCase)
-                                && x.RegistryView == entry.RegistryView);
+                                && x.RegistryArchitecture == entry.RegistryArchitecture);
             entries.Add(new DisabledRegistryStartup
             {
                 Name = entry.Name,
                 Command = entry.Command,
                 Location = entry.Location,
                 IsMachine = entry.IsMachine,
-                RegistryView = entry.RegistryView,
-                RegistryValueKind = entry.RegistryValueKind
+                RegistryArchitecture = entry.RegistryArchitecture,
+                RegistryDataKind = entry.RegistryDataKind
             });
             SaveDisabledRegistryEntriesUnsafe(entries);
         }
@@ -353,7 +382,7 @@ public static class StartupService
             var entries = LoadDisabledRegistryEntriesUnsafe();
             if (entries.RemoveAll(x => x.Name.Equals(entry.Name, StringComparison.OrdinalIgnoreCase)
                                     && x.Location.Equals(entry.Location, StringComparison.OrdinalIgnoreCase)
-                                    && x.RegistryView == entry.RegistryView) > 0)
+                                    && x.RegistryArchitecture == entry.RegistryArchitecture) > 0)
                 SaveDisabledRegistryEntriesUnsafe(entries);
         }
     }

@@ -4,7 +4,7 @@
     <Style TargetType="{x:Type controls:ZidimiIconButton}">
         <Setter Property="Width" Value="32"/>
         <Setter Property="Height" Value="32"/>
-        <Setter Property="Foreground" Value="{StaticResource ZBrushDarkGray}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryStrongBrush}"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="SnapsToDevicePixels" Value="True"/>
         <Setter Property="UseLayoutRounding" Value="True"/>
@@ -36,27 +36,35 @@
                                 <Condition Property="IsMouseOver" Value="True"/>
                                 <Condition Property="Variant" Value="Default"/>
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="Root" Property="Background" Value="{StaticResource ZBrushAccentTint}"/>
-                            <Setter Property="Foreground" Value="{StaticResource ZBrushAccent}"/>
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
                         </MultiTrigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
                                 <Condition Property="IsMouseOver" Value="True"/>
                                 <Condition Property="Variant" Value="Sidebar"/>
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="Root" Property="Background" Value="{StaticResource ZBrushSidebarHover}"/>
-                            <Setter Property="Foreground" Value="White"/>
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SidebarHoverBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource AccentForegroundBrush}"/>
                         </MultiTrigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
                                 <Condition Property="IsMouseOver" Value="True"/>
                                 <Condition Property="Variant" Value="Close"/>
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="Root" Property="Background" Value="{StaticResource ZBrushAccent}"/>
-                            <Setter Property="Foreground" Value="White"/>
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource DangerBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource AccentForegroundBrush}"/>
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                                <Condition Property="Variant" Value="Danger"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource DangerSoftBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
                         </MultiTrigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource ZBrushAccent}"/>
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Root" Property="Opacity" Value="0.75"/>
@@ -68,5 +76,10 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="Variant" Value="Danger">
+                <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
 </ResourceDictionary>
