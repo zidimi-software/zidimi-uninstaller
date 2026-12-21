@@ -5,84 +5,168 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:controls="clr-namespace:Zidimi.Uninstaller.Controls"
              xmlns:services="clr-namespace:Zidimi.Uninstaller.Infrastructure.Localization"
+             xmlns:vm="clr-namespace:Zidimi.Uninstaller.ViewModels"
+             xmlns:m="clr-namespace:Zidimi.Uninstaller.Models"
              mc:Ignorable="d"
-             d:DesignWidth="216" d:DesignHeight="680"
+             d:DesignWidth="216" d:DesignHeight="760"
              Width="216">
     <Border Background="{DynamicResource SidebarBackgroundBrush}"
             BorderBrush="{DynamicResource SidebarBorderBrush}"
             BorderThickness="0,0,1,0">
-        <Grid Margin="8,10,8,10">
+        <Grid Margin="10,16,10,12">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            
+            <!-- Logo / App identity (theo template: ô xanh bo góc + chữ Z) -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="8,0,8,14">
+                <Border Width="32" Height="32" CornerRadius="9" Background="{DynamicResource AccentBrush}" VerticalAlignment="Center">
+                    <Path Data="M9.78,9.78 H22.22 L9.78,22.22 H22.22"
+                          Stroke="{DynamicResource AccentForegroundBrush}"
+                          StrokeThickness="3.1"
+                          StrokeLineJoin="Round"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round"/>
+                </Border>
+                <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="Zidimi"
+                               FontSize="15" FontWeight="Bold" LineHeight="18.75" LineStackingStrategy="BlockLineHeight"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                    <TextBlock Text="Uninstaller"
+                               FontSize="12" LineHeight="15"
+                               Foreground="{DynamicResource TextTertiaryBrush}"
+                               FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                </StackPanel>
+            </StackPanel>
 
             <ScrollViewer Grid.Row="1"
-                          VerticalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Hidden"
                           HorizontalScrollBarVisibility="Disabled"
-                          CanContentScroll="True">
-                <ItemsControl ItemsSource="{Binding NavItems}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <controls:ZidimiNavButton Content="{Binding Title}"
-                                                 Icon="{Binding Icon}"
-                                                 IsActive="{Binding IsActive}"
-                                                 AutomationProperties.Name="{Binding Title}"
-                                                 Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
-                                                 CommandParameter="{Binding Section}"/>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                          PanningMode="VerticalOnly">
+                <StackPanel>
+
+                    <!-- Top item: Tổng quan (Dashboard) -->
+                    <ItemsControl x:Name="TopItemsControl">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <controls:ZidimiNavButton Content="{Binding Title}"
+                                                         Icon="{Binding Icon}"
+                                                         IsActive="{Binding IsActive}"
+                                                         Badge="{Binding Badge}"
+                                                         Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                                         CommandParameter="{Binding Section}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Group: Gỡ cài đặt -->
+                    <StackPanel Margin="0,6,0,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition x:Name="Group1Rows" Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Button Grid.Row="0"
+                                    Style="{StaticResource Sidebar.GroupHeader}"
+                                    x:Name="Group1Header"
+                                    Tag="Group1"
+                                    Click="OnGroupHeaderClick">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path x:Name="Group1Chevron" Width="12" Height="12" Data="M9,6 L15,12 L9,18"
+                                          Stretch="Uniform" Stroke="{DynamicResource TextTertiaryBrush}" StrokeThickness="2.8"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                          VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                        <Path.RenderTransform>
+                                            <RotateTransform Angle="90"/>
+                                        </Path.RenderTransform>
+                                    </Path>
+                                    <TextBlock Margin="6,0,0,0"
+                                               Text="{Binding [Lng.Sidebar.GroupUninstall], Source={x:Static services:LanguageManager.Instance}}"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <ItemsControl x:Name="Group1ItemsControl" Grid.Row="1" Margin="0,2,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <controls:ZidimiNavButton Content="{Binding Title}"
+                                                                 Icon="{Binding Icon}"
+                                                                 IsActive="{Binding IsActive}"
+                                                                 Badge="{Binding Badge}"
+                                                                 Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                                                 CommandParameter="{Binding Section}"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Group: Bảo trì và công cụ -->
+                    <StackPanel Margin="0,6,0,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition x:Name="Group2Rows" Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Button Grid.Row="0"
+                                    Style="{StaticResource Sidebar.GroupHeader}"
+                                    x:Name="Group2Header"
+                                    Tag="Group2"
+                                    Click="OnGroupHeaderClick">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path x:Name="Group2Chevron" Width="12" Height="12" Data="M9,6 L15,12 L9,18"
+                                          Stretch="Uniform" Stroke="{DynamicResource TextTertiaryBrush}" StrokeThickness="2.8"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                          VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                        <Path.RenderTransform>
+                                            <RotateTransform Angle="90"/>
+                                        </Path.RenderTransform>
+                                    </Path>
+                                    <TextBlock Margin="6,0,0,0"
+                                               Text="{Binding [Lng.Sidebar.GroupTools], Source={x:Static services:LanguageManager.Instance}}"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <ItemsControl x:Name="Group2ItemsControl" Grid.Row="1" Margin="0,2,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <controls:ZidimiNavButton Content="{Binding Title}"
+                                                                 Icon="{Binding Icon}"
+                                                                 IsActive="{Binding IsActive}"
+                                                                 Badge="{Binding Badge}"
+                                                                 Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                                                 CommandParameter="{Binding Section}"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
+                    </StackPanel>
+
+                </StackPanel>
             </ScrollViewer>
 
-            <Grid Grid.Row="2" Margin="6,10,6,0">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
+            <!-- Phần cuối: Cài đặt, Thông tin phần mềm (theo template) -->
+            <StackPanel Grid.Row="2">
+                <Border Height="1" Background="{DynamicResource SidebarBorderBrush}"/>
+                <StackPanel Margin="0,10,0,0">
+                    <controls:ZidimiNavButton Content="{Binding [Lng.Sidebar.Settings], Source={x:Static services:LanguageManager.Instance}}"
+                                              Icon="{StaticResource StrokeIconSettings}"
+                                              IsActive="{Binding IsSettingsActive}"
+                                              Command="{Binding NavigateCommand}"
+                                              CommandParameter="{x:Static m:AppSection.Settings}"/>
 
-                <Border Height="1"
-                        Margin="0,0,0,9"
-                        Background="{DynamicResource SidebarBorderBrush}"/>
-
-                <Grid Grid.Row="1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-
-                    <Border Padding="6,3"
-                            HorizontalAlignment="Left"
-                            VerticalAlignment="Center"
-                            Background="{DynamicResource SidebarSubtleBrush}"
-                            CornerRadius="6">
-                        <TextBlock Text="{Binding AppVersion, StringFormat=Version {0}}"
-                                   FontSize="10.5"
-                                   Foreground="{DynamicResource SidebarTextBrush}"/>
-                    </Border>
-
-                    <StackPanel Grid.Column="1" Orientation="Horizontal">
-                        <controls:ZidimiIconButton Icon="{StaticResource StrokeIconReloadAll}"
-                                              Variant="Sidebar"
-                                              GlyphSize="14"
-                                              Foreground="{DynamicResource SidebarTextBrush}"
-                                              Command="{Binding ReloadAllCommand}"
-                                              ToolTip="{Binding [Lng.Sidebar.ReloadAll], Source={x:Static services:LanguageManager.Instance}}"
-                                              AutomationProperties.Name="{Binding [Lng.Sidebar.ReloadAll], Source={x:Static services:LanguageManager.Instance}}"/>
-                        <controls:ZidimiIconButton Icon="{StaticResource StrokeIconInfo}"
-                                              Variant="Sidebar"
-                                              GlyphSize="14"
-                                              Foreground="{DynamicResource SidebarTextBrush}"
-                                              Margin="3,0,0,0"
-                                              Command="{Binding OpenAboutCommand}"
-                                              ToolTip="{Binding [Lng.Sidebar.About], Source={x:Static services:LanguageManager.Instance}}"
-                                              AutomationProperties.Name="{Binding [Lng.Sidebar.About], Source={x:Static services:LanguageManager.Instance}}"/>
-                    </StackPanel>
-                </Grid>
-            </Grid>
+                    <controls:ZidimiNavButton Content="{Binding [Lng.Sidebar.About], Source={x:Static services:LanguageManager.Instance}}"
+                                              Icon="{StaticResource StrokeIconInfo}"
+                                              IsActive="False"
+                                              Command="{Binding OpenAboutCommand}"/>
+                </StackPanel>
+            </StackPanel>
         </Grid>
     </Border>
 </UserControl>

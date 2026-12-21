@@ -3,87 +3,135 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:controls="clr-namespace:Zidimi.Uninstaller.Controls"
              xmlns:services="clr-namespace:Zidimi.Uninstaller.Infrastructure.Localization"
+             xmlns:controls="clr-namespace:Zidimi.Uninstaller.Controls"
              mc:Ignorable="d"
-             d:DesignHeight="470" d:DesignWidth="700">
-    <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="16"
-            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
-            Padding="22" Width="660" MaxWidth="700"
-            HorizontalAlignment="Center" VerticalAlignment="Center">
-        <Border.Effect>
-            <DropShadowEffect BlurRadius="18" ShadowDepth="4" Opacity="0.18" Color="{DynamicResource ShadowColor}"/>
-        </Border.Effect>
+             d:DesignHeight="460" d:DesignWidth="660">
+    <StackPanel>
+        <TextBlock Text="{Binding [Lng.StartupDetails.Title], Source={x:Static services:LanguageManager.Instance}}"
+                   FontSize="18" FontWeight="SemiBold"
+                   Foreground="{DynamicResource TextPrimaryBrush}"
+                   FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                   Margin="0,0,0,16"/>
 
-        <StackPanel>
-            <!-- Header -->
-            <Grid Margin="0,0,0,16">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-
-                <Border Width="46" Height="46" CornerRadius="11" Background="{DynamicResource SurfaceSecondaryBrush}" VerticalAlignment="Center">
-                    <Image Source="{Binding SelectedEntry.IconData, Converter={StaticResource IconDataToImage}}" Width="32" Height="32" Stretch="Uniform"
-                           RenderOptions.BitmapScalingMode="HighQuality"/>
+        <!-- Tên mục + Trạng thái -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                <TextBlock Text="{Binding [Lng.StartupDetails.Name], Source={x:Static services:LanguageManager.Instance}}"
+                           FontSize="12.5" Foreground="{DynamicResource TextTertiaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                <TextBlock Text="{Binding SelectedEntry.Name}" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                           Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" VerticalAlignment="Bottom">
+                <TextBlock Text="{Binding [Lng.Startup.StatusLabel], Source={x:Static services:LanguageManager.Instance}}"
+                           FontSize="12.5" Foreground="{DynamicResource TextTertiaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                <Border CornerRadius="4" Padding="9,2" Margin="0,4,0,0" HorizontalAlignment="Left">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="{DynamicResource SurfaceSecondaryBrush}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding SelectedEntry.IsEnabled}" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <TextBlock Text="{Binding SelectedEntry.StatusText}" FontSize="12" FontWeight="SemiBold"
+                               FontFamily="{StaticResource TemplateFontFamilyFallback}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedEntry.IsEnabled}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
                 </Border>
+            </StackPanel>
+        </Grid>
 
-                <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Text="{Binding SelectedEntry.Name}" FontSize="16.5" FontWeight="Bold"
-                               Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
-                    <WrapPanel Margin="0,6,0,0">
-                        <controls:ZidimiBadge Content="{Binding SelectedEntry.ScopeText}" Variant="Info"/>
-                        <controls:ZidimiBadge Content="{Binding SelectedEntry.LocationShort}" Variant="Neutral" Margin="6,0,0,0"/>
-                        <controls:ZidimiBadge Content="{Binding SelectedEntry.StatusText}"
-                                         Variant="{Binding SelectedEntry.StatusBadgeVariant}"
-                                         Margin="6,0,0,0"/>
-                    </WrapPanel>
-                </StackPanel>
+        <Border Height="1" Background="{DynamicResource BorderBrush}" Margin="0,14"/>
 
-                <controls:ZidimiIconButton Grid.Column="2" Icon="{StaticResource StrokeIconClose}"
-                                      Command="{Binding CloseDetailsCommand}"
-                                      ToolTip="{Binding [Lng.Apps.CloseTooltip], Source={x:Static services:LanguageManager.Instance}}"/>
-            </Grid>
+        <!-- Nhà phát hành + Phạm vi -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                <TextBlock Text="{Binding [Lng.Startup.PublisherLabel], Source={x:Static services:LanguageManager.Instance}}"
+                           FontSize="12.5" Foreground="{DynamicResource TextTertiaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                <TextBlock Text="{Binding SelectedEntry.Publisher}" FontSize="14"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                           Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                <TextBlock Text="{Binding [Lng.Startup.ScopeLabel], Source={x:Static services:LanguageManager.Instance}}"
+                           FontSize="12.5" Foreground="{DynamicResource TextTertiaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                <TextBlock Text="{Binding SelectedEntry.ScopeText}" FontSize="14"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                           Margin="0,4,0,0"/>
+            </StackPanel>
+        </Grid>
 
-            <Separator Height="1" Background="{DynamicResource BorderBrush}" Margin="0,0,0,16"/>
+        <Border Height="1" Background="{DynamicResource BorderBrush}" Margin="0,14"/>
 
-            <!-- Details Grid -->
-            <Grid Margin="4,0,4,16">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="1.1*"/>
-                    <ColumnDefinition Width="1.4*"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Margin="0,0,16,0">
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.Startup.ItemName], Source={x:Static services:LanguageManager.Instance}}" Value="{Binding SelectedEntry.Name}"/>
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.Startup.PublisherLabel], Source={x:Static services:LanguageManager.Instance}}" Value="{Binding SelectedEntry.Publisher}"/>
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.Startup.StatusLabel], Source={x:Static services:LanguageManager.Instance}}" Value="{Binding SelectedEntry.StatusText}"/>
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.Startup.ScopeLabel], Source={x:Static services:LanguageManager.Instance}}" Value="{Binding SelectedEntry.ScopeText}"/>
-                </StackPanel>
-                <StackPanel Grid.Column="1">
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.Startup.ExecutableLabel], Source={x:Static services:LanguageManager.Instance}}" Value="{Binding SelectedEntry.ExecutablePath}"/>
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.Startup.CommandLabel], Source={x:Static services:LanguageManager.Instance}}" Value="{Binding SelectedEntry.Command}"/>
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.Startup.LocationLabel], Source={x:Static services:LanguageManager.Instance}}" Value="{Binding SelectedEntry.Location}"/>
-                </StackPanel>
-            </Grid>
+        <!-- Tệp thực thi -->
+        <TextBlock Text="{Binding [Lng.Startup.ExecutableLabel], Source={x:Static services:LanguageManager.Instance}}"
+                   FontSize="12.5" Foreground="{DynamicResource TextTertiaryBrush}"
+                   FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+        <Border Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="6" Padding="10,8" Margin="0,6,0,0">
+            <TextBlock Text="{Binding SelectedEntry.ExecutablePath}" FontFamily="Consolas" FontSize="12"
+                       Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+        </Border>
 
-            <Separator Height="1" Background="{DynamicResource BorderBrush}" Margin="0,0,0,16"/>
+        <!-- Dòng lệnh khởi động -->
+        <TextBlock Text="{Binding [Lng.Startup.CommandLabel], Source={x:Static services:LanguageManager.Instance}}"
+                   FontSize="12.5" Foreground="{DynamicResource TextTertiaryBrush}"
+                   FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                   Margin="0,12,0,0"/>
+        <Border Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="6" Padding="10,8" Margin="0,6,0,0">
+            <TextBlock Text="{Binding SelectedEntry.Command}" FontFamily="Consolas" FontSize="12"
+                       Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+        </Border>
 
-            <!-- Actions -->
-            <WrapPanel HorizontalAlignment="Right" Orientation="Horizontal">
-                <controls:ZidimiButton Content="{Binding [Lng.Apps.OpenFolder], Source={x:Static services:LanguageManager.Instance}}"
-                                  Variant="Secondary" Icon="{StaticResource StrokeIconFolder}"
-                                  Command="{Binding OpenLocationCommand}" Margin="0,0,8,8"/>
-                <controls:ZidimiButton Content="{Binding [Lng.Startup.OpenRegedit], Source={x:Static services:LanguageManager.Instance}}"
-                                  Variant="Secondary" Icon="{StaticResource StrokeIconExternal}"
-                                  Command="{Binding OpenRegistryCommand}"
-                                  Margin="0,0,8,8"/>
-                <controls:ZidimiButton Content="{Binding [Lng.Startup.ToggleBtn], Source={x:Static services:LanguageManager.Instance}}"
-                                  Variant="Primary"
-                                  Command="{Binding ToggleSelectedCommand}" Margin="0,0,8,8"/>
-                <controls:ZidimiButton Content="{Binding [Lng.Apps.Close], Source={x:Static services:LanguageManager.Instance}}" Variant="Secondary"
-                                  Command="{Binding CloseDetailsCommand}" Margin="0,0,0,8"/>
-            </WrapPanel>
+        <!-- Vị trí Registry / Thư mục -->
+        <TextBlock Text="{Binding [Lng.StartupDetails.Location], Source={x:Static services:LanguageManager.Instance}}"
+                   FontSize="12.5" Foreground="{DynamicResource TextTertiaryBrush}"
+                   FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                   Margin="0,12,0,0"/>
+        <Border Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="6" Padding="10,8" Margin="0,6,0,0">
+            <TextBlock Text="{Binding SelectedEntry.Location}" FontFamily="Consolas" FontSize="12"
+                       Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+        </Border>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="{Binding [Lng.Startup.OpenRegedit], Source={x:Static services:LanguageManager.Instance}}"
+                    Style="{StaticResource Template.Button.Secondary}"
+                    Command="{Binding OpenRegistryCommand}"
+                    Margin="0,0,12,0"/>
+            <Button Content="{Binding [Lng.StartupDetails.Close], Source={x:Static services:LanguageManager.Instance}}"
+                    Style="{StaticResource Template.Button.Secondary}"
+                    Command="{Binding CloseDetailsCommand}"
+                    Margin="0,0,12,0"/>
+            <Button Content="{Binding [Lng.Startup.ToggleBtn], Source={x:Static services:LanguageManager.Instance}}"
+                    Style="{StaticResource Template.Button.Primary}"
+                    Command="{Binding ToggleSelectedCommand}"/>
         </StackPanel>
-    </Border>
+    </StackPanel>
 </UserControl>

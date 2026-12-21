@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:controls="clr-namespace:Zidimi.Uninstaller.Controls"
+                    xmlns:sdkToggle="clr-namespace:Zidimi.UI.Wpf.Controls.ToggleSwitch;assembly=Zidimi.UI.Wpf"
 >
     <Style TargetType="{x:Type controls:ZidimiToggleRow}">
         <Setter Property="SnapsToDevicePixels" Value="True"/>
@@ -22,7 +23,7 @@
                         </StackPanel>
                         <ContentPresenter Grid.Column="1" Content="{TemplateBinding Content}"
                                           VerticalAlignment="Center" Margin="11,0,0,0"/>
-                        <controls:ZidimiToggleButton Grid.Column="2" Margin="12,0,0,0" VerticalAlignment="Center"
+                        <sdkToggle:ZidimiToggleSwitch Grid.Column="2" Margin="12,0,0,0" VerticalAlignment="Center"
                                                 IsChecked="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsOn, Mode=TwoWay}"/>
                     </Grid>
                 </ControlTemplate>

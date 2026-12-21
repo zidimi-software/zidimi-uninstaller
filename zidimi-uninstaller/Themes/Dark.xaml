@@ -1,102 +1,658 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib"
+                    xmlns:sdkButton="clr-namespace:Zidimi.UI.Wpf.Controls.Button;assembly=Zidimi.UI.Wpf"
+                    xmlns:sdkBadge="clr-namespace:Zidimi.UI.Wpf.Controls.Badge;assembly=Zidimi.UI.Wpf"
+                    xmlns:sdkToggle="clr-namespace:Zidimi.UI.Wpf.Controls.ToggleSwitch;assembly=Zidimi.UI.Wpf"
+                    xmlns:sdkModal="clr-namespace:Zidimi.UI.Wpf.Controls.ModalDialog;assembly=Zidimi.UI.Wpf">
 
-    <!-- Canonical semantic theme tokens -->
-    <Color x:Key="WindowBackgroundColor">#1B1A1C</Color>
-    <Color x:Key="SidebarBackgroundColor">#171618</Color>
-    <Color x:Key="SurfaceColor">#242225</Color>
-    <Color x:Key="SurfaceSecondaryColor">#2C292D</Color>
-    <Color x:Key="BorderColor">#403C41</Color>
-    <Color x:Key="TextPrimaryColor">#F5F1F3</Color>
-    <Color x:Key="TextSecondaryColor">#B9B3B7</Color>
-    <Color x:Key="AccentColor">#21AA5E</Color>
-    <Color x:Key="AccentForegroundColor">#FFFFFF</Color>
-    <Color x:Key="AccentSoftColor">#183828</Color>
-    <Color x:Key="SuccessColor">#4CCB72</Color>
-    <Color x:Key="WarningColor">#E0A03A</Color>
-    <Color x:Key="DangerColor">#E46D67</Color>
-    <Color x:Key="DisabledSurfaceColor">#3A373B</Color>
-    <Color x:Key="DisabledTextColor">#8F888F</Color>
-    <Color x:Key="TextTertiaryColor">#8F888F</Color>
-    <Color x:Key="SidebarBorderColor">#38353A</Color>
-    <Color x:Key="SidebarTextColor">#D7D1D5</Color>
-    <Color x:Key="SidebarHoverColor">#2D2B2E</Color>
-    <Color x:Key="SidebarActiveColor">#1A3A29</Color>
-    <Color x:Key="SidebarSubtleColor">#12FFFFFF</Color>
-    <Color x:Key="ModalOverlayColor">#99000000</Color>
-    <Color x:Key="LoadingOverlayColor">#CC1B1A1C</Color>
-    <Color x:Key="OverlaySurfaceColor">#E6222023</Color>
-    <Color x:Key="OverlaySurfaceStrongColor">#F2272528</Color>
-    <Color x:Key="AccentBorderSoftColor">#5921AA5E</Color>
-    <Color x:Key="AccentBorderColor">#6621AA5E</Color>
-    <Color x:Key="ShadowColor">#000000</Color>
-    <Color x:Key="StrongSurfaceColor">#171618</Color>
-    <Color x:Key="BorderStrongColor">#565057</Color>
-    <Color x:Key="ControlMutedColor">#6C656D</Color>
-    <Color x:Key="TextSecondaryStrongColor">#C6BFC4</Color>
-    <Color x:Key="AccentHoverColor">#29B968</Color>
-    <Color x:Key="AccentPressedColor">#188349</Color>
-    <Color x:Key="AccentSoftPressedColor">#214A33</Color>
-    <Color x:Key="DangerHoverColor">#F07B74</Color>
-    <Color x:Key="DangerSoftColor">#45252C</Color>
-    <Color x:Key="DangerBorderColor">#74404B</Color>
-    <Color x:Key="InfoColor">#7DB7F0</Color>
-    <Color x:Key="InfoSoftColor">#1D3043</Color>
-    <Color x:Key="InfoBorderColor">#31567A</Color>
-    <Color x:Key="SuccessSoftColor">#193A25</Color>
-    <Color x:Key="SuccessBorderColor">#356A45</Color>
-    <Color x:Key="ShadowEffectColor">#000000</Color>
-    <Color x:Key="HoverOverlayColor">#18FFFFFF</Color>
-    <Color x:Key="WindowChromeHoverColor">#385F5960</Color>
-    <Color x:Key="WindowChromePressedColor">#52FFFFFF</Color>
-    <Color x:Key="DialogOverlayColor">#88000000</Color>
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="DesignTokens.xaml"/>
+  </ResourceDictionary.MergedDictionaries>
 
-    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="{StaticResource WindowBackgroundColor}"/>
-    <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="{StaticResource SidebarBackgroundColor}"/>
-    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}"/>
-    <SolidColorBrush x:Key="SurfaceSecondaryBrush" Color="{StaticResource SurfaceSecondaryColor}"/>
-    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
-    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}"/>
-    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
-    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
-    <SolidColorBrush x:Key="AccentForegroundBrush" Color="{StaticResource AccentForegroundColor}"/>
-    <SolidColorBrush x:Key="AccentSoftBrush" Color="{StaticResource AccentSoftColor}"/>
-    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
-    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
-    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
-    <SolidColorBrush x:Key="DisabledSurfaceBrush" Color="{StaticResource DisabledSurfaceColor}"/>
-    <SolidColorBrush x:Key="DisabledTextBrush" Color="{StaticResource DisabledTextColor}"/>
-    <SolidColorBrush x:Key="TextTertiaryBrush" Color="{StaticResource TextTertiaryColor}"/>
-    <SolidColorBrush x:Key="SidebarBorderBrush" Color="{StaticResource SidebarBorderColor}"/>
-    <SolidColorBrush x:Key="SidebarTextBrush" Color="{StaticResource SidebarTextColor}"/>
-    <SolidColorBrush x:Key="SidebarHoverBrush" Color="{StaticResource SidebarHoverColor}"/>
-    <SolidColorBrush x:Key="SidebarActiveBrush" Color="{StaticResource SidebarActiveColor}"/>
-    <SolidColorBrush x:Key="SidebarSubtleBrush" Color="{StaticResource SidebarSubtleColor}"/>
-    <SolidColorBrush x:Key="ModalOverlayBrush" Color="{StaticResource ModalOverlayColor}"/>
-    <SolidColorBrush x:Key="LoadingOverlayBrush" Color="{StaticResource LoadingOverlayColor}"/>
-    <SolidColorBrush x:Key="OverlaySurfaceBrush" Color="{StaticResource OverlaySurfaceColor}"/>
-    <SolidColorBrush x:Key="OverlaySurfaceStrongBrush" Color="{StaticResource OverlaySurfaceStrongColor}"/>
-    <SolidColorBrush x:Key="AccentBorderSoftBrush" Color="{StaticResource AccentBorderSoftColor}"/>
-    <SolidColorBrush x:Key="AccentBorderBrush" Color="{StaticResource AccentBorderColor}"/>
-    <SolidColorBrush x:Key="StrongSurfaceBrush" Color="{StaticResource StrongSurfaceColor}"/>
-    <SolidColorBrush x:Key="BorderStrongBrush" Color="{StaticResource BorderStrongColor}"/>
-    <SolidColorBrush x:Key="ControlMutedBrush" Color="{StaticResource ControlMutedColor}"/>
-    <SolidColorBrush x:Key="TextSecondaryStrongBrush" Color="{StaticResource TextSecondaryStrongColor}"/>
-    <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}"/>
-    <SolidColorBrush x:Key="AccentPressedBrush" Color="{StaticResource AccentPressedColor}"/>
-    <SolidColorBrush x:Key="AccentSoftPressedBrush" Color="{StaticResource AccentSoftPressedColor}"/>
-    <SolidColorBrush x:Key="DangerHoverBrush" Color="{StaticResource DangerHoverColor}"/>
-    <SolidColorBrush x:Key="DangerSoftBrush" Color="{StaticResource DangerSoftColor}"/>
-    <SolidColorBrush x:Key="DangerBorderBrush" Color="{StaticResource DangerBorderColor}"/>
-    <SolidColorBrush x:Key="InfoBrush" Color="{StaticResource InfoColor}"/>
-    <SolidColorBrush x:Key="InfoSoftBrush" Color="{StaticResource InfoSoftColor}"/>
-    <SolidColorBrush x:Key="InfoBorderBrush" Color="{StaticResource InfoBorderColor}"/>
-    <SolidColorBrush x:Key="SuccessSoftBrush" Color="{StaticResource SuccessSoftColor}"/>
-    <SolidColorBrush x:Key="SuccessBorderBrush" Color="{StaticResource SuccessBorderColor}"/>
-    <SolidColorBrush x:Key="ShadowEffectBrush" Color="{StaticResource ShadowEffectColor}"/>
-    <SolidColorBrush x:Key="HoverOverlayBrush" Color="{StaticResource HoverOverlayColor}"/>
-    <SolidColorBrush x:Key="WindowChromeHoverBrush" Color="{StaticResource WindowChromeHoverColor}"/>
-    <SolidColorBrush x:Key="WindowChromePressedBrush" Color="{StaticResource WindowChromePressedColor}"/>
-    <SolidColorBrush x:Key="DialogOverlayBrush" Color="{StaticResource DialogOverlayColor}"/>
+  <!-- ========================================================================
+       Màu Dark theo template ui_template/design-dark.md (áp dụng cho semantic brush)
+       ======================================================================== -->
+  <Color x:Key="WindowBackgroundColor">#0D1311</Color>
+  <Color x:Key="SidebarBackgroundColor">#131B18</Color>
+  <Color x:Key="SurfaceColor">#131B18</Color>
+  <Color x:Key="SurfaceSecondaryColor">#1A2420</Color>
+  <Color x:Key="BorderColor">#2B3832</Color>
+  <Color x:Key="TextPrimaryColor">#E8F1EC</Color>
+  <Color x:Key="TextSecondaryColor">#C9D8D1</Color>
+  <Color x:Key="AccentColor">#34D399</Color>
+  <Color x:Key="AccentForegroundColor">#04251A</Color>
+  <Color x:Key="AccentSoftColor">#14352A</Color>
+  <Color x:Key="SuccessColor">#8BE0B8</Color>
+  <Color x:Key="WarningColor">#F5C26B</Color>
+  <Color x:Key="DangerColor">#FF8F85</Color>
+  <Color x:Key="DisabledSurfaceColor">#1A2420</Color>
+  <Color x:Key="DisabledTextColor">#9DB3A9</Color>
+  <Color x:Key="TextTertiaryColor">#9DB3A9</Color>
+  <Color x:Key="SidebarBorderColor">#2B3832</Color>
+  <Color x:Key="SidebarBgColor">#0A0F0D</Color>
+  <Color x:Key="SidebarTextColor">#E8F1EC</Color>
+  <Color x:Key="SidebarHoverColor">#161B19</Color>
+  <Color x:Key="SidebarActiveColor">#131B18</Color>
+  <Color x:Key="SidebarSubtleColor">#14FFFFFF</Color>
+  <Color x:Key="ModalOverlayColor">#88000000</Color>
+  <Color x:Key="LoadingOverlayColor">#CC0D1311</Color>
+  <Color x:Key="OverlaySurfaceColor">#E60D1311</Color>
+  <Color x:Key="OverlaySurfaceStrongColor">#F2131B18</Color>
+  <Color x:Key="AccentBorderSoftColor">#5934D399</Color>
+  <Color x:Key="AccentBorderColor">#6634D399</Color>
+  <Color x:Key="ShadowColor">#000000</Color>
+  <Color x:Key="StrongSurfaceColor">#131B18</Color>
+  <Color x:Key="BorderStrongColor">#1F2A25</Color>
+  <Color x:Key="ControlMutedColor">#3F504A</Color>
+  <Color x:Key="TextSecondaryStrongColor">#C9D8D1</Color>
+  <Color x:Key="AccentHoverColor">#2BBF88</Color>
+  <Color x:Key="AccentPressedColor">#22A877</Color>
+  <Color x:Key="AccentSoftPressedColor">#0F2A22</Color>
+  <Color x:Key="DangerHoverColor">#FFA79F</Color>
+  <Color x:Key="DangerSoftColor">#4A1511</Color>
+  <Color x:Key="DangerBorderColor">#FFB4AB</Color>
+  <Color x:Key="BadSoftColor">#4A1511</Color>
+  <Color x:Key="BadBorderColor">#FFB4AB</Color>
+  <Color x:Key="InfoColor">#9CC4F5</Color>
+  <Color x:Key="InfoSoftColor">#172A42</Color>
+  <Color x:Key="InfoBorderColor">#1A4B82</Color>
+  <Color x:Key="SuccessSoftColor">#14301F</Color>
+  <Color x:Key="SuccessBorderColor">#8BE0B8</Color>
+  <Color x:Key="WarningSoftColor">#38290E</Color>
+  <Color x:Key="WarningBorderColor">#8A6A24</Color>
+  <Color x:Key="AccentTextColor">#6EE7B7</Color>
+  <Color x:Key="HoverColor">#212D28</Color>
+  <Color x:Key="DividerColor">#1F2A25</Color>
+  <Color x:Key="InputBorderColor">#7F958B</Color>
+  <Color x:Key="BarBgColor">#E8F1EC</Color>
+  <Color x:Key="BarAccentColor">#0C8466</Color>
+  <Color x:Key="OnBarAccentColor">#FFFFFF</Color>
+  <Color x:Key="ShadowEffectColor">#000000</Color>
+  <Color x:Key="HoverOverlayColor">#18FFFFFF</Color>
+  <Color x:Key="WindowChromeHoverColor">#38FFFFFF</Color>
+  <Color x:Key="WindowChromePressedColor">#52FFFFFF</Color>
+  <Color x:Key="DialogOverlayColor">#88000000</Color>
+
+  <SolidColorBrush x:Key="WindowBackgroundBrush" Color="{StaticResource WindowBackgroundColor}"/>
+  <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="{StaticResource SidebarBgColor}"/>
+  <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}"/>
+  <SolidColorBrush x:Key="SurfaceSecondaryBrush" Color="{StaticResource SurfaceSecondaryColor}"/>
+  <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+  <SolidColorBrush x:Key="ControlBorderBrush" Color="{StaticResource ControlMutedColor}"/>
+  <SolidColorBrush x:Key="InputBorderBrush" Color="{StaticResource InputBorderColor}"/>
+  <SolidColorBrush x:Key="HoverBrush" Color="{StaticResource HoverColor}"/>
+  <SolidColorBrush x:Key="DividerBrush" Color="{StaticResource DividerColor}"/>
+  <SolidColorBrush x:Key="AccentTextBrush" Color="{StaticResource AccentTextColor}"/>
+  <SolidColorBrush x:Key="BarBgBrush" Color="{StaticResource BarBgColor}"/>
+  <SolidColorBrush x:Key="BarAccentBrush" Color="{StaticResource BarAccentColor}"/>
+  <SolidColorBrush x:Key="OnBarAccentBrush" Color="{StaticResource OnBarAccentColor}"/>
+  <SolidColorBrush x:Key="WarningBorderBrush" Color="{StaticResource WarningBorderColor}"/>
+  <SolidColorBrush x:Key="BadBorderBrush" Color="{StaticResource BadBorderColor}"/>
+  <SolidColorBrush x:Key="StrongBorderBrush" Color="{StaticResource BorderStrongColor}"/>
+  <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}"/>
+  <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+  <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+  <SolidColorBrush x:Key="AccentForegroundBrush" Color="{StaticResource AccentForegroundColor}"/>
+  <SolidColorBrush x:Key="AccentSoftBrush" Color="{StaticResource AccentSoftColor}"/>
+  <SolidColorBrush x:Key="OnAccentBrush" Color="{StaticResource AccentForegroundColor}"/>
+  <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
+  <SolidColorBrush x:Key="SuccessSoftBrush" Color="{StaticResource SuccessSoftColor}"/>
+  <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+  <SolidColorBrush x:Key="WarningSoftBrush" Color="{StaticResource WarningSoftColor}"/>
+  <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
+  <SolidColorBrush x:Key="DangerOnBrush" Color="{StaticResource AccentForegroundColor}"/>
+  <SolidColorBrush x:Key="BadSoftBrush" Color="{StaticResource BadSoftColor}"/>
+  <SolidColorBrush x:Key="InfoBrush" Color="{StaticResource InfoColor}"/>
+  <SolidColorBrush x:Key="InfoSoftBrush" Color="{StaticResource InfoSoftColor}"/>
+  <SolidColorBrush x:Key="DisabledSurfaceBrush" Color="{StaticResource DisabledSurfaceColor}"/>
+  <SolidColorBrush x:Key="DisabledTextBrush" Color="{StaticResource DisabledTextColor}"/>
+  <SolidColorBrush x:Key="TextTertiaryBrush" Color="{StaticResource TextTertiaryColor}"/>
+  <SolidColorBrush x:Key="SidebarBorderBrush" Color="{StaticResource SidebarBorderColor}"/>
+  <SolidColorBrush x:Key="SidebarTextBrush" Color="{StaticResource SidebarTextColor}"/>
+  <SolidColorBrush x:Key="SidebarHoverBrush" Color="{StaticResource SidebarHoverColor}"/>
+  <SolidColorBrush x:Key="SidebarActiveBrush" Color="{StaticResource SidebarActiveColor}"/>
+  <SolidColorBrush x:Key="SidebarSubtleBrush" Color="{StaticResource SidebarSubtleColor}"/>
+  <SolidColorBrush x:Key="ModalOverlayBrush" Color="{StaticResource ModalOverlayColor}"/>
+  <SolidColorBrush x:Key="LoadingOverlayBrush" Color="{StaticResource LoadingOverlayColor}"/>
+  <SolidColorBrush x:Key="OverlaySurfaceBrush" Color="{StaticResource OverlaySurfaceColor}"/>
+  <SolidColorBrush x:Key="OverlaySurfaceStrongBrush" Color="{StaticResource OverlaySurfaceStrongColor}"/>
+  <SolidColorBrush x:Key="AccentBorderSoftBrush" Color="{StaticResource AccentBorderSoftColor}"/>
+  <SolidColorBrush x:Key="AccentBorderBrush" Color="{StaticResource AccentBorderColor}"/>
+  <SolidColorBrush x:Key="StrongSurfaceBrush" Color="{StaticResource StrongSurfaceColor}"/>
+  <SolidColorBrush x:Key="BorderStrongBrush" Color="{StaticResource BorderStrongColor}"/>
+  <SolidColorBrush x:Key="ControlMutedBrush" Color="{StaticResource ControlMutedColor}"/>
+  <SolidColorBrush x:Key="TextSecondaryStrongBrush" Color="{StaticResource TextSecondaryStrongColor}"/>
+  <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}"/>
+  <SolidColorBrush x:Key="AccentPressedBrush" Color="{StaticResource AccentPressedColor}"/>
+  <SolidColorBrush x:Key="AccentSoftPressedBrush" Color="{StaticResource AccentSoftPressedColor}"/>
+  <SolidColorBrush x:Key="DangerHoverBrush" Color="{StaticResource DangerHoverColor}"/>
+  <SolidColorBrush x:Key="DangerSoftBrush" Color="{StaticResource DangerSoftColor}"/>
+  <SolidColorBrush x:Key="DangerBorderBrush" Color="{StaticResource DangerBorderColor}"/>
+  <SolidColorBrush x:Key="InfoBorderBrush" Color="{StaticResource InfoBorderColor}"/>
+  <SolidColorBrush x:Key="SuccessBorderBrush" Color="{StaticResource SuccessBorderColor}"/>
+  <SolidColorBrush x:Key="ShadowEffectBrush" Color="{StaticResource ShadowEffectColor}"/>
+  <SolidColorBrush x:Key="HoverOverlayBrush" Color="{StaticResource HoverOverlayColor}"/>
+  <SolidColorBrush x:Key="WindowChromeHoverBrush" Color="{StaticResource WindowChromeHoverColor}"/>
+  <SolidColorBrush x:Key="WindowChromePressedBrush" Color="{StaticResource WindowChromePressedColor}"/>
+  <SolidColorBrush x:Key="DialogOverlayBrush" Color="{StaticResource DialogOverlayColor}"/>
+
+  <!-- ========================================================================
+       ZidimiButton — ControlTemplate theo template (cao 38, radius 8)
+       ======================================================================== -->
+  <Style x:Key="ZidimiButton.Primary" TargetType="{x:Type sdkButton:ZidimiButton}">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="FontFamily" Value="{StaticResource TemplateFontFamilyFallback}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Padding" Value="16,0" />
+    <Setter Property="Height" Value="{StaticResource buttonHeight}" />
+    <Setter Property="MinWidth" Value="{StaticResource buttonMinWidth}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type sdkButton:ZidimiButton}">
+          <Border x:Name="Border"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{StaticResource controlRadius}"
+                  SnapsToDevicePixels="True">
+            <ContentPresenter x:Name="Presenter"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                              Margin="{TemplateBinding Padding}"
+                              RecognizesAccessKey="True" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Border" Property="Background" Value="{DynamicResource AccentHoverBrush}" />
+              <Setter TargetName="Border" Property="BorderBrush" Value="{DynamicResource AccentHoverBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="Border" Property="Background" Value="{DynamicResource AccentPressedBrush}" />
+              <Setter TargetName="Border" Property="BorderBrush" Value="{DynamicResource AccentPressedBrush}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="ZidimiButton.Secondary" TargetType="{x:Type sdkButton:ZidimiButton}">
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ControlBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="FontFamily" Value="{StaticResource TemplateFontFamilyFallback}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Padding" Value="16,0" />
+    <Setter Property="Height" Value="{StaticResource buttonHeight}" />
+    <Setter Property="MinWidth" Value="{StaticResource buttonMinWidth}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type sdkButton:ZidimiButton}">
+          <Border x:Name="Border"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{StaticResource controlRadius}"
+                  SnapsToDevicePixels="True">
+            <ContentPresenter x:Name="Presenter"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                              Margin="{TemplateBinding Padding}"
+                              RecognizesAccessKey="True" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Border" Property="Background" Value="{DynamicResource HoverBrush}" />
+              <Setter TargetName="Border" Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="Border" Property="Background" Value="{DynamicResource SurfaceSecondaryBrush}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="ZidimiButton.Danger" TargetType="{x:Type sdkButton:ZidimiButton}" BasedOn="{StaticResource ZidimiButton.Primary}">
+    <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DangerOnBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type sdkButton:ZidimiButton}">
+          <Border x:Name="Border"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{StaticResource controlRadius}"
+                  SnapsToDevicePixels="True">
+            <ContentPresenter x:Name="Presenter"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                              Margin="{TemplateBinding Padding}"
+                              RecognizesAccessKey="True" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Border" Property="Background" Value="{DynamicResource DangerHoverBrush}" />
+              <Setter TargetName="Border" Property="BorderBrush" Value="{DynamicResource DangerHoverBrush}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ========================================================================
+       ZidimiBadge — radius 6, chữ 12px đậm, màu theo severity
+       ======================================================================== -->
+  <Style x:Key="ZidimiBadge" TargetType="{x:Type sdkBadge:ZidimiBadge}">
+    <Setter Property="FontFamily" Value="{StaticResource TemplateFontFamilyFallback}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Padding" Value="6,2" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="Background" Value="{DynamicResource SurfaceSecondaryBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type sdkBadge:ZidimiBadge}">
+          <Border x:Name="Border"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{StaticResource badgeRadius}"
+                  Padding="{TemplateBinding Padding}"
+                  SnapsToDevicePixels="True">
+            <ContentPresenter x:Name="Presenter"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              RecognizesAccessKey="True" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="ZidimiBadge.Primary" TargetType="{x:Type sdkBadge:ZidimiBadge}" BasedOn="{StaticResource ZidimiBadge}">
+    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+  </Style>
+
+  <Style x:Key="ZidimiBadge.Accent" TargetType="{x:Type sdkBadge:ZidimiBadge}" BasedOn="{StaticResource ZidimiBadge.Primary}" />
+
+  <Style x:Key="ZidimiBadge.Success" TargetType="{x:Type sdkBadge:ZidimiBadge}" BasedOn="{StaticResource ZidimiBadge}">
+    <Setter Property="Background" Value="{DynamicResource SuccessSoftBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+  </Style>
+
+  <Style x:Key="ZidimiBadge.Info" TargetType="{x:Type sdkBadge:ZidimiBadge}" BasedOn="{StaticResource ZidimiBadge}">
+    <Setter Property="Background" Value="{DynamicResource InfoSoftBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource InfoBrush}" />
+  </Style>
+
+  <Style x:Key="ZidimiBadge.Warning" TargetType="{x:Type sdkBadge:ZidimiBadge}" BasedOn="{StaticResource ZidimiBadge}">
+    <Setter Property="Background" Value="{DynamicResource WarningSoftBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+  </Style>
+
+  <Style x:Key="ZidimiBadge.Danger" TargetType="{x:Type sdkBadge:ZidimiBadge}" BasedOn="{StaticResource ZidimiBadge}">
+    <Setter Property="Background" Value="{DynamicResource BadSoftBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+  </Style>
+
+  <Style x:Key="ZidimiBadge.Neutral" TargetType="{x:Type sdkBadge:ZidimiBadge}" BasedOn="{StaticResource ZidimiBadge}">
+    <Setter Property="Background" Value="{DynamicResource SurfaceSecondaryBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+
+  <Color x:Key="SwitchOffColor">#6F847A</Color>
+  <SolidColorBrush x:Key="SwitchOffBrush" Color="{StaticResource SwitchOffColor}" />
+
+  <!-- ========================================================================
+       ZidimiToggleSwitch — track 40×22, núm 16, lề 3, Accent khi bật
+       ======================================================================== -->
+  <Style TargetType="{x:Type sdkToggle:ZidimiToggleSwitch}">
+    <Setter Property="Width" Value="{StaticResource toggleWidth}" />
+    <Setter Property="Height" Value="{StaticResource toggleHeight}" />
+    <Setter Property="Background" Value="{DynamicResource SwitchOffBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type sdkToggle:ZidimiToggleSwitch}">
+          <Grid x:Name="Root" Background="Transparent">
+            <Border x:Name="Track"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="{StaticResource switchRadius}"
+                    Width="{StaticResource toggleWidth}"
+                    Height="{StaticResource toggleHeight}" />
+            <Ellipse x:Name="Thumb"
+                     Width="{StaticResource switchThumbSize}"
+                     Height="{StaticResource switchThumbSize}"
+                     Fill="{DynamicResource AccentForegroundBrush}"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Center"
+                     Margin="3,0,0,0"
+                     RenderTransformOrigin="0.5,0.5">
+              <Ellipse.RenderTransform>
+                <TranslateTransform X="0" />
+              </Ellipse.RenderTransform>
+            </Ellipse>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Track" Property="Background" Value="{DynamicResource AccentBrush}" />
+              <Setter TargetName="Thumb" Property="RenderTransform">
+                <Setter.Value>
+                  <TranslateTransform X="21" />
+                </Setter.Value>
+              </Setter>
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Track" Property="Opacity" Value="0.9" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ListBoxItem dùng cho các danh sách trong thẻ (template .li) -->
+  <Style x:Key="Template.ListItem" TargetType="ListBoxItem">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+          <Border x:Name="Bd" Background="{TemplateBinding Background}">
+            <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource HoverBrush}"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ========================================================================
+       Template.Button cho Button built-in (các View chưa migrate sang ZidimiButton)
+       ======================================================================== -->
+  <Style x:Key="Template.Button.Primary" TargetType="Button">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="FontFamily" Value="{StaticResource TemplateFontFamilyFallback}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Padding" Value="16,0" />
+    <Setter Property="Height" Value="{StaticResource buttonHeight}" />
+    <Setter Property="MinWidth" Value="{StaticResource buttonMinWidth}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="Border"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{StaticResource controlRadius}"
+                  SnapsToDevicePixels="True">
+            <ContentPresenter x:Name="Presenter"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                              Margin="{TemplateBinding Padding}"
+                              RecognizesAccessKey="True" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Border" Property="Background" Value="{DynamicResource AccentHoverBrush}" />
+              <Setter TargetName="Border" Property="BorderBrush" Value="{DynamicResource AccentHoverBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="Border" Property="Background" Value="{DynamicResource AccentPressedBrush}" />
+              <Setter TargetName="Border" Property="BorderBrush" Value="{DynamicResource AccentPressedBrush}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="Template.Button.Secondary" TargetType="Button">
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ControlBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="FontFamily" Value="{StaticResource TemplateFontFamilyFallback}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Padding" Value="16,0" />
+    <Setter Property="Height" Value="{StaticResource buttonHeight}" />
+    <Setter Property="MinWidth" Value="{StaticResource buttonMinWidth}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="Border"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{StaticResource controlRadius}"
+                  SnapsToDevicePixels="True">
+            <ContentPresenter x:Name="Presenter"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                              Margin="{TemplateBinding Padding}"
+                              RecognizesAccessKey="True" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Border" Property="Background" Value="{DynamicResource HoverBrush}" />
+              <Setter TargetName="Border" Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="Border" Property="Background" Value="{DynamicResource SurfaceSecondaryBrush}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="Template.Button.Danger" TargetType="Button" BasedOn="{StaticResource Template.Button.Primary}">
+    <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DangerOnBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="Border"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{StaticResource controlRadius}"
+                  SnapsToDevicePixels="True">
+            <ContentPresenter x:Name="Presenter"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                              Margin="{TemplateBinding Padding}"
+                              RecognizesAccessKey="True" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Border" Property="Background" Value="{DynamicResource DangerHoverBrush}" />
+              <Setter TargetName="Border" Property="BorderBrush" Value="{DynamicResource DangerHoverBrush}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Template: danh sách trong 1 thẻ, hàng 48 có đường kẻ Divider -->
+  <!-- Chip lọc (cao 32, bo 6, chọn nền AccentSoft + viền Accent + chữ AccentText) -->
+  <Style x:Key="Template.Chip" TargetType="ToggleButton">
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="Padding" Value="14,0"/>
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ControlBorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="FontFamily" Value="{StaticResource TemplateFontFamilyFallback}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToggleButton">
+          <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource HoverBrush}"/>
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+              <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+              <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}"/>
+              <Setter Property="FontWeight" Value="SemiBold"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="Template.ListCard" TargetType="Border">
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource cardRadius}" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+  </Style>
+
+  <Style x:Key="Template.ListRow" TargetType="Border">
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DividerBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="MinHeight" Value="48" />
+    <Setter Property="Padding" Value="10,14" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+  </Style>
+
+  <!-- ========================================================================
+       Template.* cho Border / ToggleButton built-in (các View chưa migrate)
+       ======================================================================== -->
+  <Style x:Key="Template.Card" TargetType="Border">
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource cardRadius}" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+  </Style>
+
+  <Style x:Key="Template.SectionHeader" TargetType="Border">
+    <Setter Property="Background" Value="{DynamicResource SurfaceSecondaryBrush}" />
+    <Setter Property="Height" Value="40" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+  </Style>
+
+  <Style x:Key="Template.DataRow" TargetType="Border">
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource StrongBorderBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="MinHeight" Value="48" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+  </Style>
+
+  <Style x:Key="Template.ToggleSwitch" TargetType="ToggleButton">
+    <Setter Property="Width" Value="{StaticResource toggleWidth}" />
+    <Setter Property="Height" Value="{StaticResource toggleHeight}" />
+    <Setter Property="Background" Value="{DynamicResource SwitchOffBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToggleButton">
+          <Grid x:Name="Root" Background="Transparent">
+            <Border x:Name="Track"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="{StaticResource switchRadius}"
+                    Width="{StaticResource toggleWidth}"
+                    Height="{StaticResource toggleHeight}" />
+            <Ellipse x:Name="Thumb"
+                     Width="{StaticResource switchThumbSize}"
+                     Height="{StaticResource switchThumbSize}"
+                     Fill="{DynamicResource AccentForegroundBrush}"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Center"
+                     Margin="3,0,0,0"
+                     RenderTransformOrigin="0.5,0.5">
+              <Ellipse.RenderTransform>
+                <TranslateTransform X="0" />
+              </Ellipse.RenderTransform>
+            </Ellipse>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Track" Property="Background" Value="{DynamicResource AccentBrush}" />
+              <Setter TargetName="Thumb" Property="RenderTransform">
+                <Setter.Value>
+                  <TranslateTransform X="21" />
+                </Setter.Value>
+              </Setter>
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Track" Property="Opacity" Value="0.9" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
 
 </ResourceDictionary>

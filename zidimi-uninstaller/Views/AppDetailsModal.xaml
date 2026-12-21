@@ -3,104 +3,149 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:controls="clr-namespace:Zidimi.Uninstaller.Controls"
              xmlns:services="clr-namespace:Zidimi.Uninstaller.Infrastructure.Localization"
+             xmlns:controls="clr-namespace:Zidimi.Uninstaller.Controls"
              mc:Ignorable="d"
-             d:DesignHeight="560" d:DesignWidth="720">
-    <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="16"
-            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
-            Padding="22" Width="660" MaxWidth="700"
-            HorizontalAlignment="Center" VerticalAlignment="Center">
-        <Border.Effect>
-            <DropShadowEffect BlurRadius="18" ShadowDepth="4" Opacity="0.18" Color="{DynamicResource ShadowColor}"/>
-        </Border.Effect>
+             d:DesignHeight="560" d:DesignWidth="660">
+    <StackPanel>
+        <TextBlock Text="{Binding [Lng.AppDetails.Title], Source={x:Static services:LanguageManager.Instance}}"
+                   FontSize="18" FontWeight="SemiBold"
+                   Foreground="{DynamicResource TextPrimaryBrush}"
+                   FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                   Margin="0,0,0,16"/>
 
-        <StackPanel>
-            <!-- Header -->
-            <Grid Margin="0,0,0,16">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
+        <!-- Tên + Phiên bản -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                <TextBlock Text="{Binding [Lng.AppDetails.Name], Source={x:Static services:LanguageManager.Instance}}"
+                           FontSize="12.5" Foreground="{DynamicResource TextTertiaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                <TextBlock Text="{Binding SelectedApp.DisplayName}" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                           Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                <TextBlock Text="{Binding [Lng.AppDetails.Version], Source={x:Static services:LanguageManager.Instance}}"
+                           FontSize="12.5" Foreground="{DynamicResource TextTertiaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                <TextBlock Text="{Binding SelectedApp.DisplayVersion}" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                           Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+        </Grid>
 
-                <Border Width="52" Height="52" CornerRadius="13" Background="{DynamicResource SurfaceSecondaryBrush}" VerticalAlignment="Center">
-                    <Image Source="{Binding SelectedApp.IconData, Converter={StaticResource IconDataToImage}}" Width="36" Height="36" Stretch="Uniform"
-                           RenderOptions.BitmapScalingMode="HighQuality"/>
-                </Border>
+        <Border Height="1" Background="{DynamicResource BorderBrush}" Margin="0,14"/>
 
-                <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Text="{Binding SelectedApp.DisplayName}" FontSize="18" FontWeight="Bold"
-                               Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
-                    <WrapPanel Margin="0,6,0,0">
-                        <controls:ZidimiBadge Content="{Binding SelectedApp.KindText}"
-                                         Variant="{Binding SelectedApp.Kind, Converter={StaticResource KindToBadge}}"/>
-                        <controls:ZidimiBadge Content="{Binding SelectedApp.RegistryHive}" Variant="Info" Margin="6,0,0,0"/>
-                        <controls:ZidimiBadge Content="{Binding SelectedApp.ArchitectureText}" Variant="Neutral" Margin="6,0,0,0"/>
-                        <controls:ZidimiBadge Content="{Binding [Lng.Apps.SystemComponentBadge], Source={x:Static services:LanguageManager.Instance}}"
-                                         Variant="Danger" Margin="6,0,0,0"
-                                         Visibility="{Binding SelectedApp.IsSystemComponent, Converter={StaticResource BoolToVis}}"/>
-                        <controls:ZidimiBadge Content="{Binding [Lng.Apps.BrokenBadge], Source={x:Static services:LanguageManager.Instance}}"
-                                         Variant="Danger" Margin="6,0,0,0"
-                                         Visibility="{Binding SelectedApp.IsBroken, Converter={StaticResource BoolToVis}}"/>
-                    </WrapPanel>
-                </StackPanel>
+        <!-- Nhà phát hành + Dung lượng -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                <TextBlock Text="{Binding [Lng.AppDetails.Publisher], Source={x:Static services:LanguageManager.Instance}}"
+                           FontSize="12.5" Foreground="{DynamicResource TextTertiaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                <TextBlock Text="{Binding SelectedApp.Publisher}" FontSize="14"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                           Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                <TextBlock Text="{Binding [Lng.AppDetails.Size], Source={x:Static services:LanguageManager.Instance}}"
+                           FontSize="12.5" Foreground="{DynamicResource TextTertiaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                <TextBlock Text="{Binding SelectedApp.SizeText}" FontSize="14"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                           Margin="0,4,0,0"/>
+            </StackPanel>
+        </Grid>
 
-                <controls:ZidimiIconButton Grid.Column="2" Icon="{StaticResource StrokeIconClose}"
-                                      Command="{Binding CloseDetailsCommand}"
-                                      ToolTip="{Binding [Lng.Apps.CloseTooltip], Source={x:Static services:LanguageManager.Instance}}"/>
-            </Grid>
+        <Border Height="1" Background="{DynamicResource BorderBrush}" Margin="0,14"/>
 
-            <Separator Height="1" Background="{DynamicResource BorderBrush}" Margin="0,0,0,16"/>
+        <!-- Ngày cài đặt + Vị trí cài đặt -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                <TextBlock Text="{Binding [Lng.AppDetails.InstallDate], Source={x:Static services:LanguageManager.Instance}}"
+                           FontSize="12.5" Foreground="{DynamicResource TextTertiaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                <TextBlock Text="{Binding SelectedApp.InstallDateText}" FontSize="14"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                           Margin="0,4,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                <TextBlock Text="{Binding [Lng.AppDetails.InstallLocation], Source={x:Static services:LanguageManager.Instance}}"
+                           FontSize="12.5" Foreground="{DynamicResource TextTertiaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                <TextBlock Text="{Binding SelectedApp.InstallLocation}" FontSize="14"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                           Margin="0,4,0,0" TextTrimming="CharacterEllipsis"
+                           ToolTip="{Binding SelectedApp.InstallLocation}"/>
+            </StackPanel>
+        </Grid>
 
-            <!-- Details Grid -->
-            <Grid Margin="4,0,4,16">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="1.1*"/>
-                    <ColumnDefinition Width="1.4*"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Margin="0,0,16,0">
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.Apps.PublisherLabel], Source={x:Static services:LanguageManager.Instance}}" Value="{Binding SelectedApp.Publisher}"/>
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.Apps.VersionLabel], Source={x:Static services:LanguageManager.Instance}}" Value="{Binding SelectedApp.DisplayVersion}"/>
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.Apps.SizeLabel], Source={x:Static services:LanguageManager.Instance}}" Value="{Binding SelectedApp.SizeText}"/>
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.Apps.InstallDateLabel], Source={x:Static services:LanguageManager.Instance}}" Value="{Binding SelectedApp.InstallDateText}"/>
-                </StackPanel>
-                <StackPanel Grid.Column="1">
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.Apps.InstallLocationLabel], Source={x:Static services:LanguageManager.Instance}}" Value="{Binding SelectedApp.InstallLocation}"/>
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.Apps.InstallSourceLabel], Source={x:Static services:LanguageManager.Instance}}" Value="{Binding SelectedApp.InstallSource}"/>
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.Apps.WebsiteLabel], Source={x:Static services:LanguageManager.Instance}}" Value="{Binding SelectedApp.AboutUrl}"/>
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.Apps.RegistryKeyLabel], Source={x:Static services:LanguageManager.Instance}}" Value="{Binding SelectedApp.RegistryKeyName}"/>
-                </StackPanel>
-            </Grid>
+        <Border Height="1" Background="{DynamicResource BorderBrush}" Margin="0,14"/>
 
-            <Separator Height="1" Background="{DynamicResource BorderBrush}" Margin="0,0,0,16"/>
+        <!-- Website + Khóa Registry -->
+        <Grid Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                <TextBlock Text="{Binding [Lng.AppDetails.Website], Source={x:Static services:LanguageManager.Instance}}"
+                           FontSize="12.5" Foreground="{DynamicResource TextTertiaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                <TextBlock Text="{Binding SelectedApp.AboutUrl}" FontSize="14"
+                           Foreground="{DynamicResource AccentTextBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                           Margin="0,4,0,0" TextTrimming="CharacterEllipsis"
+                           ToolTip="{Binding SelectedApp.AboutUrl}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                <TextBlock Text="{Binding [Lng.AppDetails.RegistryKey], Source={x:Static services:LanguageManager.Instance}}"
+                           FontSize="12.5" Foreground="{DynamicResource TextTertiaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                <TextBlock Text="{Binding SelectedApp.RegistryPath}" FontSize="10.5"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           FontFamily="Consolas"
+                           Margin="0,4,0,0" TextTrimming="CharacterEllipsis"
+                           ToolTip="{Binding SelectedApp.RegistryPath}"/>
+            </StackPanel>
+        </Grid>
 
-            <!-- Single Unified WrapPanel for all action buttons -->
-            <WrapPanel HorizontalAlignment="Right" Orientation="Horizontal">
-                <controls:ZidimiButton Content="{Binding [Lng.Apps.Uninstall], Source={x:Static services:LanguageManager.Instance}}"
-                                  Variant="Danger" Icon="{StaticResource StrokeIconTrash}"
-                                  Command="{Binding UninstallCommand}" CommandParameter="{Binding SelectedApp}" Margin="0,0,8,8"/>
-                <controls:ZidimiButton Content="{Binding [Lng.Apps.QuietUninstall], Source={x:Static services:LanguageManager.Instance}}"
-                                  Variant="Secondary"
-                                  Command="{Binding QuietUninstallCommand}" CommandParameter="{Binding SelectedApp}" Margin="0,0,8,8"/>
-                <controls:ZidimiButton Content="{Binding [Lng.Apps.DeepClean], Source={x:Static services:LanguageManager.Instance}}"
-                                  Variant="Secondary" Icon="{StaticResource StrokeIconRescan}"
-                                  Command="{Binding DeepCleanSelectedCommand}" Margin="0,0,8,8"/>
-                <controls:ZidimiButton Content="{Binding [Lng.Apps.Modify], Source={x:Static services:LanguageManager.Instance}}"
-                                  Variant="Secondary"
-                                  Command="{Binding ModifyCommand}" Margin="0,0,8,8"/>
-                <controls:ZidimiButton Content="{Binding [Lng.Apps.OpenFolder], Source={x:Static services:LanguageManager.Instance}}"
-                                  Variant="Ghost" Icon="{StaticResource StrokeIconFolder}"
-                                  Command="{Binding OpenLocationCommand}" Margin="0,0,8,8"/>
-                <controls:ZidimiButton Content="{Binding [Lng.Apps.OpenWebsite], Source={x:Static services:LanguageManager.Instance}}"
-                                  Variant="Ghost" Icon="{StaticResource StrokeIconGlobe}"
-                                  Command="{Binding OpenUrlCommand}" Margin="0,0,8,8"/>
-                <controls:ZidimiButton Content="{Binding [Lng.Apps.DeleteRegistry], Source={x:Static services:LanguageManager.Instance}}"
-                                  Variant="Danger" Icon="{StaticResource StrokeIconError}"
-                                  Command="{Binding ForceRemoveCommand}" CommandParameter="{Binding SelectedApp}" Margin="0,0,8,8"/>
-                <controls:ZidimiButton Content="{Binding [Lng.Apps.Close], Source={x:Static services:LanguageManager.Instance}}" Variant="Secondary"
-                                  Command="{Binding CloseDetailsCommand}" Margin="0,0,0,8"/>
-            </WrapPanel>
+        <TextBlock Text="{Binding [Lng.AppDetails.UninstallCommand], Source={x:Static services:LanguageManager.Instance}}"
+                   FontSize="12.5" Foreground="{DynamicResource TextTertiaryBrush}"
+                   FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                   Margin="0,0,0,8"/>
+        <Border Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="6" Padding="12">
+            <TextBlock Text="{Binding SelectedApp.UninstallString}" FontFamily="Consolas" FontSize="12.5"
+                       Foreground="{DynamicResource TextPrimaryBrush}"
+                       TextWrapping="Wrap"/>
+        </Border>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="{Binding [Lng.AppDetails.Close], Source={x:Static services:LanguageManager.Instance}}"
+                    Style="{StaticResource Template.Button.Secondary}"
+                    Command="{Binding CloseDetailsCommand}"
+                    Margin="0,0,12,0"/>
+            <Button Content="{Binding [Lng.AppDetails.Uninstall], Source={x:Static services:LanguageManager.Instance}}"
+                    Style="{StaticResource Template.Button.Danger}"
+                    Command="{Binding UninstallCommand}"
+                    CommandParameter="{Binding SelectedApp}"/>
         </StackPanel>
-    </Border>
+    </StackPanel>
 </UserControl>

@@ -8,5 +8,7 @@
     <conv:NullOrEmptyToVisibilityConverter x:Key="NotNullToVis" ShowWhenEmpty="False"/>
     <conv:UninstallerTypeToBadgeConverter x:Key="KindToBadge"/>
     <conv:ByteArrayToImageSourceConverter x:Key="IconDataToImage"/>
+    <conv:FirstLetterConverter x:Key="FirstLetterConverter"/>
+    <conv:StringEqualsConverter x:Key="StringEquals"/>
 
 </ResourceDictionary>

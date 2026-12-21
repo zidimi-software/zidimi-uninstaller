@@ -12,24 +12,26 @@
                                   HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,14,14">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border x:Name="ToastCard" Background="{DynamicResource SurfaceBrush}" CornerRadius="10"
-                                        BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
-                                        Margin="0,5" Padding="12,9" MinWidth="270" MaxWidth="360" HorizontalAlignment="Right">
+                                <Border x:Name="ToastCard" Background="{DynamicResource SurfaceBrush}" CornerRadius="8"
+                                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                        Margin="0,5" Padding="14,12,16,12" MinWidth="340" MaxWidth="340" HorizontalAlignment="Right">
                                     <Border.Effect>
-                                        <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.10" Color="{DynamicResource ShadowEffectColor}"/>
+                                        <DropShadowEffect BlurRadius="18" ShadowDepth="4" Opacity="0.14" Color="{DynamicResource ShadowEffectColor}"/>
                                     </Border.Effect>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border x:Name="AccentBar" Width="3" CornerRadius="1.5"
-                                                Background="{DynamicResource AccentBrush}" VerticalAlignment="Stretch"/>
-                                        <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
-                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="12.5"
+                                        <Border x:Name="AccentBar" Width="4" CornerRadius="2"
+                                                Background="{DynamicResource AccentBrush}" VerticalAlignment="Stretch" Margin="0,0,0,0"/>
+                                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="13.5"
+                                                       FontFamily="{StaticResource TemplateFontFamilyFallback}"
                                                        Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                            <TextBlock Text="{Binding Message}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"
-                                                       TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                            <TextBlock Text="{Binding Message}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}"
+                                                       FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                                                       TextWrapping="Wrap" Margin="0,3,0,0"/>
                                         </StackPanel>
                                     </Grid>
                                 </Border>

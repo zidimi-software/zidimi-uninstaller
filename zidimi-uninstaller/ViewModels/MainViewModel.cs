@@ -125,7 +125,7 @@ public class MainViewModel : ObservableObject, IDisposable
     {
         _applicationsService = applicationsService;
         _settingsStore = settingsStore;
-        AppVersion = Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3) ?? "2.1.0";
+        AppVersion = Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3) ?? "2.2.0";
 
         Dashboard = new DashboardViewModel();
         Applications = new ApplicationsViewModel(applicationsService, historyService, settingsStore);

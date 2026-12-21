@@ -5,7 +5,7 @@ LanguageName=Tiếng Việt
 Dashboard=Tổng quan
 Applications=Ứng dụng đã cài
 StoreApps=Ứng dụng Store
-Packages=Gói WinGet
+Packages=Gói WinGet / Scoop
 Features=Tính năng Windows
 Startup=Khởi động
 Settings=Cài đặt
@@ -17,6 +17,12 @@ Leftovers=Dọn dấu vết
 InstallMonitor=Giám sát cài đặt
 SoftwareHealth=Tình trạng phần mềm
 BrowserExtensions=Tiện ích trình duyệt
+GroupUninstall=GỠ CÀI ĐẶT
+GroupTools=BẢO TRÌ VÀ CÔNG CỤ
+Batch=Gỡ hàng loạt
+Force=Gỡ cưỡng bức
+Hunter=Hunter
+Tools=Công cụ
 [Pages]
 LeftoversSubtitle=Quét và dọn file, Registry, dịch vụ, tác vụ theo lịch, PATH/biến môi trường và quy tắc tường lửa còn sót lại
 LeftoversTitle=Quét dấu vết & Tàn dư
@@ -41,6 +47,14 @@ SoftwareHealthTitle=Tình trạng phần mềm
 SoftwareHealthSubtitle=Tổng hợp tín hiệu bảo trì từ dữ liệu phần mềm đang tải
 BrowserExtensionsTitle=Tiện ích trình duyệt
 BrowserExtensionsSubtitle=Xem profile, quyền và tín hiệu khả năng truy cập của tiện ích
+BatchSubtitle=Gỡ nhiều ứng dụng cùng lúc
+BatchTitle=Gỡ hàng loạt
+ForceSubtitle=Xóa cứng ứng dụng không gỡ được
+ForceTitle=Gỡ cưỡng bức
+HunterSubtitle=Chọn cửa sổ ứng dụng để nhắm mục tiêu
+HunterTitle=Hunter
+ToolsSubtitle=Tiện ích hệ thống và bảo trì
+ToolsTitle=Công cụ
 [Dashboard]
 AppCount=Ứng dụng đã cài
 StoreAppCount=Ứng dụng Store
@@ -52,6 +66,14 @@ RecentInstalled=Cài đặt gần đây
 RecentSubtitle=Những ứng dụng được cài đặt mới nhất
 Scanning=Đang quét hệ thống…
 
+ColName=Tên
+ColPublisher=Nhà phát hành
+ColVersion=Phiên bản
+ColDate=Ngày cài
+ColSize=Dung lượng
+ColKind=Loại
+Empty=Chưa có ứng dụng
+EmptySub=Nhấn Quét lại để tải danh sách ứng dụng.
 [Apps]
 SelectedCountText={0} ứng dụng đã chọn
 SearchPlaceholder=Tìm kiếm ứng dụng…
@@ -94,6 +116,14 @@ Close=Đóng
 CloseTooltip=Đóng
 CloseActionBar=Đóng thanh tác vụ
 
+CollapseAll=Thu gọn tất cả
+DeselectAll=Bỏ chọn tất cả
+Empty=Không tìm thấy ứng dụng
+EmptySub=Nhấn nút quét lại ở góc phải trên để làm mới.
+ExpandAll=Mở rộng tất cả
+Export=Xuất danh sách
+GroupBy=Nhóm theo
+SelectAll=Chọn tất cả
 [Store]
 SearchPlaceholder=Tìm kiếm ứng dụng Store…
 RescanTooltip=Quét lại ứng dụng Store
@@ -107,6 +137,8 @@ NoResultsSubtitle=Thử tìm kiếm với từ khoá khác.
 Scanning=Đang quét ứng dụng Microsoft Store…
 SelectedCountText=Đã chọn {0} ứng dụng Store
 
+Empty=Không có ứng dụng Store
+EmptySub=Tất cả ứng dụng Store đã bị xoá hoặc chưa được cài cho tài khoản này.
 [Packages]
 SearchPlaceholder=Tìm kiếm gói WinGet / Scoop / Chocolatey…
 RescanTooltip=Quét lại danh sách gói
@@ -119,6 +151,8 @@ NoResultsTitle=Không có gói phù hợp
 NoResultsSubtitle=Thử tìm kiếm với từ khoá khác.
 Scanning=Đang quét gói từ WinGet CLI…
 
+Empty=Không tìm thấy gói phần mềm
+EmptySub=Chưa cài gói WinGet/Scoop nào hoặc hệ thống chưa cấu hình WinGet.
 [Features]
 SearchPlaceholder=Tìm kiếm tính năng Windows (Hyper-V, WSL, Sandbox, .NET…)
 RescanTooltip=Quét lại tính năng Windows
@@ -135,6 +169,9 @@ NoResultsTitle=Không có tính năng phù hợp
 NoResultsSubtitle=Thử tìm kiếm với từ khoá khác.
 Scanning=Đang truy vấn tính năng Windows qua DISM…
 
+Apply=Áp dụng
+Empty=Không có tính năng nào
+EmptySub=Không tìm thấy tính năng Windows nào trên hệ thống.
 [Startup]
 ItemName=Tên mục
 CommandLabel=Dòng lệnh khởi động
@@ -156,6 +193,9 @@ NoResultsSubtitle=Thử tìm kiếm với từ khoá khác.
 Scanning=Đang quét danh sách khởi động…
 PublisherLabel=Nhà phát hành
 
+Empty=Không có mục khởi động
+EmptySub=Không tìm thấy mục khởi động nào trong registry.
+Remove=Xóa
 [DeepClean]
 Title=Dọn dẹp sâu tàn dư: {0}
 FoundStats=Tìm thấy {0} mục tàn dư  ·  Dung lượng: {1}
@@ -166,6 +206,9 @@ CleanSelected=Dọn dẹp {0} mục
 CleaningProgress=Đang dọn dẹp các tệp và registry tàn dư…
 ScanningProgress=Đang quét file, Registry và các thành phần tích hợp Windows…
 
+Close=Đóng
+Description=Quét file, Registry và thành phần tích hợp Windows còn sót lại sau khi gỡ cài đặt.
+Scan=Quét tàn dư
 [Settings]
 SectionTitle=Tuỳ chọn
 SectionSubtitle=Hành vi và cấu hình ứng dụng
@@ -204,6 +247,14 @@ DataSubtitle=Quản lý bộ nhớ đệm và nạp lại dữ liệu từ hệ 
 ReloadAllBtn=Nạp lại tất cả dữ liệu
 ClearCacheBtn=Xoá bộ nhớ đệm Icon
 
+Export=Xuất cài đặt
+Import=Nhập cài đặt
+Reset=Khôi phục mặc định
+SectionAppearance=Ngôn ngữ và giao diện
+SectionProtection=Hành vi và bảo vệ
+TabAdvanced=Nâng cao
+TabAppearance=Giao diện
+TabBehavior=Hành vi
 [Dialogs]
 ConfirmUninstallSingleTitle=Gỡ cài đặt ứng dụng
 ConfirmUninstallSingleMsg=Bạn có chắc muốn gỡ cài đặt "{0}"?
@@ -342,6 +393,10 @@ CleanError=Lỗi khi dọn dẹp dấu vết: {0}
 
 
 
+Empty=Chưa có dấu vết
+EmptySub=Quét để tìm dấu vết còn sót lại.
+Remove=Xóa
+RescanTooltip=Quét lại dấu vết
 [Leftover]
 
 TypeFolder=Thư mục
@@ -388,6 +443,9 @@ IssuesBtn=Báo cáo lỗi
 
 
 ; ===== Bổ sung v1.4: hàng đợi / lịch sử / độ tin cậy =====
+Close=Đóng
+Description=Zidimi Uninstaller giúp gỡ cài đặt phần mềm, dọn tàn dư và giữ Windows gọn gàng.
+GitHub=GitHub
 [Sidebar]
 History=Lịch sử
 
@@ -439,6 +497,8 @@ DetailsStillRegistered=Trình gỡ đã thoát nhưng ứng dụng vẫn còn đ
 DetailsNoUninstaller=Không tìm thấy trình gỡ cài đặt có thể sử dụng.
 ForceDetails=Đã đóng {0} tiến trình; xoá {1}/{2} dấu vết độ tin cậy cao; còn {3} dấu vết cần xem xét.
 
+Empty=Chưa có lịch sử
+EmptySub=Các lần gỡ cài đặt sẽ được ghi lại ở đây.
 [Leftover]
 Confidence=Tin cậy {0}%
 
@@ -733,6 +793,9 @@ IssueNoneTitle=Chưa thấy vấn đề bảo trì phần mềm rõ ràng
 IssueNoneDescription=Dữ liệu ứng dụng, package, startup, extension và monitor hiện đang tải chưa cho thấy vấn đề rõ ràng.
 
 
+Empty=Không có phát hiện
+EmptySub=Dữ liệu phần mềm hiện tại không cho thấy vấn đề rõ ràng.
+Issues=Phát hiện
 [RecoveryVaultV2]
 Sidebar_RecoveryVault=Kho phục hồi
 Pages_RecoveryVaultTitle=Kho phục hồi
@@ -821,3 +884,91 @@ RecoveryVault_InstallRollbackTitle=Hoàn tác cài đặt · {0}
 RecoveryVault_ForceRegistrationMissing=Đã hủy Force Uninstall vì uninstall registration của ứng dụng không thể được sao lưu an toàn.
 RecoveryVault_ManifestWriteFailed=Kho phục hồi không thể lưu manifest của giao dịch.
 InstallMonitor_RollbackNeedsVault=Hãy bật Kho phục hồi trong Settings trước khi hoàn tác một phiên cài đặt đã ghi.
+
+[AppDetails]
+Close=Đóng
+InstallDate=Ngày cài đặt
+Name=Tên ứng dụng
+Publisher=Nhà phát hành
+Title=Chi tiết ứng dụng
+Uninstall=Gỡ cài đặt
+UninstallCommand=Lệnh gỡ cài đặt
+Version=Phiên bản
+
+[Extensions]
+Empty=Không có tiện ích trình duyệt
+EmptySub=Chưa tìm thấy tiện ích nào trong các trình duyệt đã cài.
+Remove=Gỡ bỏ
+RescanTooltip=Quét lại tiện ích trình duyệt
+SearchPlaceholder=Tìm tên, ID, trình duyệt, profile
+
+[Monitor]
+Empty=Chưa có bản ghi
+EmptySub=Bắt đầu ghi để theo dõi thay đổi khi cài phần mềm.
+SearchPlaceholder=Tìm chương trình đã ghi log…
+Start=Bắt đầu ghi
+Stop=Dừng
+
+[RecoveryVault]
+Empty=Chưa có bản sao lưu
+EmptySub=Các thao tác dọn dẹp được bảo vệ sẽ xuất hiện ở đây.
+Refresh=Làm mới
+RestoreSelected=Khôi phục mục đã chọn
+SearchPlaceholder=Tìm theo tên hoặc đường dẫn…
+
+[StartupDetails]
+Close=Đóng
+Enabled=Đang bật
+Location=Vị trí Registry / Thư mục
+Name=Tên mục
+Remove=Xóa mục
+Title=Chi tiết mục khởi động
+[Sidebar]
+VersionLabel=Phiên bản
+
+[About]
+VersionLabel=Phiên bản
+
+[Packages]
+UpdatesCountUnit=bản cập nhật
+
+[RecoveryVault]
+ClearRestored=Xoá bản đã khôi phục
+
+[BrowserExtensions]
+Profile=Hồ sơ
+Version=Phiên bản
+
+[Common]
+Shown=hiển thị
+
+[Settings]
+TabCleanup=Dọn dẹp
+TabElevation=Bỏ qua UAC
+TabData=Dữ liệu
+ElevationTabDesc=Chạy quyền Administrator qua Task Scheduler.
+ReloadBtn=Nạp lại
+ReloadAllHint=Nạp lại toàn bộ module.
+ClearCacheAction=Xoá cache
+ClearCacheHint=Xoá cache biểu tượng ứng dụng.
+ExportDialogTitle=Xuất cài đặt
+ImportDialogTitle=Nhập cài đặt
+
+[Toasts]
+SettingsExported=Đã xuất cài đặt.
+SettingsExportFailed=Không thể xuất cài đặt.
+SettingsImported=Đã nhập cài đặt.
+SettingsImportFailed=Không thể nhập cài đặt: tệp không hợp lệ.
+SettingsReset=Đã khôi phục cài đặt mặc định.
+
+[BrowserExtensions]
+Name=Tên
+Browser=Trình duyệt
+
+[AppDetails]
+Size=Dung lượng
+InstallLocation=Vị trí cài đặt
+InstallSource=Nguồn cài đặt
+Website=Website
+RegistryKey=Khóa Registry
+

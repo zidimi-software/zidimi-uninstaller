@@ -3,7 +3,6 @@ using System.Windows;
 using System.Windows.Data;
 using System.Windows.Media.Imaging;
 using System.IO;
-using Zidimi.Uninstaller.Controls;
 using Zidimi.Uninstaller.Models;
 
 namespace Zidimi.Uninstaller.Converters;
@@ -47,7 +46,7 @@ public class InverseBoolConverter : IValueConverter
         => value is not bool b || !b;
 }
 
-
+public enum ZBadgeVariant { Info, Accent, Danger, Success, Neutral }
 
 public class UninstallerTypeToBadgeConverter : IValueConverter
 {
@@ -90,6 +89,28 @@ public class ByteArrayToImageSourceConverter : IValueConverter
         {
             return null;
         }
+    }
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+        => Binding.DoNothing;
+}
+
+public class StringEqualsConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+        => string.Equals(value as string, parameter as string, StringComparison.OrdinalIgnoreCase);
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+        => Binding.DoNothing;
+}
+
+public class FirstLetterConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        var s = value as string;
+        if (string.IsNullOrEmpty(s)) return string.Empty;
+        return s[0].ToString();
     }
 
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)

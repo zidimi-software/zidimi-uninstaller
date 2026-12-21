@@ -1,5 +1,5 @@
 using System.Windows;
-using Zidimi.Uninstaller.Controls;
+using Zidimi.UI.Wpf.Controls.Window;
 using Zidimi.Uninstaller.ViewModels;
 
 namespace Zidimi.Uninstaller;

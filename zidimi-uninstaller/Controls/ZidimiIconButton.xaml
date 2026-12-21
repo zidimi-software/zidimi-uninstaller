@@ -2,9 +2,9 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:controls="clr-namespace:Zidimi.Uninstaller.Controls">
     <Style TargetType="{x:Type controls:ZidimiIconButton}">
-        <Setter Property="Width" Value="32"/>
-        <Setter Property="Height" Value="32"/>
-        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryStrongBrush}"/>
+        <Setter Property="Width" Value="36"/>
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="SnapsToDevicePixels" Value="True"/>
         <Setter Property="UseLayoutRounding" Value="True"/>
@@ -13,10 +13,10 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type controls:ZidimiIconButton}">
                     <Border x:Name="Root"
-                            Background="Transparent"
-                            BorderBrush="Transparent"
+                            Background="{DynamicResource SurfaceBrush}"
+                            BorderBrush="{DynamicResource ControlBorderBrush}"
                             BorderThickness="1"
-                            CornerRadius="7">
+                            CornerRadius="6">
                         <Path Data="{TemplateBinding Icon}"
                               Width="{TemplateBinding GlyphSize}"
                               Height="{TemplateBinding GlyphSize}"
@@ -36,8 +36,8 @@
                                 <Condition Property="IsMouseOver" Value="True"/>
                                 <Condition Property="Variant" Value="Default"/>
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource HoverBrush}"/>
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource InputBorderBrush}"/>
                         </MultiTrigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>

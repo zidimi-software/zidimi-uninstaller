@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Giám sát cài đặt</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+:root{--bg:#F5F8F7;--side:#EBF1EE;--surface:#FFFFFF;--alt:#ECF1EF;--hover:#F1F5F4;--stroke:#DDE5E2;--divider:#E8EEEC;--ctl:#C5D1CD;--input:#6B7F77;--text:#0F1A16;--text2:#33443D;--muted:#4E625A;--p:#0C8466;--p-hover:#0A7458;--p-press:#086349;--on-p:#FFFFFF;--p-text:#0A6E55;--p-soft:#E1F5EE;--danger:#B42318;--on-danger:#FFFFFF;--danger-hover:#9A1D14;--ok-t:#0B5C3F;--ok-s:#DDF3E9;--warn-t:#7A4700;--warn-s:#FFF0D6;--warn-b:#E3B25A;--bad-t:#8A1A12;--bad-s:#FDE8E6;--info-t:#1A4B82;--info-s:#E3EEFB;--bar:#0F1A16;--bar-p:#34D399;--bar-on-p:#04251A;--sw-off:#7B8D85;--scrim:rgba(15,26,22,.45);--sh-pop:0 8px 24px rgba(15,26,22,.14);--sh-dlg:0 16px 48px rgba(15,26,22,.22);--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234E625A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+body{margin:0}*{box-sizing:border-box}
+.app{display:flex;flex-wrap:wrap;min-height:100vh;background:var(--bg);color:var(--text)}
+.side{display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--stroke)}
+.main{min-width:0;display:flex;flex-direction:column}
+h1,h2,p{margin:0}
+.sub{color:var(--muted)}.sm{font-size:12px}.b{font-weight:600}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.chip{cursor:pointer}
+.dg{overflow:hidden}
+.dh,.dr{display:grid;align-items:center;padding:0 12px;column-gap:10px}
+.dh{border-bottom:1px solid var(--stroke)}
+.dr{border-bottom:1px solid var(--divider)}
+.pick{display:grid;align-items:center;width:100%;padding:8px 12px;column-gap:10px;border:0;border-bottom:1px solid var(--divider);border-left:3px solid transparent;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.pick:hover{background:var(--hover)}
+.gr{display:flex;align-items:center;padding:0 12px;background:var(--alt);border-bottom:1px solid var(--stroke)}
+.gt{display:flex;align-items:center;flex:1;gap:8px;border:0;background:transparent;color:var(--text);font:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+.cnt{padding:0 8px;border-radius:10px;background:var(--surface);border:1px solid var(--stroke);font-size:12px;font-weight:600}
+.tag{display:inline-block;white-space:nowrap}
+.ok{background:var(--ok-s);color:var(--ok-t)}.warn{background:var(--warn-s);color:var(--warn-t)}.bad{background:var(--bad-s);color:var(--bad-t)}
+.mono{font:12px Consolas,monospace;overflow-wrap:anywhere;color:var(--muted)}
+.drop{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1.5px dashed var(--ctl);border-radius:10px;background:var(--bg)}
+.drop:hover{border-color:var(--p);background:var(--p-soft)}
+.kv{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--stroke);border-radius:10px;background:var(--bg)}
+.kv span:first-child{font-size:12px;color:var(--muted)}
+.tile{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:10px;border:1px solid var(--stroke);background:var(--surface)}
+.tile b{font-size:20px;line-height:1.2}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sw-off);flex:none}
+.dot.rec{background:var(--danger);box-shadow:0 0 0 4px var(--bad-s)}
+/*DS v2 - unified control language*/
+.app{font:14px/1.5 'Be Vietnam Pro','Segoe UI',sans-serif}
+.side{flex:0 0 216px;max-width:216px}
+.main{flex:999 1 560px;padding:20px 24px;gap:16px}
+h1{font-size:22px;font-weight:700;letter-spacing:-.01em}h2{font-size:16px;font-weight:700}
+.btn{height:36px;padding:0 14px;gap:8px;border-radius:8px;border:1px solid var(--ctl);background:var(--surface);color:var(--text);font:inherit;font-size:13.5px;font-weight:500;white-space:nowrap;transition:background .12s,border-color .12s}
+.btn:hover{background:var(--hover);border-color:var(--input)}
+.btn:active{background:var(--alt)}
+.btn.p{background:var(--p);border-color:var(--p);color:var(--on-p);font-weight:600}
+.btn.p:hover{background:var(--p-hover);border-color:var(--p-hover)}.btn.p:active{background:var(--p-press);border-color:var(--p-press)}
+.btn.d{background:var(--danger);border-color:var(--danger);color:var(--on-danger);font-weight:600}
+.btn.d:hover{background:var(--danger-hover);border-color:var(--danger-hover)}
+.btn.g{background:transparent;border-color:transparent;color:var(--text2)}.btn.g:hover{background:var(--hover);border-color:transparent}
+.btn.sm{height:28px;padding:0 10px;font-size:12.5px;border-radius:6px}
+.btn.ic{width:36px;padding:0}.btn.ic.sm{width:28px}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;pointer-events:none}
+.in{height:36px;padding:0 12px;border:1px solid var(--input);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:13.5px}
+.in::placeholder{color:var(--muted);opacity:.8}
+.in:hover{border-color:var(--text2)}
+.in:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px var(--p-soft)}
+select.in{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:var(--chev);background-repeat:no-repeat;background-position:right 12px center;background-size:14px;cursor:pointer}
+input[type=checkbox],input[type=radio]{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:18px;height:18px;margin:0;border:1.5px solid var(--input);background:var(--surface);cursor:pointer;vertical-align:middle}
+input[type=checkbox]{border-radius:5px}input[type=radio]{border-radius:50%}
+input[type=checkbox]:hover,input[type=radio]:hover{border-color:var(--p)}
+input[type=checkbox]:checked,input[type=radio]:checked{background:var(--p);border-color:var(--p)}
+input[type=checkbox]:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:5px;height:10px;border:solid var(--on-p);border-width:0 2px 2px 0;transform:rotate(45deg)}
+input[type=radio]:checked::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--on-p)}
+.card{background:var(--surface);border:1px solid var(--stroke);border-radius:12px}
+.chip{height:32px;padding:0 14px;border-radius:16px;border:1px solid var(--ctl);background:var(--surface);color:var(--text2);font:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:background .12s}
+.chip:hover{background:var(--hover)}
+.chip[aria-pressed="true"]{background:var(--p-soft);border-color:var(--p);color:var(--p-text);font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--stroke)}
+.tab{height:38px;padding:0 14px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;margin-bottom:-1px}
+.tab:hover{color:var(--text)}
+.tab[aria-pressed="true"]{color:var(--p-text);border-bottom-color:var(--p)}
+.dh{height:36px;background:var(--alt);font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.dr{min-height:44px}
+.pick{min-height:48px}
+.gr{min-height:40px}.gt{min-height:40px}
+.tag{padding:2px 9px;border-radius:6px;font-size:12px;font-weight:600;line-height:1.4}
+.tag.info{background:var(--info-s);color:var(--info-t)}
+.tag.neu{background:var(--alt);color:var(--text2)}
+.tag.acc{background:var(--p-soft);color:var(--p-text)}
+.alert{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:10px;border:1px solid var(--stroke);background:var(--alt);color:var(--text2);font-size:13.5px}
+.alert b{color:var(--text)}
+.alert.info{background:var(--info-s);border-color:var(--info-t);color:var(--info-t)}
+.alert.ok{background:var(--ok-s);border-color:var(--ok-t);color:var(--ok-t)}
+.alert.warn{background:var(--warn-s);border-color:var(--warn-b);color:var(--warn-t)}
+.alert.bad{background:var(--bad-s);border-color:var(--bad-t);color:var(--bad-t)}
+.alert.acc{background:var(--p-soft);border-color:var(--p);color:var(--p-text)}
+.alert.info b,.alert.ok b,.alert.warn b,.alert.bad b,.alert.acc b{color:inherit}
+.toast{display:flex;gap:10px;width:340px;max-width:100%;padding:12px 14px 12px 16px;border-radius:10px;border:1px solid var(--stroke);border-left:4px solid var(--p);background:var(--surface);box-shadow:var(--sh-pop);font-size:13.5px}
+.toast.ok{border-left-color:var(--p)}.toast.warn{border-left-color:var(--warn-b)}.toast.bad{border-left-color:var(--danger)}.toast.info{border-left-color:var(--info-t)}
+.scrim{background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:24px}
+.dlg{width:430px;max-width:100%;padding:22px 24px 20px;border-radius:14px;border:1px solid var(--stroke);background:var(--surface);box-shadow:var(--sh-dlg)}
+.modal{border-radius:14px;border:1px solid var(--stroke);background:var(--surface);box-shadow:var(--sh-dlg);max-width:100%}
+.pop{border:1px solid var(--stroke);border-radius:10px;background:var(--surface);box-shadow:var(--sh-pop);padding:4px}
+.opt{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:6px;font-size:13.5px;color:var(--text);cursor:pointer;border:0;background:transparent;width:100%;text-align:left;font-family:inherit}
+.opt:hover{background:var(--hover)}.opt[aria-selected="true"]{background:var(--p-soft);color:var(--p-text);font-weight:600}
+.ring{width:28px;height:28px;border-radius:50%;border:3px solid var(--alt);border-top-color:var(--p);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pbar{height:6px;border-radius:3px;background:var(--alt);overflow:hidden}.pbar>i{display:block;height:100%;border-radius:3px;background:var(--p)}
+.swx{position:relative;flex:none;width:40px;height:22px;border-radius:11px;border:0;background:var(--sw-off);cursor:pointer;transition:background .15s;padding:0}
+.swx::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;transition:left .15s}
+.swx[aria-checked="true"]{background:var(--p)}.swx[aria-checked="true"]::after{left:21px;background:var(--on-p)}
+.stat{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid var(--stroke);background:var(--surface)}
+.stat .v{font-size:22px;font-weight:700;line-height:1.1}
+.ico{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:10px;background:var(--p-soft);color:var(--p-text)}
+.status{display:flex;align-items:center;justify-content:space-between;gap:12px;height:32px;padding:0 4px;font-size:12px;color:var(--muted)}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:36px 16px;text-align:center;color:var(--muted)}
+.empty b{color:var(--text);font-size:15px}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.cbx{position:relative}
+.cbx>.in{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;cursor:pointer;gap:8px;background-image:var(--chev);background-repeat:no-repeat;background-position:right 12px center;background-size:14px;padding-right:34px}
+.cbx>.in[aria-expanded="true"]{border-color:var(--p);box-shadow:0 0 0 3px var(--p-soft)}
+.dh,.dr{align-items:center}
+/*spacing v2: thoáng hơn, dễ dùng cho người không chuyên IT*/
+.main{padding:24px 28px;gap:20px}
+.row,.tb{gap:12px}
+.btn{height:38px;padding:0 18px;font-size:14px}
+.btn.sm{height:30px;padding:0 12px;font-size:13px}
+.btn.ic{width:38px;padding:0}.btn.ic.sm{width:30px;padding:0}
+.in,select.in{height:38px;font-size:14px}
+.chip{height:34px;padding:0 16px}
+.dh{height:40px}.dr{min-height:48px}
+.alert{padding:14px 16px}
+.toast{padding:14px 16px 14px 18px}
+/*v3: gần Windows Fluent, bớt bo tròn, bớt màu mảng*/
+.app{font-family:'Segoe UI Variable Text','Segoe UI','Be Vietnam Pro',sans-serif}
+.side{background:var(--side)}
+h1{font-size:24px;font-weight:600;letter-spacing:0}
+h2{font-size:16px;font-weight:600}
+.btn{height:36px;padding:0 16px;border-radius:6px;font-size:14px;font-weight:500}
+.btn.p,.btn.d{font-weight:500}
+.btn.sm{height:28px;padding:0 12px;border-radius:5px;font-size:13px}
+.btn.ic{width:36px;padding:0}.btn.ic.sm{width:28px;padding:0}
+.in,select.in{height:36px;border-radius:6px}
+.card,.stat{border-radius:8px}
+.chip{height:32px;border-radius:6px;padding:0 14px}
+.tag{border-radius:4px;font-weight:500}
+.alert,.toast,.pop{border-radius:8px}
+.dlg,.modal{border-radius:12px}
+.opt{border-radius:5px}
+.ico{background:none!important;width:auto!important;height:auto!important;border-radius:0!important}
+.dh{background:var(--surface);border-bottom:1px solid var(--stroke);font-weight:600;letter-spacing:0;font-size:12.5px}
+.stat .v{font-weight:600}
+</style>
+</helmet>
+<div class="app">
+<div class="side"><dc-import name="Sidebar" active="monitor" hint-size="100%,900px"></dc-import></div>
+<main class="main">
+<div class="ph"><div><h1>Giám sát cài đặt</h1><span class="sub">Ghi lại những gì một phần mềm thay đổi trên máy khi cài, để sau này gỡ sạch hơn</span></div>
+<div class="row"><span class="sm sub">Xem thử:</span><button type="button" class="chip" aria-pressed="{{ idleOn }}" onClick="{{ setIdle }}">Sẵn sàng</button><button type="button" class="chip" aria-pressed="{{ recOn }}" onClick="{{ setRec }}">Đang ghi</button></div></div>
+
+<section class="card" style="padding: 24px" aria-label="Ghi lại một lần cài đặt">
+<sc-if value="{{ idleOn }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div><h2>Ghi lại một lần cài đặt</h2><p class="sub" style="margin-top: 4px">Chọn bộ cài của phần mềm bạn sắp cài. Zidimi sẽ ghi lại các thay đổi để sau này gỡ được sạch hơn.</p></div>
+<div class="drop" style="flex-direction: column; justify-content: center; padding: 28px 20px; gap: 14px; text-align: center">
+<span class="sub">Kéo file cài đặt (.exe, .msi) vào đây</span>
+<button type="button" class="btn p">Chọn bộ cài</button>
+</div>
+<div class="sm sub">Đã cài xong rồi? Bấm <b>Ghi thủ công</b> để tự bắt đầu và kết thúc phiên ghi.<button type="button" class="btn sm g" style="margin-left: 8px">Ghi thủ công</button></div>
+</div>
+</sc-if>
+<sc-if value="{{ recOn }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div class="row" style="flex-wrap: nowrap; gap: 12px"><span class="dot rec"></span><div style="flex: 1"><h2>Đang ghi</h2><p class="sub" style="margin-top: 2px">VSCodeSetup-x64-1.96.2.exe</p></div></div>
+<div style="display: flex; gap: 48px"><div><div style="font-size: 26px; font-weight: 700">00:02:41</div><div class="sub sm">Thời gian đã ghi</div></div><div><div style="font-size: 26px; font-weight: 700">1.284</div><div class="sub sm">Thay đổi đã phát hiện</div></div></div>
+<div class="alert warn"><span>Hãy cài xong phần mềm rồi mới bấm <b>Kết thúc ghi</b>. Zidimi sẽ so sánh máy trước và sau để lập danh sách thay đổi.</span></div>
+<div class="row"><button type="button" class="btn p">Kết thúc ghi</button><button type="button" class="btn">Hủy ghi</button></div>
+</div>
+</sc-if>
+</section>
+
+<section class="card dg" aria-label="Các lần đã ghi">
+<div class="row" style="padding: 18px 24px; border-bottom: 1px solid var(--stroke); flex-wrap: nowrap"><div style="flex: 1"><h2>Các lần đã ghi</h2><div class="sub sm" style="margin-top: 2px">Chọn một dòng để xem chi tiết bên dưới</div></div><input type="search" class="in" placeholder="Tìm theo tên phần mềm" aria-label="Tìm" value="{{ query }}" onChange="{{ onSearch }}" style="width: 260px"></div>
+<div class="dh" role="row" style="grid-template-columns: minmax(0, 1.6fr) 110px 110px 150px; padding: 0 24px"><span>Phần mềm</span><span>Ngày ghi</span><span>Thay đổi</span><span>Trạng thái</span></div>
+<sc-for list="{{ logs }}" as="l" hint-placeholder-count="5">
+<button type="button" class="pick" aria-pressed="{{ l.on }}" onClick="{{ l.pick }}" style="grid-template-columns: minmax(0, 1.6fr) 110px 110px 150px; padding: 10px 24px 10px 21px; background: {{ l.bg }}; border-left-color: {{ l.edge }}; min-height: 56px">
+<span><span class="b" style="font-size: 14px; display: block">{{ l.name }}</span><span class="sub sm">{{ l.ver }}</span></span>
+<span style="font-size: 13px">{{ l.date }}</span>
+<span style="font-size: 13px">{{ l.count }}</span>
+<span style="font-size: 13px">{{ l.stat }}</span>
+</button>
+</sc-for>
+<sc-if value="{{ noLogs }}" hint-placeholder-val="{{ false }}"><div class="empty"><b>Không có kết quả</b><span class="sm">Thử tên khác.</span></div></sc-if>
+</section>
+
+<section class="card dg" aria-label="Chi tiết">
+<div style="padding: 20px 24px; border-bottom: 1px solid var(--stroke); display: flex; flex-direction: column; gap: 16px">
+<div><h2>{{ cur.name }}</h2><div class="sub" style="margin-top: 4px">{{ cur.ver }} · Ghi ngày {{ cur.date }}</div><div class="mono" style="margin-top: 4px">{{ cur.dir }}</div></div>
+<div class="row"><button type="button" class="btn p">Hoàn tác cài đặt</button><button type="button" class="btn">Quét phần còn sót</button><button type="button" class="btn d">Xóa bản ghi</button></div>
+<div class="sm sub">Hoàn tác sẽ xóa các mục <b>Thêm mới</b> và trả các mục <b>Đã chỉnh sửa</b> về như cũ. Mục thuộc Windows hoặc dùng chung sẽ không bị đụng tới.</div>
+</div>
+<div class="dh" role="row" style="grid-template-columns: minmax(0, 1fr) 150px 110px; padding: 0 24px"><span>Mục đã thay đổi</span><span>Loại</span><span>Thay đổi</span></div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+<div>
+<div class="gr" style="height: 42px; padding: 0 24px"><button type="button" class="gt" aria-expanded="{{ g.open }}" onClick="{{ g.toggle }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{ g.rot }}"><path d="M9 6l6 6-6 6"></path></svg>{{ g.label }}<span class="cnt">{{ g.count }}</span></button></div>
+<sc-if value="{{ g.open }}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="3">
+<div class="dr" role="row" style="grid-template-columns: minmax(0, 1fr) 150px 110px; padding: 6px 24px"><span class="mono" style="color: var(--text); font-size: 12.5px">{{ r.path }}</span><span class="sub" style="font-size: 13px">{{ r.type }}</span><span style="font-size: 13px">{{ r.state }}</span></div>
+</sc-for>
+</sc-if>
+</div>
+</sc-for>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1050,"height":1500}}'>
+class Component extends DCLogic {
+state = { cur: 0, rec: false, q: '', closed: {} };
+renderVals() {
+const { cur, rec, q, closed } = this.state;
+const D = [
+{ name: 'Visual Studio Code', dir: 'C:\\Users\\Zidimi\\AppData\\Local\\Programs\\Microsoft VS Code', ver: 'Phiên bản 1.96.2 · Microsoft', date: '19/12/2026', count: '412 thay đổi', stat: 'Đang cài đặt' },
+{ name: '7-Zip', dir: 'C:\\Program Files\\7-Zip', ver: 'Phiên bản 24.09 · Igor Pavlov', date: '15/12/2026', count: '38 thay đổi', stat: 'Đang cài đặt' },
+{ name: 'Node.js', dir: 'C:\\Program Files\\nodejs', ver: 'Phiên bản 22.12.0 · OpenJS Foundation', date: '02/12/2026', count: '1.906 thay đổi', stat: 'Đang cài đặt' },
+{ name: 'Chưa xác định phần mềm', dir: '(chưa biết vị trí cài đặt)', ver: 'Bộ cài: setup_free_player.exe', date: '28/11/2026', count: '64 thay đổi', stat: 'Đã gỡ hoặc không tìm thấy' },
+{ name: 'Notepad++', dir: 'C:\\Program Files\\Notepad++', ver: 'Phiên bản 8.7.3 · Notepad++ Team', date: '20/11/2026', count: '220 thay đổi', stat: 'Đang cài đặt' }
+];
+const ql = q.trim().toLowerCase();
+const shown = D.map((d, i) => ({ d, i })).filter(x => !ql || x.d.name.toLowerCase().includes(ql));
+const logs = shown.map(({ d, i }) => ({ ...d, on: i === cur, bg: i === cur ? 'var(--p-soft)' : 'transparent', edge: i === cur ? 'var(--p)' : 'transparent', pick: () => this.setState({ cur: i, closed: {} }) }));
+const c = D[cur];
+const dn = c.name;
+const A = [
+{ g: 'Tệp và thư mục', type: 'Thư mục', path: c.dir, state: 'Thêm mới' },
+{ g: 'Tệp và thư mục', type: 'Tệp', path: c.dir + '\\' + dn + '.exe', state: 'Thêm mới' },
+{ g: 'Tệp và thư mục', type: 'Thư mục', path: '%AppData%\\' + dn, state: 'Thêm mới' },
+{ g: 'Cài đặt hệ thống (Registry)', type: 'Mục gỡ cài đặt', path: 'HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\' + dn, state: 'Thêm mới' },
+{ g: 'Cài đặt hệ thống (Registry)', type: 'Tự chạy cùng Windows', path: 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run', state: 'Đã chỉnh sửa' },
+{ g: 'Dịch vụ và tác vụ nền', type: 'Dịch vụ', path: dn + 'UpdateSvc', state: 'Thêm mới' },
+{ g: 'Dịch vụ và tác vụ nền', type: 'Tác vụ lịch', path: '\\' + dn + '\\Update check', state: 'Thêm mới' },
+{ g: 'Môi trường và tường lửa', type: 'Biến PATH', path: c.dir + '\\bin', state: 'Đã chỉnh sửa' },
+{ g: 'Môi trường và tường lửa', type: 'Tường lửa', path: dn + ' inbound', state: 'Thêm mới' }
+];
+const names = ['Tệp và thư mục', 'Cài đặt hệ thống (Registry)', 'Dịch vụ và tác vụ nền', 'Môi trường và tường lửa'];
+const groups = names.map(n => {
+const rows = A.filter(a => a.g === n);
+const key = cur + n;
+const open = !closed[key];
+return { label: n, count: String(rows.length), open, rot: open ? 'rotate(90deg)' : 'rotate(0deg)', rows, toggle: () => this.setState({ closed: { ...closed, [key]: open } }) };
+});
+return {
+logs, groups, cur: c, noLogs: logs.length === 0, query: q,
+onSearch: (e) => this.setState({ q: e.target.value }),
+recOn: rec, idleOn: !rec,
+setRec: () => this.setState({ rec: true }), setIdle: () => this.setState({ rec: false })
+};
+}
+}
+</script>
+</body>
+</html>

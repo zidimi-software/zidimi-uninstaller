@@ -17,6 +17,12 @@ Leftovers=痕迹清理
 InstallMonitor=安装监视器
 SoftwareHealth=Software Health
 BrowserExtensions=Browser Extensions
+GroupUninstall=UNINSTALL
+GroupTools=MAINTENANCE & TOOLS
+Batch=Batch Uninstall
+Force=Force Uninstall
+Hunter=Hunter
+Tools=Tools
 [Pages]
 LeftoversSubtitle=Scan and clean orphaned files, registry data, services, scheduled tasks, PATH/environment entries, and firewall rules
 LeftoversTitle=残留痕迹清理
@@ -41,6 +47,14 @@ SoftwareHealthTitle=Software Health
 SoftwareHealthSubtitle=Review software maintenance signals from loaded system data
 BrowserExtensionsTitle=Browser Extensions
 BrowserExtensionsSubtitle=Review extensions, profiles, permissions, and capability signals
+BatchSubtitle=Uninstall multiple applications at once
+BatchTitle=Batch Uninstall
+ForceSubtitle=Force remove stubborn applications
+ForceTitle=Force Uninstall
+HunterSubtitle=Pick an application window to target
+HunterTitle=Hunter
+ToolsSubtitle=System utilities and maintenance
+ToolsTitle=Tools
 [Dashboard]
 AppCount=已安装程序
 StoreAppCount=Store 应用
@@ -52,6 +66,14 @@ RecentInstalled=最近安装
 RecentSubtitle=最新安装的软件列表
 Scanning=正在扫描系统…
 
+ColName=Name
+ColPublisher=Publisher
+ColVersion=Version
+ColDate=Install date
+ColSize=Size
+ColKind=Type
+Empty=No applications yet
+EmptySub=Press Rescan to load the application list.
 [Apps]
 SelectedCountText=已选择 {0} 个应用
 SearchPlaceholder=搜索应用程序…
@@ -97,6 +119,14 @@ Close=关闭
 CloseTooltip=关闭
 CloseActionBar=关闭操作栏
 
+CollapseAll=Collapse all
+DeselectAll=Deselect all
+Empty=No applications found
+EmptySub=Press Rescan in the top right to refresh.
+ExpandAll=Expand all
+Export=Export list
+GroupBy=Group by
+SelectAll=Select all
 [Store]
 SearchPlaceholder=搜索 Store 应用…
 RescanTooltip=重新扫描 Store 应用
@@ -113,6 +143,8 @@ NoResultsSubtitle=尝试使用其他关键词搜索。
 Scanning=正在扫描 Microsoft Store 应用…
 SelectedCountText=已选择 {0} 个 Store 应用
 
+Empty=No Store apps
+EmptySub=All Store apps were removed or are not installed for this account.
 [Packages]
 SearchPlaceholder=搜索 WinGet / Scoop / Chocolatey 软件包…
 RescanTooltip=重新扫描软件包列表
@@ -128,6 +160,8 @@ NoResultsTitle=未找到匹配软件包
 NoResultsSubtitle=尝试使用其他关键词搜索。
 Scanning=正在通过 WinGet CLI 扫描软件包…
 
+Empty=No packages found
+EmptySub=No WinGet/Scoop packages installed or WinGet is not configured.
 [Features]
 SearchPlaceholder=搜索 Windows 功能 (Hyper-V, WSL, Sandbox, .NET…)
 RescanTooltip=重新扫描 Windows 功能
@@ -144,6 +178,9 @@ NoResultsTitle=未找到匹配功能
 NoResultsSubtitle=尝试使用其他关键词搜索。
 Scanning=正在通过 DISM 查询 Windows 功能…
 
+Apply=Apply
+Empty=No features
+EmptySub=No Windows features were found on this system.
 [Startup]
 ItemName=项目名称
 CommandLabel=启动命令
@@ -168,6 +205,9 @@ NoResultsSubtitle=尝试使用其他关键词搜索。
 Scanning=正在扫描自启动项…
 PublisherLabel=发布者
 
+Empty=No startup items
+EmptySub=No startup items were found in the registry.
+Remove=Remove
 [DeepClean]
 Title=深度强力清理: {0}
 FoundStats=发现 {0} 个残留项目  ·  占用空间: {1}
@@ -178,6 +218,9 @@ CleanSelected=清理 {0} 个项目
 CleaningProgress=正在清理残留文件与注册表项…
 ScanningProgress=Scanning files, registry and Windows integration artifacts…
 
+Close=Close
+Description=Scan leftover files, Registry keys and Windows artifacts after uninstall.
+Scan=Scan leftovers
 [Settings]
 SectionTitle=偏好设置
 SectionSubtitle=应用程序行为与选项配置
@@ -215,6 +258,14 @@ DataSubtitle=管理缓存并从系统重新加载所有数据
 ReloadAllBtn=重新加载全部数据
 ClearCacheBtn=清空图标缓存
 
+Export=Export settings
+Import=Import settings
+Reset=Reset to defaults
+SectionAppearance=Language and appearance
+SectionProtection=Behavior and protection
+TabAdvanced=Advanced
+TabAppearance=Appearance
+TabBehavior=Behavior
 [Dialogs]
 ConfirmUninstallSingleTitle=卸载应用程序
 ConfirmUninstallSingleMsg=确定要卸载 "{0}" 吗？
@@ -353,6 +404,10 @@ CleanError=清理痕迹时出错：{0}
 
 
 
+Empty=No leftover traces
+EmptySub=Scan to find leftover traces.
+Remove=Remove
+RescanTooltip=Rescan traces
 [Leftover]
 
 TypeFolder=文件夹
@@ -399,6 +454,9 @@ IssuesBtn=反馈问题
 
 
 ; ===== v1.4 additions =====
+Close=Close
+Description=Zidimi Uninstaller removes software, cleans leftovers and keeps Windows tidy.
+GitHub=GitHub
 [Sidebar]
 History=History
 [Pages]
@@ -443,6 +501,8 @@ ActionForce=Force uninstall
 DetailsStillRegistered=The uninstaller exited, but the application is still registered.
 DetailsNoUninstaller=No usable uninstaller was found.
 ForceDetails=Closed {0} process(es); removed {1}/{2} high-confidence traces; {3} trace(s) left for review.
+Empty=No history yet
+EmptySub=Completed uninstalls will appear here.
 [Leftover]
 Confidence={0}% confidence
 
@@ -718,6 +778,9 @@ IssueNoneTitle=No obvious software maintenance issues
 IssueNoneDescription=The currently loaded application, package, startup, extension, and monitor data does not show an obvious issue.
 
 
+Empty=No findings
+EmptySub=Current software data shows no obvious issues.
+Issues=Findings
 [RecoveryVaultV2]
 Sidebar_RecoveryVault=Recovery Vault
 Pages_RecoveryVaultTitle=Recovery Vault
@@ -806,3 +869,91 @@ RecoveryVault_InstallRollbackTitle=Installation rollback · {0}
 RecoveryVault_ForceRegistrationMissing=Force Uninstall was cancelled because the application's uninstall registration cannot be backed up safely.
 RecoveryVault_ManifestWriteFailed=Recovery Vault could not save the transaction manifest.
 InstallMonitor_RollbackNeedsVault=Enable Recovery Vault in Settings before rolling back a logged installation.
+
+[AppDetails]
+Close=Close
+InstallDate=Install date
+Name=Application name
+Publisher=Publisher
+Title=Application details
+Uninstall=Uninstall
+UninstallCommand=Uninstall command
+Version=Version
+
+[Extensions]
+Empty=No browser extensions
+EmptySub=No extensions were found in installed browsers.
+Remove=Remove
+RescanTooltip=Rescan browser extensions
+SearchPlaceholder=Search name, ID, browser, profile
+
+[Monitor]
+Empty=No captures yet
+EmptySub=Start a capture to track software installation changes.
+SearchPlaceholder=Search logged programs…
+Start=Start capture
+Stop=Stop
+
+[RecoveryVault]
+Empty=No backups yet
+EmptySub=Protected cleanup operations will appear here.
+Refresh=Refresh
+RestoreSelected=Restore selected
+SearchPlaceholder=Search by name or path…
+
+[StartupDetails]
+Close=Close
+Enabled=Enabled
+Location=Registry / folder location
+Name=Item name
+Remove=Remove item
+Title=Startup item details
+[Sidebar]
+VersionLabel=Version
+
+[About]
+VersionLabel=Version
+
+[Packages]
+UpdatesCountUnit=updates
+
+[RecoveryVault]
+ClearRestored=Clear restored
+
+[BrowserExtensions]
+Profile=Profile
+Version=Version
+
+[Common]
+Shown=shown
+
+[Settings]
+TabCleanup=Cleanup
+TabElevation=Bypass UAC
+TabData=Data
+ElevationTabDesc=Run as Administrator through Task Scheduler.
+ReloadBtn=Reload
+ReloadAllHint=Reload all modules.
+ClearCacheAction=Clear cache
+ClearCacheHint=Clear application icon cache.
+ExportDialogTitle=Export settings
+ImportDialogTitle=Import settings
+
+[Toasts]
+SettingsExported=Settings exported.
+SettingsExportFailed=Could not export settings.
+SettingsImported=Settings imported.
+SettingsImportFailed=Could not import settings: the file is not valid.
+SettingsReset=Settings restored to defaults.
+
+[BrowserExtensions]
+Name=Name
+Browser=Browser
+
+[AppDetails]
+Size=Size
+InstallLocation=Install location
+InstallSource=Install source
+Website=Website
+RegistryKey=Registry key
+

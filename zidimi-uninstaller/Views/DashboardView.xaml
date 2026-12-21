@@ -4,17 +4,17 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:controls="clr-namespace:Zidimi.Uninstaller.Controls"
+             xmlns:sdk="clr-namespace:Zidimi.UI.Wpf.Controls.ProgressRing;assembly=Zidimi.UI.Wpf"
              xmlns:services="clr-namespace:Zidimi.Uninstaller.Infrastructure.Localization"
              mc:Ignorable="d"
              d:DesignHeight="700" d:DesignWidth="900">
-    <Grid Margin="18,14,18,14">
+    <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Four equal-width summary cards; icon color follows semantic meaning. -->
+        <!-- 4 thẻ thống kê (theo template: label 13 muted, value 26/700, icon 20 bên phải) -->
         <Grid Grid.Row="0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
@@ -22,94 +22,250 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <controls:ZidimiStatCard Grid.Column="0" Margin="0"
-                                Icon="{StaticResource StrokeIconApps}"
-                                IconBrush="{DynamicResource AccentBrush}"
-                                Value="{Binding AppCount}"
-                                Label="{Binding [Lng.Dashboard.AppCount], Source={x:Static services:LanguageManager.Instance}}"/>
-            <controls:ZidimiStatCard Grid.Column="1" Margin="6 0 0 0"
-                                Icon="{StaticResource StrokeIconStore}"
-                                IconBrush="{DynamicResource InfoBrush}"
-                                Value="{Binding StoreAppCount}"
-                                Label="{Binding [Lng.Dashboard.StoreAppCount], Source={x:Static services:LanguageManager.Instance}}"/>
-            <controls:ZidimiStatCard Grid.Column="2" Margin="6 0 0 0"
-                                Icon="{StaticResource StrokeIconStartup}"
-                                IconBrush="{DynamicResource WarningBrush}"
-                                Value="{Binding StartupCount}"
-                                Label="{Binding [Lng.Dashboard.StartupCount], Source={x:Static services:LanguageManager.Instance}}"/>
-            <controls:ZidimiStatCard Grid.Column="3" Margin="6 0 0 0"
-                                Icon="{StaticResource StrokeIconMemory}"
-                                IconBrush="{DynamicResource TextSecondaryBrush}"
-                                Value="{Binding TotalSizeText}"
-                                Label="{Binding [Lng.Dashboard.TotalSize], Source={x:Static services:LanguageManager.Instance}}"/>
+
+            <Border Grid.Column="0" Style="{StaticResource Template.Card}" Padding="16,18" Margin="0,0,6,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="{Binding [Lng.Dashboard.AppCount], Source={x:Static services:LanguageManager.Instance}}"
+                                   FontSize="13" Foreground="{DynamicResource TextTertiaryBrush}"
+                                   FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                        <TextBlock Text="{Binding AppCount}" FontSize="26" FontWeight="Bold" Margin="0,6,0,0" LineHeight="28" LineStackingStrategy="BlockLineHeight"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                    </StackPanel>
+                    <Path Grid.Column="1" Data="{StaticResource StrokeIconApps}" Width="20" Height="20"
+                          Stroke="{DynamicResource TextTertiaryBrush}" StrokeThickness="1.8"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                          Stretch="Uniform" VerticalAlignment="Top" Margin="8,0,0,0"/>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource Template.Card}" Padding="16,18" Margin="6,0,6,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="{Binding [Lng.Dashboard.StoreAppCount], Source={x:Static services:LanguageManager.Instance}}"
+                                   FontSize="13" Foreground="{DynamicResource TextTertiaryBrush}"
+                                   FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                        <TextBlock Text="{Binding StoreAppCount}" FontSize="26" FontWeight="Bold" Margin="0,6,0,0" LineHeight="28" LineStackingStrategy="BlockLineHeight"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                    </StackPanel>
+                    <Path Grid.Column="1" Data="{StaticResource StrokeIconStore}" Width="20" Height="20"
+                          Stroke="{DynamicResource TextTertiaryBrush}" StrokeThickness="1.8"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                          Stretch="Uniform" VerticalAlignment="Top" Margin="8,0,0,0"/>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource Template.Card}" Padding="16,18" Margin="6,0,6,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="{Binding [Lng.Dashboard.StartupCount], Source={x:Static services:LanguageManager.Instance}}"
+                                   FontSize="13" Foreground="{DynamicResource TextTertiaryBrush}"
+                                   FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                        <TextBlock Text="{Binding StartupCount}" FontSize="26" FontWeight="Bold" Margin="0,6,0,0" LineHeight="28" LineStackingStrategy="BlockLineHeight"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                    </StackPanel>
+                    <Path Grid.Column="1" Data="{StaticResource StrokeIconStartup}" Width="20" Height="20"
+                          Stroke="{DynamicResource TextTertiaryBrush}" StrokeThickness="1.8"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                          Stretch="Uniform" VerticalAlignment="Top" Margin="8,0,0,0"/>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="3" Style="{StaticResource Template.Card}" Padding="16,18" Margin="6,0,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="{Binding [Lng.Dashboard.TotalSize], Source={x:Static services:LanguageManager.Instance}}"
+                                   FontSize="13" Foreground="{DynamicResource TextTertiaryBrush}"
+                                   FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                        <TextBlock Text="{Binding TotalSizeText}" FontSize="26" FontWeight="Bold" Margin="0,6,0,0" LineHeight="28" LineStackingStrategy="BlockLineHeight"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                    </StackPanel>
+                    <Path Grid.Column="1" Data="{StaticResource StrokeIconFolder}" Width="20" Height="20"
+                          Stroke="{DynamicResource TextTertiaryBrush}" StrokeThickness="1.8"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                          Stretch="Uniform" VerticalAlignment="Top" Margin="8,0,0,0"/>
+                </Grid>
+            </Border>
         </Grid>
 
-        <Border Grid.Row="1"
-                Margin="0,6,0,0"
-                Padding="12"
-                Background="{DynamicResource SurfaceSecondaryBrush}"
-                BorderBrush="{DynamicResource BorderBrush}"
-                BorderThickness="1"
-                CornerRadius="10">
-            <WrapPanel Orientation="Horizontal">
-                <controls:ZidimiButton Content="{Binding [Lng.Dashboard.Rescan], Source={x:Static services:LanguageManager.Instance}}"
-                                  Icon="{StaticResource StrokeIconRescan}"
-                                  Command="{Binding RescanCommand}"
-                                  Margin="0,0,8,0"/>
-                <controls:ZidimiButton Content="{Binding [Lng.Dashboard.ReloadAll], Source={x:Static services:LanguageManager.Instance}}"
-                                  Variant="Secondary"
-                                  Icon="{StaticResource StrokeIconReloadAll}"
-                                  Command="{Binding ReloadAllCommand}"/>
-            </WrapPanel>
-        </Border>
-
-        <controls:ZidimiCard Grid.Row="2" Margin="0,6,0,0" Padding="15,13">
+        <!-- Card: Cài đặt gần đây -->
+        <Border Grid.Row="1" Margin="0,20,0,0" Style="{StaticResource Template.Card}">
             <Grid>
                 <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <controls:ZidimiSectionHeader Title="{Binding [Lng.Dashboard.RecentInstalled], Source={x:Static services:LanguageManager.Instance}}"
-                                         Subtitle="{Binding [Lng.Dashboard.RecentSubtitle], Source={x:Static services:LanguageManager.Instance}}"
-                                         Icon="{StaticResource StrokeIconClock}">
-                    <controls:ZidimiBadge Content="{Binding RecentlyInstalled.Count}"
-                                     Variant="Accent" HorizontalAlignment="Right"/>
-                </controls:ZidimiSectionHeader>
+                <!-- Card header -->
+                <StackPanel Grid.Row="0" Margin="16,16,16,14">
+                    <TextBlock Text="{Binding [Lng.Dashboard.RecentInstalled], Source={x:Static services:LanguageManager.Instance}}"
+                               FontSize="16" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                    <TextBlock Text="{Binding [Lng.Dashboard.RecentSubtitle], Source={x:Static services:LanguageManager.Instance}}"
+                               Margin="0,2,0,0" FontSize="14"
+                               Foreground="{DynamicResource TextTertiaryBrush}"
+                               FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                </StackPanel>
 
-                <ListBox Grid.Row="1"
+                <!-- Column header -->
+                <Border Grid.Row="1" Height="40" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,1" Padding="20,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.6*"/>
+                            <ColumnDefinition Width="1.5*"/>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="96"/>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="64"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding [Lng.Dashboard.ColName], Source={x:Static services:LanguageManager.Instance}}" Margin="0,0,6,0"
+                                   FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextTertiaryBrush}" FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                        <TextBlock Grid.Column="1" Text="{Binding [Lng.Dashboard.ColPublisher], Source={x:Static services:LanguageManager.Instance}}" Margin="6,0"
+                                   FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextTertiaryBrush}" FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                        <TextBlock Grid.Column="2" Text="{Binding [Lng.Dashboard.ColVersion], Source={x:Static services:LanguageManager.Instance}}" Margin="6,0"
+                                   FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextTertiaryBrush}" FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                        <TextBlock Grid.Column="3" Text="{Binding [Lng.Dashboard.ColDate], Source={x:Static services:LanguageManager.Instance}}" Margin="6,0"
+                                   FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextTertiaryBrush}" FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                        <TextBlock Grid.Column="4" Text="{Binding [Lng.Dashboard.ColSize], Source={x:Static services:LanguageManager.Instance}}" Margin="6,0"
+                                   FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextTertiaryBrush}" FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                        <TextBlock Grid.Column="5" Text="{Binding [Lng.Dashboard.ColKind], Source={x:Static services:LanguageManager.Instance}}" Margin="6,0,0,0"
+                                   FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextTertiaryBrush}" FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                    </Grid>
+                </Border>
+
+                <!-- Rows -->
+                <ListBox Grid.Row="2"
                          ItemsSource="{Binding RecentlyInstalled}"
-                         ItemContainerStyle="{StaticResource ZAppsListItemStyle}"
                          ScrollViewer.VerticalScrollBarVisibility="Auto"
-                         Background="Transparent"
-                         Margin="0,8,0,0">
+                         Background="Transparent" BorderThickness="0" Padding="0">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="Bd" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource HoverBrush}"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <controls:ZidimiAppCard Icon="{Binding IconData, Converter={StaticResource IconDataToImage}}"
-                                               Title="{Binding DisplayName}"
-                                               Subtitle="{Binding Summary}">
-                                <controls:ZidimiBadge Content="{Binding KindText}"
-                                                 Variant="{Binding Kind, Converter={StaticResource KindToBadge}}"
-                                                 VerticalAlignment="Center"/>
-                            </controls:ZidimiAppCard>
+                            <Border BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,0,0,1" MinHeight="48" Padding="20,0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.6*"/>
+                                        <ColumnDefinition Width="1.5*"/>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="96"/>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="64"/>
+                                    </Grid.ColumnDefinitions>
+                                    <!-- Mark + tên ứng dụng -->
+                                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,6,0">
+                                        <Border Width="36" Height="36" CornerRadius="8" Background="{DynamicResource SurfaceSecondaryBrush}" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding DisplayName, Converter={StaticResource FirstLetterConverter}}"
+                                                       FontSize="14" FontWeight="Bold"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                                        </Border>
+                                        <TextBlock Text="{Binding DisplayName}" Margin="12,0,0,0" VerticalAlignment="Center"
+                                                   FontSize="14" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                                   FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                                                   TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{Binding Publisher}" VerticalAlignment="Center" Margin="6,0"
+                                               FontSize="14" Foreground="{DynamicResource TextTertiaryBrush}"
+                                               FontFamily="{StaticResource TemplateFontFamilyFallback}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding DisplayVersion}" VerticalAlignment="Center" Margin="6,0"
+                                               FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}"
+                                               FontFamily="{StaticResource TemplateFontFamilyFallback}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Column="3" Text="{Binding InstallDateText}" VerticalAlignment="Center" Margin="6,0"
+                                               FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}"
+                                               FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                                    <TextBlock Grid.Column="4" Text="{Binding SizeText}" VerticalAlignment="Center" Margin="6,0"
+                                               FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}"
+                                               FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                                    <TextBlock Grid.Column="5" Text="{Binding KindText}" VerticalAlignment="Center" Margin="6,0,0,0"
+                                               FontSize="14" Foreground="{DynamicResource TextTertiaryBrush}"
+                                               FontFamily="{StaticResource TemplateFontFamilyFallback}" TextTrimming="CharacterEllipsis"/>
+                                </Grid>
+                            </Border>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
 
-                <Border Grid.Row="1"
-                        Background="{DynamicResource SurfaceBrush}"
-                        CornerRadius="10"
-                        Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}"
+                <!-- Empty state -->
+                <Border Grid.Row="2" Background="{DynamicResource SurfaceBrush}"
+                        Visibility="{Binding RecentlyInstalled.Count, Converter={StaticResource BoolToVis}, ConverterParameter=inverse}"
                         Panel.ZIndex="10">
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <controls:ZidimiProgressRing RingSize="34" IsActive="{Binding IsLoading}"/>
+                        <TextBlock Text="{Binding [Lng.Dashboard.Empty], Source={x:Static services:LanguageManager.Instance}}"
+                                   FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                        <TextBlock Text="{Binding [Lng.Dashboard.EmptySub], Source={x:Static services:LanguageManager.Instance}}"
+                                   Margin="0,6,0,0" FontSize="13"
+                                   Foreground="{DynamicResource TextTertiaryBrush}"
+                                   FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Loading overlay -->
+                <Border Grid.Row="2" Background="{DynamicResource SurfaceBrush}" CornerRadius="0,0,8,8"
+                        Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}"
+                        Panel.ZIndex="20">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <sdk:ZidimiProgressRing IsActive="{Binding IsLoading}"/>
                         <TextBlock Text="{Binding [Lng.Dashboard.Scanning], Source={x:Static services:LanguageManager.Instance}}"
-                                   Margin="0,10,0,0"
-                                   HorizontalAlignment="Center"
-                                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                   Margin="0,10,0,0" FontSize="13"
+                                   Foreground="{DynamicResource TextTertiaryBrush}"
+                                   FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
                     </StackPanel>
                 </Border>
             </Grid>
-        </controls:ZidimiCard>
+        </Border>
     </Grid>
 </UserControl>

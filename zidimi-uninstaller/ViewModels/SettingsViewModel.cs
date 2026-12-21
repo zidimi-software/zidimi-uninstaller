@@ -1,5 +1,8 @@
 using System;
 using System.Collections.ObjectModel;
+using System.IO;
+using System.Text.Json;
+using Microsoft.Win32;
 using Zidimi.Uninstaller.Services.Abstractions;
 using Zidimi.Uninstaller.Infrastructure.Notifications;
 using Zidimi.Uninstaller.Infrastructure.Appearance;
@@ -147,6 +150,9 @@ public class SettingsViewModel : ObservableObject
     public RelayCommand ReloadDataCommand { get; }
     public AsyncRelayCommand ToggleBypassUacCommand { get; }
     public AsyncRelayCommand CreateNoUacShortcutCommand { get; }
+    public RelayCommand ImportSettingsCommand { get; }
+    public RelayCommand ExportSettingsCommand { get; }
+    public RelayCommand ResetSettingsCommand { get; }
     public event Action? ReloadDataRequested;
 
     public SettingsViewModel(
@@ -192,6 +198,104 @@ public class SettingsViewModel : ObservableObject
         });
 
         ReloadDataCommand = new RelayCommand(_ => ReloadDataRequested?.Invoke());
+        ExportSettingsCommand = new RelayCommand(_ => ExportSettings());
+        ImportSettingsCommand = new RelayCommand(_ => ImportSettings());
+        ResetSettingsCommand = new RelayCommand(_ => ResetSettings());
+    }
+
+    private sealed class SettingsBackup
+    {
+        public bool HideSystemComponents { get; set; } = true;
+        public bool PreferQuietUninstall { get; set; }
+        public bool ConfirmBeforeUninstall { get; set; } = true;
+        public bool EnableDeepClean { get; set; } = true;
+        public bool CreateRestorePoint { get; set; }
+        public bool AutoKillProcesses { get; set; } = true;
+        public bool SendToRecycleBin { get; set; } = true;
+        public bool EnableRecoveryVault { get; set; } = true;
+        public bool UseDarkTheme { get; set; }
+    }
+
+    private SettingsBackup CaptureBackup() => new()
+    {
+        HideSystemComponents = _settingsStore.HideSystemComponents,
+        PreferQuietUninstall = _settingsStore.PreferQuietUninstall,
+        ConfirmBeforeUninstall = _settingsStore.ConfirmBeforeUninstall,
+        EnableDeepClean = _settingsStore.EnableDeepClean,
+        CreateRestorePoint = _settingsStore.CreateRestorePoint,
+        AutoKillProcesses = _settingsStore.AutoKillProcesses,
+        SendToRecycleBin = _settingsStore.SendToRecycleBin,
+        EnableRecoveryVault = _settingsStore.EnableRecoveryVault,
+        UseDarkTheme = _settingsStore.UseDarkTheme
+    };
+
+    private void ApplyBackup(SettingsBackup backup)
+    {
+        _settingsStore.HideSystemComponents = backup.HideSystemComponents;
+        _settingsStore.PreferQuietUninstall = backup.PreferQuietUninstall;
+        _settingsStore.ConfirmBeforeUninstall = backup.ConfirmBeforeUninstall;
+        _settingsStore.EnableDeepClean = backup.EnableDeepClean;
+        _settingsStore.CreateRestorePoint = backup.CreateRestorePoint;
+        _settingsStore.AutoKillProcesses = backup.AutoKillProcesses;
+        _settingsStore.SendToRecycleBin = backup.SendToRecycleBin;
+        _settingsStore.EnableRecoveryVault = backup.EnableRecoveryVault;
+        _settingsStore.UseDarkTheme = backup.UseDarkTheme;
+        _settingsStore.Save();
+        ThemeManager.Apply(backup.UseDarkTheme);
+        OnPropertyChanged(string.Empty);
+    }
+
+    private void ExportSettings()
+    {
+        var dialog = new SaveFileDialog
+        {
+            Title = LanguageManager.T("Lng.Settings.ExportDialogTitle", "Export settings"),
+            FileName = "zidimi-settings.json",
+            Filter = "JSON (*.json)|*.json|All files (*.*)|*.*",
+            DefaultExt = ".json",
+            AddExtension = true
+        };
+        if (dialog.ShowDialog() != true) return;
+
+        try
+        {
+            var json = JsonSerializer.Serialize(CaptureBackup(), new JsonSerializerOptions { WriteIndented = true });
+            File.WriteAllText(dialog.FileName, json);
+            AppServices.Toast.Show(LanguageManager.T("Lng.Toasts.SettingsExported", "Settings exported."), NotificationKind.Success);
+        }
+        catch
+        {
+            AppServices.Toast.Show(LanguageManager.T("Lng.Toasts.SettingsExportFailed", "Could not export settings."), NotificationKind.Error);
+        }
+    }
+
+    private void ImportSettings()
+    {
+        var dialog = new OpenFileDialog
+        {
+            Title = LanguageManager.T("Lng.Settings.ImportDialogTitle", "Import settings"),
+            Filter = "JSON (*.json)|*.json|All files (*.*)|*.*",
+            CheckFileExists = true
+        };
+        if (dialog.ShowDialog() != true) return;
+
+        try
+        {
+            var backup = JsonSerializer.Deserialize<SettingsBackup>(File.ReadAllText(dialog.FileName));
+            if (backup is null) throw new InvalidDataException();
+            ApplyBackup(backup);
+            AppServices.Toast.Show(LanguageManager.T("Lng.Toasts.SettingsImported", "Settings imported."), NotificationKind.Success);
+        }
+        catch
+        {
+            AppServices.Toast.Show(LanguageManager.T("Lng.Toasts.SettingsImportFailed", "Could not import settings: the file is not valid."), NotificationKind.Error);
+        }
+    }
+
+    private void ResetSettings()
+    {
+        ApplyBackup(new SettingsBackup());
+        AppServices.Toast.Show(LanguageManager.T("Lng.Toasts.SettingsReset", "Settings restored to defaults."), NotificationKind.Success);
     }
 
     private void RefreshElevationState()

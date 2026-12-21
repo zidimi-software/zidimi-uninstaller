@@ -3,148 +3,137 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:controls="clr-namespace:Zidimi.Uninstaller.Controls"
+             xmlns:sdk="clr-namespace:Zidimi.UI.Wpf.Controls.SearchBox;assembly=Zidimi.UI.Wpf"
+             xmlns:sdkButton="clr-namespace:Zidimi.UI.Wpf.Controls.Button;assembly=Zidimi.UI.Wpf"
              xmlns:services="clr-namespace:Zidimi.Uninstaller.Infrastructure.Localization"
              mc:Ignorable="d"
-             d:DesignHeight="700" d:DesignWidth="950">
-    <Grid Margin="18,14,18,14">
+             d:DesignHeight="700" d:DesignWidth="900">
+    <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Border Grid.Row="0"
-                Background="{DynamicResource SurfaceSecondaryBrush}"
-                BorderBrush="{DynamicResource BorderBrush}"
-                BorderThickness="1"
-                CornerRadius="10"
-                Padding="12"
-                Margin="0,0,0,12">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <controls:ZidimiSearchBox Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                     Placeholder="{Binding [Lng.History.SearchPlaceholder], Source={x:Static services:LanguageManager.Instance}}"
-                                     MaxWidth="440"
-                                     HorizontalAlignment="Stretch"
-                                     Margin="0,0,12,0"/>
-                <WrapPanel Grid.Column="1" VerticalAlignment="Center">
-                    <controls:ZidimiButton Content="{Binding [Lng.History.Refresh], Source={x:Static services:LanguageManager.Instance}}"
-                                      Variant="Secondary"
-                                      Icon="{StaticResource StrokeIconRefresh}"
-                                      Command="{Binding RefreshCommand}"
-                                      Margin="0,0,8,0"/>
-                    <controls:ZidimiButton Content="{Binding [Lng.History.Clear], Source={x:Static services:LanguageManager.Instance}}"
-                                      Variant="Danger"
-                                      Icon="{StaticResource StrokeIconTrash}"
-                                      Command="{Binding ClearCommand}"/>
-                </WrapPanel>
-            </Grid>
-        </Border>
-
-        <Grid Grid.Row="1">
-            <ListBox ItemsSource="{Binding ItemsView}"
-                     ItemContainerStyle="{StaticResource ZStartupListItemStyle}"
-                     ScrollViewer.VerticalScrollBarVisibility="Auto"
-                     Background="Transparent">
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <Border Background="{DynamicResource SurfaceBrush}"
-                                CornerRadius="10"
-                                BorderBrush="{DynamicResource BorderBrush}"
-                                BorderThickness="1"
-                                Padding="14,11"
-                                Margin="0,3">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-
-                                <StackPanel Grid.Column="0" Margin="0,0,16,0">
-                                    <WrapPanel>
-                                        <TextBlock Text="{Binding ApplicationName}"
-                                                   FontSize="13.5"
-                                                   FontWeight="SemiBold"
-                                                   Foreground="{DynamicResource TextPrimaryBrush}"
-                                                   VerticalAlignment="Center"/>
-                                        <controls:ZidimiBadge Content="{Binding OutcomeText}"
-                                                         Variant="{Binding OutcomeVariant}"
-                                                         Margin="8,0,0,0"/>
-                                    </WrapPanel>
-                                    <TextBlock Margin="0,4,0,0"
-                                               FontSize="11.5"
-                                               Foreground="{DynamicResource TextSecondaryBrush}">
-                                        <Run Text="{Binding Publisher, Mode=OneWay}"/>
-                                        <Run Text=" · "/>
-                                        <Run Text="{Binding Action, Mode=OneWay}"/>
-                                        <Run Text=" · "/>
-                                        <Run Text="{Binding CompletedAtText, Mode=OneWay}"/>
-                                        <Run Text=" · "/>
-                                        <Run Text="{Binding DurationText, Mode=OneWay}"/>
-                                    </TextBlock>
-                                    <TextBlock Text="{Binding CleanupText}"
-                                               Margin="0,3,0,0"
-                                               FontSize="11.5"
-                                               Foreground="{DynamicResource TextTertiaryBrush}"/>
-                                    <TextBlock Text="{Binding Details}"
-                                               Margin="0,3,0,0"
-                                               FontSize="11.5"
-                                               Foreground="{DynamicResource TextTertiaryBrush}"
-                                               TextTrimming="CharacterEllipsis"
-                                               ToolTip="{Binding Details}"/>
-                                </StackPanel>
-
-                                <controls:ZidimiBadge Grid.Column="1"
-                                                 Content="{Binding Version}"
-                                                 Variant="Neutral"
-                                                 VerticalAlignment="Center"
-                                                 Margin="0,0,10,0"/>
-
-                                <controls:ZidimiButton Grid.Column="2"
-                                                  Content="{Binding [Lng.History.ScanAgain], Source={x:Static services:LanguageManager.Instance}}"
-                                                  Variant="Secondary"
-                                                  Icon="{StaticResource StrokeIconRescan}"
-                                                  Command="{Binding DataContext.ScanAgainCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                                  CommandParameter="{Binding}"
-                                                  VerticalAlignment="Center"/>
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
-
-            <controls:ZidimiEmptyState Icon="{StaticResource StrokeIconClock}"
-                                  Title="{Binding [Lng.History.EmptyTitle], Source={x:Static services:LanguageManager.Instance}}"
-                                  Subtitle="{Binding [Lng.History.EmptySubtitle], Source={x:Static services:LanguageManager.Instance}}"
-                                  Visibility="{Binding ShowEmptyState, Converter={StaticResource BoolToVis}}"/>
-            <controls:ZidimiEmptyState Icon="{StaticResource StrokeIconSearch}"
-                                  Title="{Binding [Lng.History.NoResultsTitle], Source={x:Static services:LanguageManager.Instance}}"
-                                  Subtitle="{Binding [Lng.History.NoResultsSubtitle], Source={x:Static services:LanguageManager.Instance}}"
-                                  Visibility="{Binding ShowNoResults, Converter={StaticResource BoolToVis}}"/>
+        <!-- Toolbar -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <sdk:ZidimiSearchBox Placeholder="{Binding [Lng.History.SearchPlaceholder], Source={x:Static services:LanguageManager.Instance}}"
+                                Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                Width="460" MaxWidth="460"/>
+            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                <Button Content="{Binding [Lng.History.Refresh], Source={x:Static services:LanguageManager.Instance}}"
+                        Style="{StaticResource Template.Button.Secondary}" Command="{Binding RefreshCommand}"/>
+                <Button Content="{Binding [Lng.History.Clear], Source={x:Static services:LanguageManager.Instance}}"
+                        Style="{StaticResource Template.Button.Danger}" Command="{Binding ClearCommand}" Margin="12,0,0,0"/>
+            </StackPanel>
         </Grid>
 
-        <Border Grid.Row="2"
-                BorderBrush="{DynamicResource BorderBrush}"
-                BorderThickness="0,1,0,0"
-                Margin="0,10,0,0"
-                Padding="4,9,4,0">
+        <!-- Card list -->
+        <Border Grid.Row="1" Margin="0,16,0,0" Style="{StaticResource Template.Card}">
             <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <TextBlock Text="{Binding StatusText}"
-                           FontSize="12"
-                           Foreground="{DynamicResource TextSecondaryBrush}"/>
-                <TextBlock Grid.Column="1" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}">
-                    <Run Text="{Binding VisibleCount, Mode=OneWay}"/><Run Text="/"/><Run Text="{Binding TotalCount, Mode=OneWay}"/>
-                </TextBlock>
+                <ListBox ItemsSource="{Binding ItemsView}" ItemContainerStyle="{StaticResource Template.ListItem}"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto" Background="Transparent" BorderThickness="0" Padding="0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border MinHeight="64" Padding="16,10" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,0,0,1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Path Grid.Column="0" Width="18" Height="18" Data="{StaticResource StrokeIconHistory}"
+                                          Stroke="{DynamicResource TextTertiaryBrush}" StrokeThickness="1.8"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                          Stretch="Uniform" VerticalAlignment="Center" Margin="4,0,14,0"/>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding ApplicationName}" FontSize="14" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                                       FontFamily="{StaticResource TemplateFontFamilyFallback}" VerticalAlignment="Center"/>
+                                            <Border CornerRadius="4" Padding="9,2" Margin="8,0,0,0" VerticalAlignment="Center">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="Background" Value="{DynamicResource SurfaceSecondaryBrush}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding OutcomeVariant}" Value="Success">
+                                                                <Setter Property="Background" Value="{DynamicResource SuccessSoftBrush}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding OutcomeVariant}" Value="Info">
+                                                                <Setter Property="Background" Value="{DynamicResource WarningSoftBrush}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding OutcomeVariant}" Value="Danger">
+                                                                <Setter Property="Background" Value="{DynamicResource BadSoftBrush}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <TextBlock Text="{Binding OutcomeText}" FontSize="12" FontWeight="SemiBold" FontFamily="{StaticResource TemplateFontFamilyFallback}">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding OutcomeVariant}" Value="Success">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding OutcomeVariant}" Value="Info">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource WarningBrush}"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding OutcomeVariant}" Value="Danger">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </Border>
+                                            <Border Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="4" Padding="9,2" Margin="6,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Version, StringFormat=v{0}}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock Margin="0,4,0,0" FontSize="13" Foreground="{DynamicResource TextTertiaryBrush}" FontFamily="{StaticResource TemplateFontFamilyFallback}" TextTrimming="CharacterEllipsis">
+                                            <Run Text="{Binding Publisher, Mode=OneWay}"/><Run Text=" · "/><Run Text="{Binding Action, Mode=OneWay}"/><Run Text=" · "/><Run Text="{Binding CompletedAtText, Mode=OneWay}"/><Run Text=" · "/><Run Text="{Binding DurationText, Mode=OneWay}"/>
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding CleanupText}" Margin="0,2,0,0" FontSize="13" Foreground="{DynamicResource TextTertiaryBrush}" FontFamily="{StaticResource TemplateFontFamilyFallback}" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                    <sdkButton:ZidimiButton Grid.Column="2" Style="{StaticResource ZidimiButton.Secondary}"
+                                                            Content="{Binding [Lng.History.ScanAgain], Source={x:Static services:LanguageManager.Instance}}"
+                                                            Command="{Binding DataContext.ScanAgainCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                                            CommandParameter="{Binding}"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                            Visibility="{Binding ShowEmptyState, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="{Binding [Lng.History.EmptyTitle], Source={x:Static services:LanguageManager.Instance}}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                    <TextBlock Text="{Binding [Lng.History.EmptySubtitle], Source={x:Static services:LanguageManager.Instance}}" Margin="0,6,0,0" FontSize="13" Foreground="{DynamicResource TextTertiaryBrush}" FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                </StackPanel>
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                            Visibility="{Binding ShowNoResults, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="{Binding [Lng.History.NoResultsTitle], Source={x:Static services:LanguageManager.Instance}}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                    <TextBlock Text="{Binding [Lng.History.NoResultsSubtitle], Source={x:Static services:LanguageManager.Instance}}" Margin="0,6,0,0" FontSize="13" Foreground="{DynamicResource TextTertiaryBrush}" FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                </StackPanel>
             </Grid>
         </Border>
+
+        <!-- Status footer -->
+        <Grid Grid.Row="2" Height="32" Margin="0,4,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="{Binding StatusText}" FontSize="12" Foreground="{DynamicResource TextTertiaryBrush}" VerticalAlignment="Center" FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+            <TextBlock Grid.Column="1" FontSize="12" Foreground="{DynamicResource TextTertiaryBrush}" VerticalAlignment="Center" FontFamily="{StaticResource TemplateFontFamilyFallback}">
+                <Run Text="{Binding VisibleCount, Mode=OneWay}"/><Run Text="/"/><Run Text="{Binding TotalCount, Mode=OneWay}"/><Run Text=" "/><Run Text="{Binding [Lng.Common.Shown], Source={x:Static services:LanguageManager.Instance}, Mode=OneWay}"/>
+            </TextBlock>
+        </Grid>
     </Grid>
 </UserControl>

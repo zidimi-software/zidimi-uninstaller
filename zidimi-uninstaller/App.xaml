@@ -5,32 +5,27 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <!-- Styles -->
+                <!-- zidimi-sdk base controls (Generic.xaml) -->
+                <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Themes/Generic.xaml" />
+                <!-- zidimi-sdk themes (Light/Dark) -->
                 <ResourceDictionary Source="Themes/Light.xaml"/>
                 <ResourceDictionary Source="Themes/Icons.xaml"/>
                 <ResourceDictionary Source="Themes/Converters.xaml"/>
-                <!-- Base / common -->
+
+                
+
+                <!-- Base / common của uninstaller (giữ lại làm fallback cho các control chưa migrate) -->
                 <ResourceDictionary Source="Controls/Common.xaml"/>
-                <!-- Individual custom control styles -->
-                <ResourceDictionary Source="Controls/ZidimiButton.xaml"/>
+
+                <!-- Individual custom control styles (giữ lại làm fallback cho các control chưa migrate) -->
                 <ResourceDictionary Source="Controls/ZidimiIconButton.xaml"/>
                 <ResourceDictionary Source="Controls/ZidimiNavButton.xaml"/>
-                <ResourceDictionary Source="Controls/ZidimiBadge.xaml"/>
-                <ResourceDictionary Source="Controls/ZidimiCard.xaml"/>
-                <ResourceDictionary Source="Controls/ZidimiCheckBox.xaml"/>
-                <ResourceDictionary Source="Controls/ZidimiSearchBox.xaml"/>
-                <ResourceDictionary Source="Controls/ZidimiToggleButton.xaml"/>
-                <ResourceDictionary Source="Controls/ZidimiProgressRing.xaml"/>
                 <ResourceDictionary Source="Controls/ZidimiSectionHeader.xaml"/>
-                <ResourceDictionary Source="Controls/ZidimiStatCard.xaml"/>
-                <ResourceDictionary Source="Controls/ZidimiEmptyState.xaml"/>
                 <ResourceDictionary Source="Controls/ZidimiToggleRow.xaml"/>
                 <ResourceDictionary Source="Controls/ZidimiAppCard.xaml"/>
                 <ResourceDictionary Source="Controls/ZidimiInfoRow.xaml"/>
                 <ResourceDictionary Source="Controls/ZidimiDialog.xaml"/>
-                <ResourceDictionary Source="Controls/ZidimiModalOverlay.xaml"/>
                 <ResourceDictionary Source="Controls/ZidimiToastHost.xaml"/>
-                <ResourceDictionary Source="Controls/ZidimiWindow.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

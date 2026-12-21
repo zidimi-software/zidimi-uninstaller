@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Cài đặt</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+:root{--bg:#F5F8F7;--side:#EBF1EE;--surface:#FFFFFF;--alt:#ECF1EF;--hover:#F1F5F4;--stroke:#DDE5E2;--divider:#E8EEEC;--ctl:#C5D1CD;--input:#6B7F77;--text:#0F1A16;--text2:#33443D;--muted:#4E625A;--p:#0C8466;--p-hover:#0A7458;--p-press:#086349;--on-p:#FFFFFF;--p-text:#0A6E55;--p-soft:#E1F5EE;--danger:#B42318;--on-danger:#FFFFFF;--danger-hover:#9A1D14;--ok-t:#0B5C3F;--ok-s:#DDF3E9;--warn-t:#7A4700;--warn-s:#FFF0D6;--warn-b:#E3B25A;--bad-t:#8A1A12;--bad-s:#FDE8E6;--info-t:#1A4B82;--info-s:#E3EEFB;--bar:#0F1A16;--bar-p:#34D399;--bar-on-p:#04251A;--sw-off:#7B8D85;--scrim:rgba(15,26,22,.45);--sh-pop:0 8px 24px rgba(15,26,22,.14);--sh-dlg:0 16px 48px rgba(15,26,22,.22);--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234E625A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+body{margin:0}*{box-sizing:border-box}
+.app{display:flex;flex-wrap:wrap;min-height:100vh;background:var(--bg);color:var(--text)}
+.side{display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--stroke)}
+.main{min-width:0;display:flex;flex-direction:column}
+h1,h2,p{margin:0}
+.sub{color:var(--muted)}.sm{font-size:12px}.b{font-weight:600}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.vt{display:flex;align-items:center;gap:10px;width:100%;height:38px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--text2);font:inherit;font-size:13.5px;font-weight:500;text-align:left;cursor:pointer}
+.vt:hover{background:var(--hover)}
+.vt[aria-pressed="true"]{background:var(--p-soft);color:var(--p-text);font-weight:600}
+.gt{display:flex;align-items:center;gap:8px;width:100%;height:40px;padding:0 16px;border:0;background:var(--alt);color:var(--text);font:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 16px;border-top:1px solid var(--divider)}
+.sl{display:flex;flex-direction:column;flex:1;min-width:0}
+.cbx{position:relative;width:220px}
+.cbx .in{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;cursor:pointer;gap:8px;background-image:var(--chev);background-repeat:no-repeat;background-position:right 12px center;background-size:14px;padding-right:34px}
+.cbx .in[aria-expanded="true"]{border-color:var(--p);box-shadow:0 0 0 3px var(--p-soft)}
+.cbx .pop{position:absolute;right:0;top:40px;z-index:5;width:100%;min-width:200px}
+/*DS v2 - unified control language*/
+.app{font:14px/1.5 'Be Vietnam Pro','Segoe UI',sans-serif}
+.side{flex:0 0 216px;max-width:216px}
+.main{flex:999 1 560px;padding:20px 24px;gap:16px}
+h1{font-size:22px;font-weight:700;letter-spacing:-.01em}h2{font-size:16px;font-weight:700}
+.btn{height:36px;padding:0 14px;gap:8px;border-radius:8px;border:1px solid var(--ctl);background:var(--surface);color:var(--text);font:inherit;font-size:13.5px;font-weight:500;white-space:nowrap;transition:background .12s,border-color .12s}
+.btn:hover{background:var(--hover);border-color:var(--input)}
+.btn:active{background:var(--alt)}
+.btn.p{background:var(--p);border-color:var(--p);color:var(--on-p);font-weight:600}
+.btn.p:hover{background:var(--p-hover);border-color:var(--p-hover)}.btn.p:active{background:var(--p-press);border-color:var(--p-press)}
+.btn.d{background:var(--danger);border-color:var(--danger);color:var(--on-danger);font-weight:600}
+.btn.d:hover{background:var(--danger-hover);border-color:var(--danger-hover)}
+.btn.g{background:transparent;border-color:transparent;color:var(--text2)}.btn.g:hover{background:var(--hover);border-color:transparent}
+.btn.sm{height:28px;padding:0 10px;font-size:12.5px;border-radius:6px}
+.btn.ic{width:36px;padding:0}.btn.ic.sm{width:28px}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;pointer-events:none}
+.in{height:36px;padding:0 12px;border:1px solid var(--input);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:13.5px}
+.in::placeholder{color:var(--muted);opacity:.8}
+.in:hover{border-color:var(--text2)}
+.in:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px var(--p-soft)}
+select.in{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:var(--chev);background-repeat:no-repeat;background-position:right 12px center;background-size:14px;cursor:pointer}
+input[type=checkbox],input[type=radio]{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:18px;height:18px;margin:0;border:1.5px solid var(--input);background:var(--surface);cursor:pointer;vertical-align:middle}
+input[type=checkbox]{border-radius:5px}input[type=radio]{border-radius:50%}
+input[type=checkbox]:hover,input[type=radio]:hover{border-color:var(--p)}
+input[type=checkbox]:checked,input[type=radio]:checked{background:var(--p);border-color:var(--p)}
+input[type=checkbox]:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:5px;height:10px;border:solid var(--on-p);border-width:0 2px 2px 0;transform:rotate(45deg)}
+input[type=radio]:checked::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--on-p)}
+.card{background:var(--surface);border:1px solid var(--stroke);border-radius:12px}
+.chip{height:32px;padding:0 14px;border-radius:16px;border:1px solid var(--ctl);background:var(--surface);color:var(--text2);font:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:background .12s}
+.chip:hover{background:var(--hover)}
+.chip[aria-pressed="true"]{background:var(--p-soft);border-color:var(--p);color:var(--p-text);font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--stroke)}
+.tab{height:38px;padding:0 14px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;margin-bottom:-1px}
+.tab:hover{color:var(--text)}
+.tab[aria-pressed="true"]{color:var(--p-text);border-bottom-color:var(--p)}
+.dh{height:36px;background:var(--alt);font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.dr{min-height:44px}
+.pick{min-height:48px}
+.gr{min-height:40px}.gt{min-height:40px}
+.tag{padding:2px 9px;border-radius:6px;font-size:12px;font-weight:600;line-height:1.4}
+.tag.info{background:var(--info-s);color:var(--info-t)}
+.tag.neu{background:var(--alt);color:var(--text2)}
+.tag.acc{background:var(--p-soft);color:var(--p-text)}
+.alert{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:10px;border:1px solid var(--stroke);background:var(--alt);color:var(--text2);font-size:13.5px}
+.alert b{color:var(--text)}
+.alert.info{background:var(--info-s);border-color:var(--info-t);color:var(--info-t)}
+.alert.ok{background:var(--ok-s);border-color:var(--ok-t);color:var(--ok-t)}
+.alert.warn{background:var(--warn-s);border-color:var(--warn-b);color:var(--warn-t)}
+.alert.bad{background:var(--bad-s);border-color:var(--bad-t);color:var(--bad-t)}
+.alert.acc{background:var(--p-soft);border-color:var(--p);color:var(--p-text)}
+.alert.info b,.alert.ok b,.alert.warn b,.alert.bad b,.alert.acc b{color:inherit}
+.toast{display:flex;gap:10px;width:340px;max-width:100%;padding:12px 14px 12px 16px;border-radius:10px;border:1px solid var(--stroke);border-left:4px solid var(--p);background:var(--surface);box-shadow:var(--sh-pop);font-size:13.5px}
+.toast.ok{border-left-color:var(--p)}.toast.warn{border-left-color:var(--warn-b)}.toast.bad{border-left-color:var(--danger)}.toast.info{border-left-color:var(--info-t)}
+.scrim{background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:24px}
+.dlg{width:430px;max-width:100%;padding:22px 24px 20px;border-radius:14px;border:1px solid var(--stroke);background:var(--surface);box-shadow:var(--sh-dlg)}
+.modal{border-radius:14px;border:1px solid var(--stroke);background:var(--surface);box-shadow:var(--sh-dlg);max-width:100%}
+.pop{border:1px solid var(--stroke);border-radius:10px;background:var(--surface);box-shadow:var(--sh-pop);padding:4px}
+.opt{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:6px;font-size:13.5px;color:var(--text);cursor:pointer;border:0;background:transparent;width:100%;text-align:left;font-family:inherit}
+.opt:hover{background:var(--hover)}.opt[aria-selected="true"]{background:var(--p-soft);color:var(--p-text);font-weight:600}
+.ring{width:28px;height:28px;border-radius:50%;border:3px solid var(--alt);border-top-color:var(--p);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pbar{height:6px;border-radius:3px;background:var(--alt);overflow:hidden}.pbar>i{display:block;height:100%;border-radius:3px;background:var(--p)}
+.swx{position:relative;flex:none;width:40px;height:22px;border-radius:11px;border:0;background:var(--sw-off);cursor:pointer;transition:background .15s;padding:0}
+.swx::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;transition:left .15s}
+.swx[aria-checked="true"]{background:var(--p)}.swx[aria-checked="true"]::after{left:21px;background:var(--on-p)}
+.stat{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid var(--stroke);background:var(--surface)}
+.stat .v{font-size:22px;font-weight:700;line-height:1.1}
+.ico{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:10px;background:var(--p-soft);color:var(--p-text)}
+.status{display:flex;align-items:center;justify-content:space-between;gap:12px;height:32px;padding:0 4px;font-size:12px;color:var(--muted)}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:36px 16px;text-align:center;color:var(--muted)}
+.empty b{color:var(--text);font-size:15px}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.cbx{position:relative}
+.cbx>.in{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;cursor:pointer;gap:8px;background-image:var(--chev);background-repeat:no-repeat;background-position:right 12px center;background-size:14px;padding-right:34px}
+.cbx>.in[aria-expanded="true"]{border-color:var(--p);box-shadow:0 0 0 3px var(--p-soft)}
+.dh,.dr{align-items:center}
+/*spacing v2: thoáng hơn, dễ dùng cho người không chuyên IT*/
+.main{padding:24px 28px;gap:20px}
+.row,.tb{gap:12px}
+.btn{height:38px;padding:0 18px;font-size:14px}
+.btn.sm{height:30px;padding:0 12px;font-size:13px}
+.btn.ic{width:38px;padding:0}.btn.ic.sm{width:30px;padding:0}
+.in,select.in{height:38px;font-size:14px}
+.chip{height:34px;padding:0 16px}
+.dh{height:40px}.dr{min-height:48px}
+.alert{padding:14px 16px}
+.toast{padding:14px 16px 14px 18px}
+/*v3: gần Windows Fluent, bớt bo tròn, bớt màu mảng*/
+.app{font-family:'Segoe UI Variable Text','Segoe UI','Be Vietnam Pro',sans-serif}
+.side{background:var(--side)}
+h1{font-size:24px;font-weight:600;letter-spacing:0}
+h2{font-size:16px;font-weight:600}
+.btn{height:36px;padding:0 16px;border-radius:6px;font-size:14px;font-weight:500}
+.btn.p,.btn.d{font-weight:500}
+.btn.sm{height:28px;padding:0 12px;border-radius:5px;font-size:13px}
+.btn.ic{width:36px;padding:0}.btn.ic.sm{width:28px;padding:0}
+.in,select.in{height:36px;border-radius:6px}
+.card,.stat{border-radius:8px}
+.chip{height:32px;border-radius:6px;padding:0 14px}
+.tag{border-radius:4px;font-weight:500}
+.alert,.toast,.pop{border-radius:8px}
+.dlg,.modal{border-radius:12px}
+.opt{border-radius:5px}
+.ico{background:none!important;width:auto!important;height:auto!important;border-radius:0!important}
+.dh{background:var(--surface);border-bottom:1px solid var(--stroke);font-weight:600;letter-spacing:0;font-size:12.5px}
+.stat .v{font-weight:600}
+</style>
+</helmet>
+<div class="app">
+<div class="side"><dc-import name="Sidebar" active="settings" hint-size="100%,900px"></dc-import></div>
+<main class="main">
+<div><h1>Cài đặt</h1><span class="sub">Hành vi và cấu hình ứng dụng. Mọi thay đổi được lưu và áp dụng ngay.</span></div>
+<div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<div class="tabs" role="tablist" aria-label="Nhóm cài đặt" style="gap: 4px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="7">
+<button type="button" class="tab" role="tab" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="display: inline-flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.icon }}"></path></svg>{{ t.label }}</button>
+</sc-for>
+</div>
+<div><h2>{{ title }}</h2><div class="sub sm">{{ desc }}</div></div>
+<sc-if value="{{ isUac }}" hint-placeholder-val="{{ false }}"><div class="alert info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.01"></path></svg><span>Ở quyền thường, Windows có thể hỏi UAC một lần khi bật hoặc tắt. Sau khi bật, các lần mở bình thường sẽ chuyển sang task quyền cao đã đăng ký.</span></div></sc-if>
+<sc-for list="{{ secs }}" as="s" hint-placeholder-count="3">
+<div class="card" style="overflow: visible">
+<button type="button" class="gt" aria-expanded="{{ s.open }}" onClick="{{ s.toggle }}" style="border-radius: 11px 11px 0 0">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{ s.rot }}"><path d="M9 6l6 6-6 6"></path></svg>
+<span>{{ s.title }}</span>
+</button>
+<sc-if value="{{ s.open }}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{ s.items }}" as="it" hint-placeholder-count="4">
+<div class="srow">
+<span class="sl"><span style="font-size: 13.5px">{{ it.label }}</span><span class="sub sm">{{ it.hint }}</span></span>
+<sc-if value="{{ it.isSwitch }}" hint-placeholder-val="{{ true }}"><button type="button" class="swx" role="switch" aria-checked="{{ it.on }}" aria-label="{{ it.label }}" onClick="{{ it.toggle }}"></button></sc-if>
+<sc-if value="{{ it.isCombo }}" hint-placeholder-val="{{ false }}">
+<div class="cbx">
+<button type="button" class="in" aria-haspopup="listbox" aria-expanded="{{ it.open }}" onClick="{{ it.openToggle }}"><span>{{ it.curLabel }}</span></button>
+<sc-if value="{{ it.open }}" hint-placeholder-val="{{ false }}">
+<div class="pop" role="listbox">
+<sc-for list="{{ it.opts }}" as="o" hint-placeholder-count="3">
+<button type="button" class="opt" role="option" aria-selected="{{ o.on }}" onClick="{{ o.pick }}"><span style="flex: 1">{{ o.t }}</span><sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if></button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ it.isNumber }}" hint-placeholder-val="{{ false }}"><input type="number" class="in" aria-label="{{ it.label }}" value="{{ it.value }}" onChange="{{ it.change }}" style="width: 110px"></sc-if>
+<sc-if value="{{ it.isText }}" hint-placeholder-val="{{ false }}"><span class="row" style="flex-wrap: nowrap; gap: 8px"><input type="text" class="in" aria-label="{{ it.label }}" value="{{ it.value }}" onChange="{{ it.change }}" style="width: 220px"><span class="btn">Duyệt</span></span></sc-if>
+<sc-if value="{{ it.isButton }}" hint-placeholder-val="{{ false }}"><span class="btn {{ it.cls }}">{{ it.btn }}</span></sc-if>
+<sc-if value="{{ it.isInfo }}" hint-placeholder-val="{{ false }}"><span class="b" style="font-size: 13.5px">{{ it.value }}</span></sc-if>
+</div>
+</sc-for>
+</sc-if>
+</div>
+</sc-for>
+<div class="row" style="justify-content: flex-end">
+<button type="button" class="btn">Nhập cài đặt</button>
+<button type="button" class="btn">Xuất cài đặt</button>
+<button type="button" class="btn">Khôi phục mặc định</button>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1050,"height":900}}'>
+class Component extends DCLogic {
+state = { tab: 'ui', vals: {}, shut: {}, openId: '' };
+renderVals() {
+const sw = (id, label, def, hint) => ({ id, type: 'w', label, def, hint: hint || '' });
+const co = (id, label, opts, def, hint) => ({ id, type: 'c', label, opts, def, hint: hint || '' });
+const nu = (id, label, def, hint) => ({ id, type: 'n', label, def, hint: hint || '' });
+const pa = (id, label, def, hint) => ({ id, type: 'p', label, def, hint: hint || '' });
+const bt = (id, label, btn, hint, cls) => ({ id, type: 'b', label, btn, hint: hint || '', cls: cls || '' });
+const inf = (id, label, def) => ({ id, type: 'i', label, def, hint: '' });
+const S = (id, title, items) => ({ id, title, items });
+const TABS = [
+{ id: 'ui', label: 'Giao diện', h: 'Ngôn ngữ và giao diện', icon: 'M12 3a9 9 0 1 0 0 18c1.7 0 2-1 1.4-2-.6-1 0-2 1.3-2H17a4 4 0 0 0 4-4 9 9 0 0 0-9-10z', desc: 'Ngôn ngữ, chế độ màu và cách hiển thị.', secs: [
+S('ui1', 'Ngôn ngữ và giao diện', [
+co('lang', 'Ngôn ngữ hiển thị', [['vi', 'Tiếng Việt'], ['en', 'English'], ['de', 'Deutsch'], ['fr', 'Français'], ['it', 'Italiano'], ['ru', 'Русский'], ['zh', '简体中文']], 'vi', 'Áp dụng ngay, không cần khởi động lại.'),
+co('theme', 'Chế độ giao diện', [['light', 'Sáng'], ['dark', 'Tối'], ['sys', 'Theo Windows']], 'light', 'Đổi bảng màu tức thời cho toàn bộ ứng dụng.')
+])] },
+{ id: 'rm', label: 'Hành vi', h: 'Hành vi và bảo vệ', icon: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', desc: 'Cách ứng dụng gỡ cài đặt và mức bảo vệ mặc định.', secs: [
+S('rm1', 'Khi gỡ cài đặt', [
+sw('hide', 'Ẩn thành phần hệ thống', true, 'Loại bỏ các gói hệ thống cài sẵn của Windows (thường không thể gỡ).'),
+sw('quiet', 'Ưu tiên gỡ không giao diện (Quiet)', false, 'Tự truyền tham số gỡ ẩn khi ứng dụng hỗ trợ.'),
+sw('confirm', 'Xác nhận trước khi gỡ cài đặt', true, 'Hiện hộp thoại xác nhận trước khi thực hiện.'),
+sw('kill', 'Tự động đóng tiến trình đang chạy', true, 'Đóng các tiến trình đang giữ file trước khi gỡ.'),
+sw('restore', 'Tạo điểm khôi phục hệ thống', false, 'Tạo Restore Point trước khi xóa để phòng rủi ro.')
+])] },
+{ id: 'dc', label: 'Dọn dẹp', h: 'Dọn dẹp tàn dư', icon: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13', desc: 'Deep Clean và Thùng rác.', secs: [
+S('dc1', 'Deep Clean', [
+sw('deep', 'Quét tàn dư sau khi gỡ cài đặt', true, 'Tự mở Deep Clean khi trình gỡ hoàn tất.'),
+sw('bin', 'Đưa file đã xóa vào Thùng rác', true, 'Chuyển vào Thùng rác thay vì xóa vĩnh viễn.')
+])] },
+{ id: 'uac', label: 'Bỏ qua UAC', icon: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', desc: 'Chạy quyền Administrator qua Task Scheduler.', secs: [
+S('uac1', 'Task Scheduler', [
+sw('uac', 'Bỏ qua xác nhận UAC qua Task Scheduler', false, 'Đăng ký task chạy theo yêu cầu với quyền cao nhất (ZidimiUninstaller_NoUAC).'),
+bt('lnk', 'Tạo phím tắt bỏ qua UAC trên Desktop', 'Tạo phím tắt', 'Mở ứng dụng lập tức với full quyền Admin.')
+])] },
+{ id: 'data', label: 'Dữ liệu', h: 'Dữ liệu và bộ nhớ đệm', icon: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6', desc: 'Nạp lại dữ liệu và xóa cache biểu tượng.', secs: [
+S('da1', 'Dữ liệu', [
+bt('reload', 'Nạp lại tất cả dữ liệu', 'Nạp lại', 'Nạp lại toàn bộ module.'),
+bt('icon', 'Xóa bộ nhớ đệm Icon', 'Xóa cache', 'Xóa cache biểu tượng ứng dụng.', 'd')
+]),
+S('da2', 'Vị trí lưu', [inf('p1', 'Cài đặt', '%LocalAppData%\\Zidimi\\Uninstaller\\settings.json')])] },
+{ id: 'mon', label: 'Giám sát', h: 'Giám sát cài đặt', icon: 'M3 12h4l3-8 4 16 3-8h4', desc: 'Tùy chọn theo dõi bộ cài (đề xuất thêm).', secs: [
+S('mo1', 'Chế độ', [co('mmode', 'Khi phát hiện bộ cài', [['ask', 'Hỏi tôi'], ['auto', 'Tự động theo dõi'], ['off', 'Tắt']], 'ask')]),
+S('mo2', 'Lưu trữ', [nu('keep', 'Giữ log trong (ngày)', 180), pa('logdir', 'Thư mục log', '%LocalAppData%\\Zidimi\\Uninstaller\\InstallMonitor\\Logs')])] },
+{ id: 'about', label: 'Giới thiệu', icon: 'M12 11v6M12 7.5v.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', desc: 'Thông tin phiên bản.', secs: [
+S('ab1', 'Zidimi Uninstaller', [inf('v', 'Phiên bản', '2.1.0'), inf('fw', 'Nền tảng', 'WPF, .NET 8.0'), inf('lic', 'Giấy phép', 'MIT (Trademark Protected)')])] }
+];
+const { tab, vals, shut, openId } = this.state;
+const cur = TABS.find((t) => t.id === tab);
+const get = (it) => vals[it.id] !== undefined ? vals[it.id] : it.def;
+const put = (id, v) => this.setState({ vals: { ...vals, [id]: v }, openId: '' });
+const secs = cur.secs.map((s) => {
+const open = !shut[s.id];
+return {
+title: s.title, open, rot: open ? 'rotate(90deg)' : 'rotate(0deg)', toggle: () => this.setState({ shut: { ...shut, [s.id]: open } }),
+items: s.items.map((it) => {
+const v = get(it);
+const opts = (it.opts || []).map(([ov, ot]) => ({ v: ov, t: ot, on: v === ov, pick: () => put(it.id, ov) }));
+const sel = opts.find((o) => o.on);
+return {
+label: it.label, hint: it.hint, value: v, on: !!v, cls: it.cls || '', btn: it.btn || '',
+isSwitch: it.type === 'w', isCombo: it.type === 'c', isNumber: it.type === 'n', isText: it.type === 'p', isButton: it.type === 'b', isInfo: it.type === 'i',
+toggle: () => put(it.id, !v), change: (e) => put(it.id, e.target.value),
+open: openId === it.id, openToggle: () => this.setState({ openId: openId === it.id ? '' : it.id }),
+opts, curLabel: sel ? sel.t : ''
+};
+})
+};
+});
+const tabs = TABS.map((t) => ({ label: t.label, icon: t.icon, on: t.id === tab, pick: () => this.setState({ tab: t.id, openId: '' }) }));
+return { tabs, secs, title: cur.h || cur.label, desc: cur.desc, isUac: tab === 'uac' };
+}
+}
+</script>
+</body>
+</html>

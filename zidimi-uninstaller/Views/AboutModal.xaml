@@ -6,96 +6,116 @@
              xmlns:controls="clr-namespace:Zidimi.Uninstaller.Controls"
              xmlns:services="clr-namespace:Zidimi.Uninstaller.Infrastructure.Localization"
              mc:Ignorable="d"
-             d:DesignHeight="480" d:DesignWidth="620">
-    <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="18"
-            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
-            Padding="24" Width="580" MaxWidth="620"
-            HorizontalAlignment="Center" VerticalAlignment="Center">
-        <Border.Effect>
-            <DropShadowEffect BlurRadius="20" ShadowDepth="4" Opacity="0.18" Color="{DynamicResource ShadowColor}"/>
-        </Border.Effect>
-
-        <StackPanel>
-            <!-- Header with Logo and App Name -->
-            <Grid Margin="0,0,0,20">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-
-                <!-- App Icon Container -->
-                <Border Width="56" Height="56" CornerRadius="14" Background="{DynamicResource SurfaceSecondaryBrush}"
-                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
-                        VerticalAlignment="Center">
-                    <Image Source="/icon_all_res.ico" Width="38" Height="38"
-                           Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
-                </Border>
-
-                <!-- Title & Version Badges -->
-                <StackPanel Grid.Column="1" Margin="18,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Text="Zidimi Uninstaller" FontSize="20" FontWeight="Bold"
-                               Foreground="{DynamicResource TextPrimaryBrush}"/>
-                    <WrapPanel Margin="0,6,0,0">
-                        <controls:ZidimiBadge Content="{Binding AppVersion, StringFormat=v{0}}" Variant="Accent"/>
-                        <controls:ZidimiBadge Content="Windows 64-bit" Variant="Neutral" Margin="6,0,0,0"/>
-                        <controls:ZidimiBadge Content=".NET 8.0 WPF" Variant="Info" Margin="6,0,0,0"/>
-                    </WrapPanel>
+             d:DesignHeight="420" d:DesignWidth="560">
+    <StackPanel>
+        <!-- Header: logo + tên + tag phiên bản/nền tảng + nút đóng -->
+        <Grid Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Path Grid.Column="0" Width="30" Height="30" Data="M11,11 H25 L11,25 H25"
+                  Stroke="{DynamicResource AccentTextBrush}" StrokeThickness="3.5"
+                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                  VerticalAlignment="Top" Margin="0,2,16,0"/>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock Text="Zidimi Uninstaller" FontSize="18" FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="4" Padding="9,2">
+                        <TextBlock Text="{Binding AppVersion}" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource AccentTextBrush}"
+                                   FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                    </Border>
+                    <Border Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="4" Padding="9,2" Margin="6,0,0,0">
+                        <TextBlock Text="Windows 64-bit" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                    </Border>
                 </StackPanel>
+            </StackPanel>
+            <controls:ZidimiIconButton Grid.Column="2" Icon="{StaticResource StrokeIconClose}"
+                                       Command="{Binding CloseAboutCommand}"
+                                       VerticalAlignment="Top"
+                                       ToolTip="{Binding [Lng.About.Close], Source={x:Static services:LanguageManager.Instance}}"/>
+        </Grid>
 
-                <!-- Close Icon Button -->
-                <controls:ZidimiIconButton Grid.Column="2" Icon="{StaticResource StrokeIconClose}"
-                                      Command="{Binding CloseAboutCommand}"
-                                      ToolTip="{Binding [Lng.Apps.CloseTooltip], Source={x:Static services:LanguageManager.Instance}}"/>
-            </Grid>
+        <!-- Mô tả -->
+        <TextBlock Text="{Binding [Lng.About.Description], Source={x:Static services:LanguageManager.Instance}}"
+                   FontSize="13.5"
+                   Foreground="{DynamicResource TextSecondaryBrush}"
+                   FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                   TextWrapping="Wrap"/>
 
-            <!-- Description -->
-            <TextBlock Text="{Binding [Lng.About.Tagline], Source={x:Static services:LanguageManager.Instance}}"
-                       FontSize="13.5" LineHeight="20" Foreground="{DynamicResource TextSecondaryBrush}"
-                       TextWrapping="Wrap" Margin="2,0,2,18"/>
+        <!-- Thông tin: 2 cột x 2 hàng -->
+        <Grid Margin="0,18,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,12,0">
+                <TextBlock Text="{Binding [Lng.About.AuthorLabel], Source={x:Static services:LanguageManager.Instance}}"
+                           FontSize="12" Foreground="{DynamicResource TextTertiaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                <TextBlock Text="khanh779-9" FontSize="13.5" Margin="0,2,0,0"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+            </StackPanel>
+            <StackPanel Grid.Row="0" Grid.Column="1">
+                <TextBlock Text="{Binding [Lng.About.LicenseLabel], Source={x:Static services:LanguageManager.Instance}}"
+                           FontSize="12" Foreground="{DynamicResource TextTertiaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                <TextBlock Text="MIT" FontSize="13.5" Margin="0,2,0,0"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,14,12,0">
+                <TextBlock Text="{Binding [Lng.About.PlatformLabel], Source={x:Static services:LanguageManager.Instance}}"
+                           FontSize="12" Foreground="{DynamicResource TextTertiaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                <TextBlock Text="Windows 10, 11" FontSize="13.5" Margin="0,2,0,0"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,14,0,0">
+                <TextBlock Text="{Binding [Lng.About.FrameworkLabel], Source={x:Static services:LanguageManager.Instance}}"
+                           FontSize="12" Foreground="{DynamicResource TextTertiaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                <TextBlock Text=".NET 8.0 Desktop Runtime" FontSize="13.5" Margin="0,2,0,0"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+            </StackPanel>
+        </Grid>
 
-            <Separator Height="1" Background="{DynamicResource BorderBrush}" Margin="0,0,0,18"/>
-
-            <!-- Information Matrix Cards -->
-            <UniformGrid Columns="2" Margin="0,0,0,20">
-                <StackPanel Margin="0,0,14,0">
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.About.AuthorLabel], Source={x:Static services:LanguageManager.Instance}}" Value="khanh779-9"/>
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.About.LicenseLabel], Source={x:Static services:LanguageManager.Instance}}" Value="MIT (Trademark Protected)"/>
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.About.PlatformLabel], Source={x:Static services:LanguageManager.Instance}}" Value="Windows 10 / 11"/>
-                </StackPanel>
-                <StackPanel Margin="14,0,0,0">
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.About.FrameworkLabel], Source={x:Static services:LanguageManager.Instance}}" Value=".NET 8.0 Desktop Runtime"/>
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.About.ArchitectureLabel], Source={x:Static services:LanguageManager.Instance}}" Value="x64 (64-bit Architecture)"/>
-                    <controls:ZidimiInfoRow Label="{Binding [Lng.About.StatusLabel], Source={x:Static services:LanguageManager.Instance}}" Value="Official Release"/>
-                </StackPanel>
-            </UniformGrid>
-
-            <Separator Height="1" Background="{DynamicResource BorderBrush}" Margin="0,0,0,20"/>
-
-            <!-- Footer Action Links & Close Button -->
+        <!-- Footer hành động -->
+        <Border Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="8" Padding="12" Margin="0,20,0,0">
             <Grid>
                 <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-
-                <!-- External Links -->
-                <WrapPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
-                    <controls:ZidimiButton Content="GitHub" Variant="Ghost" Icon="{StaticResource StrokeIconLaunch}"
-                                      Command="{Binding OpenGitHubCommand}" Margin="0,0,6,0"/>
-                    <controls:ZidimiButton Content="{Binding [Lng.About.ReleasesBtn], Source={x:Static services:LanguageManager.Instance}}"
-                                      Variant="Ghost" Icon="{StaticResource StrokeIconExternal}"
-                                      Command="{Binding OpenReleasesCommand}" Margin="0,0,6,0"/>
-                    <controls:ZidimiButton Content="{Binding [Lng.About.IssuesBtn], Source={x:Static services:LanguageManager.Instance}}"
-                                      Variant="Ghost" Icon="{StaticResource StrokeIconWarning}"
-                                      Command="{Binding OpenIssuesCommand}"/>
-                </WrapPanel>
-
-                <!-- Close Button -->
-                <controls:ZidimiButton Grid.Column="1" Content="{Binding [Lng.Apps.Close], Source={x:Static services:LanguageManager.Instance}}"
-                                  Variant="Secondary" HorizontalAlignment="Right"
-                                  Command="{Binding CloseAboutCommand}" MinWidth="90"/>
+                <Button Grid.Column="0" Content="{Binding [Lng.About.GitHub], Source={x:Static services:LanguageManager.Instance}}"
+                        Style="{StaticResource Template.Button.Secondary}"
+                        Command="{Binding OpenGitHubCommand}"/>
+                <Button Grid.Column="1" Content="{Binding [Lng.About.ReleasesBtn], Source={x:Static services:LanguageManager.Instance}}"
+                        Style="{StaticResource Template.Button.Secondary}"
+                        Command="{Binding OpenReleasesCommand}" Margin="8,0,0,0"/>
+                <Button Grid.Column="2" Content="{Binding [Lng.About.IssuesBtn], Source={x:Static services:LanguageManager.Instance}}"
+                        Style="{StaticResource Template.Button.Secondary}"
+                        Command="{Binding OpenIssuesCommand}" Margin="8,0,0,0"/>
+                <Button Grid.Column="4" Content="{Binding [Lng.About.Close], Source={x:Static services:LanguageManager.Instance}}"
+                        Style="{StaticResource Template.Button.Primary}"
+                        Command="{Binding CloseAboutCommand}"/>
             </Grid>
-        </StackPanel>
-    </Border>
+        </Border>
+    </StackPanel>
 </UserControl>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sidebar</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+:root{--bg:#F5F8F7;--surface:#FFFFFF;--alt:#ECF1EF;--hover:#F1F5F4;--stroke:#DDE5E2;--divider:#E8EEEC;--ctl:#C5D1CD;--input:#6B7F77;--text:#0F1A16;--text2:#33443D;--muted:#4E625A;--p:#0C8466;--p-hover:#0A7458;--p-press:#086349;--on-p:#FFFFFF;--p-text:#0A6E55;--p-soft:#E1F5EE;--danger:#B42318;--warn-t:#7A4700;--warn-s:#FFF0D6;--side:#EBF1EE}
+body{margin:0}*{box-sizing:border-box}
+.nav{flex:1;display:flex;flex-direction:column;gap:2px;padding:16px 10px 12px;background:var(--side,var(--surface));color:var(--text);font:14px/1.45 'Segoe UI Variable Text','Segoe UI','Be Vietnam Pro',sans-serif}
+.sm{font-size:12px}
+.ni{display:flex;align-items:center;gap:10px;height:38px;padding:0 10px;border-radius:6px;text-decoration:none;font-size:13.5px}
+.ni:hover{background:rgba(15,26,22,.05)}
+.tag{display:inline-block;padding:1px 8px;border-radius:6px;font-size:11.5px;font-weight:600}
+.warn{background:var(--warn-s);color:var(--warn-t)}
+.gh2{display:flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:var(--muted);font:inherit;font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.gh2:hover{background:rgba(15,26,22,.05)}
+.fb{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--text2);font:inherit;font-size:13px;cursor:pointer;text-align:left}
+.fb:hover{background:rgba(15,26,22,.05)}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+</style>
+</helmet>
+<nav class="nav" aria-label="Menu chính">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px 14px">
+<svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" style="fill: var(--p)"></rect><path d="M11 11h14L11 25h14" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div style="display: flex; flex-direction: column; line-height: 1.25"><strong style="font-size: 15px">Zidimi</strong><span class="sm" style="color: var(--muted)">Uninstaller</span></div>
+</div>
+<sc-for list="{{ top }}" as="i" hint-placeholder-count="1">
+<a href="{{ i.href }}" class="ni" style="background: {{ i.bg }}; color: {{ i.fg }}; font-weight: {{ i.weight }}; box-shadow: {{ i.ind }}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ i.icon }}"></path></svg>
+<span style="flex: 1">{{ i.label }}</span>
+</a>
+</sc-for>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 2px; margin-top: 6px">
+<button type="button" class="gh2" aria-expanded="{{ g.open }}" onClick="{{ g.toggle }}">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{ g.rot }}"><path d="M9 6l6 6-6 6"></path></svg>
+<span>{{ g.label }}</span>
+</button>
+<sc-if value="{{ g.open }}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{ g.items }}" as="i" hint-placeholder-count="4">
+<a href="{{ i.href }}" class="ni" style="background: {{ i.bg }}; color: {{ i.fg }}; font-weight: {{ i.weight }}; box-shadow: {{ i.ind }}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ i.icon }}"></path></svg>
+<span style="flex: 1">{{ i.label }}</span>
+<sc-if value="{{ i.hasBadge }}" hint-placeholder-val="{{ false }}"><span class="tag warn">{{ i.badge }}</span></sc-if>
+</a>
+</sc-for>
+</sc-if>
+</div>
+</sc-for>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 2px; padding-top: 10px; border-top: 1px solid var(--stroke)">
+<a href="Settings.dc.html" class="ni" style="background: {{ setBg }}; color: {{ setFg }}; font-weight: {{ setWeight }}; box-shadow: {{ setInd }}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"></path></svg>
+<span>Cài đặt</span>
+</a>
+<a href="About.dc.html" class="ni" style="background: {{ abBg }}; color: {{ abFg }}; font-weight: {{ abWeight }}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.01"></path></svg>
+<span>Thông tin phần mềm</span>
+</a>
+</div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["dash","health","apps","store","winget","features","startup","ext","monitor","leftover","history","settings"],"default":"apps"},"$preview":{"width":216,"height":760}}'>
+class Component extends DCLogic {
+state = { open: {} };
+renderVals() {
+const active = this.props.active ?? 'apps';
+const it = (id, label, href, icon, badge) => ({
+label, href, icon, badge: badge || '', hasBadge: !!badge,
+bg: id === active ? 'var(--p-soft)' : 'transparent', fg: id === active ? 'var(--p-text)' : 'var(--text2)', weight: id === active ? 600 : 500, ind: 'none'
+});
+const top = [it('dash', 'Tổng quan', 'Dashboard.dc.html', 'M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z')];
+const mk = (id, label, items) => { const open = this.state.open[id] !== false; return { label, items, open, rot: open ? 'rotate(90deg)' : 'rotate(0deg)', toggle: () => this.setState({ open: { ...this.state.open, [id]: !open } }) }; };
+const groups = [
+mk('g1', 'Gỡ cài đặt', [
+it('apps', 'Ứng dụng đã cài', 'Main.dc.html', 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'),
+it('store', 'Ứng dụng Store', 'Store.dc.html', 'M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0'),
+it('winget', 'Gói WinGet / Scoop', 'WinGet.dc.html', 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9'),
+it('features', 'Tính năng Windows', 'Features.dc.html', 'M3 6h18M3 12h18M3 18h18M8 4v4M16 10v4M10 16v4')
+]),
+mk('g2', 'Bảo trì và công cụ', [
+it('health', 'Tình trạng phần mềm', 'Health.dc.html', 'M12 20s-8-4.5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6.5-8 11-8 11z', '49'),
+it('startup', 'Khởi động', 'Startup.dc.html', 'M12 3v9M7 6a8 8 0 1 0 10 0'),
+it('ext', 'Tiện ích trình duyệt', 'Extensions.dc.html', 'M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4h-4v-2a2 2 0 1 0-4 0v2H6v-4h2a2 2 0 1 0 0-4H6V6h4z'),
+it('monitor', 'Giám sát cài đặt', 'Monitor.dc.html', 'M3 12h4l3-8 4 16 3-8h4'),
+it('leftover', 'Dọn dấu vết', 'Leftover.dc.html', 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'),
+it('history', 'Lịch sử', 'History.dc.html', 'M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2')
+])
+];
+return { top, groups, abBg: 'transparent', abFg: 'var(--text2)', abWeight: 500, setBg: active === 'settings' ? 'var(--p-soft)' : 'transparent', setFg: active === 'settings' ? 'var(--p-text)' : 'var(--text2)', setInd: 'none', setWeight: active === 'settings' ? 600 : 500 };
+}
+}
+</script>
+</body>
+</html>

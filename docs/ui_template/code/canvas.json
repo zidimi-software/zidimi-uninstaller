@@ -1,0 +1,320 @@
+{
+  "artboards": [
+    {
+      "file": "LightSpec.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1000,
+      "h": 5600,
+      "title": "Quy chuẩn thiết kế light theme (cho agent AI)",
+      "expand": "fill",
+      "print": "flow",
+      "page": "light"
+    },
+    {
+      "file": "DarkSpec.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1000,
+      "h": 5600,
+      "title": "Quy chuẩn thiết kế dark theme (cho agent AI)",
+      "expand": "fill",
+      "print": "flow",
+      "page": "dark"
+    },
+    {
+      "file": "Dashboard.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1050,
+      "h": 900,
+      "title": "1. Tổng quan",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Health.dc.html",
+      "x": 1130,
+      "y": 0,
+      "w": 1050,
+      "h": 900,
+      "title": "2. Tình trạng phần mềm",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Main.dc.html",
+      "x": 2260,
+      "y": 0,
+      "w": 1050,
+      "h": 1000,
+      "title": "3. Ứng dụng đã cài",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Store.dc.html",
+      "x": 0,
+      "y": 1120,
+      "w": 1050,
+      "h": 800,
+      "title": "4. Ứng dụng Store",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "WinGet.dc.html",
+      "x": 1130,
+      "y": 1120,
+      "w": 1050,
+      "h": 760,
+      "title": "5. Gói WinGet / Scoop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Features.dc.html",
+      "x": 2260,
+      "y": 1120,
+      "w": 1050,
+      "h": 960,
+      "title": "6. Tính năng Windows",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Startup.dc.html",
+      "x": 0,
+      "y": 2200,
+      "w": 1050,
+      "h": 900,
+      "title": "7. Khởi động",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Extensions.dc.html",
+      "x": 1130,
+      "y": 2200,
+      "w": 1050,
+      "h": 960,
+      "title": "8. Tiện ích trình duyệt",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Monitor.dc.html",
+      "x": 2260,
+      "y": 2200,
+      "w": 1050,
+      "h": 1500,
+      "title": "9. Giám sát cài đặt",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Leftover.dc.html",
+      "x": 0,
+      "y": 3820,
+      "w": 1050,
+      "h": 1000,
+      "title": "10. Dọn dấu vết",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "History.dc.html",
+      "x": 1130,
+      "y": 3820,
+      "w": 1050,
+      "h": 800,
+      "title": "11. Lịch sử",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Settings.dc.html",
+      "x": 2260,
+      "y": 3820,
+      "w": 1050,
+      "h": 900,
+      "title": "12. Cài đặt",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "AppDetails.dc.html",
+      "x": 0,
+      "y": 4940,
+      "w": 1050,
+      "h": 700,
+      "title": "Modal: Chi tiết ứng dụng",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "StartupDetails.dc.html",
+      "x": 1130,
+      "y": 4940,
+      "w": 1050,
+      "h": 700,
+      "title": "Modal: Chi tiết mục khởi động",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "About.dc.html",
+      "x": 2260,
+      "y": 4940,
+      "w": 1050,
+      "h": 620,
+      "title": "Modal: Thông tin phần mềm",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "DeepClean.dc.html",
+      "x": 0,
+      "y": 5760,
+      "w": 1050,
+      "h": 700,
+      "title": "Modal: Dọn dẹp sâu tàn dư",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "DialogConfirm.dc.html",
+      "x": 1130,
+      "y": 5760,
+      "w": 1050,
+      "h": 520,
+      "title": "Dialog: Xác nhận nguy hiểm",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "DialogQuestion.dc.html",
+      "x": 2260,
+      "y": 5760,
+      "w": 1050,
+      "h": 520,
+      "title": "Dialog: Câu hỏi thường",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "DialogResult.dc.html",
+      "x": 0,
+      "y": 6580,
+      "w": 1050,
+      "h": 520,
+      "title": "Dialog: Thông báo kết quả",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Toast.dc.html",
+      "x": 1130,
+      "y": 6580,
+      "w": 1050,
+      "h": 560,
+      "title": "Toast: Thông báo nhanh",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Banner.dc.html",
+      "x": 2260,
+      "y": 6580,
+      "w": 1050,
+      "h": 620,
+      "title": "Banner và alert",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Loading.dc.html",
+      "x": 0,
+      "y": 7320,
+      "w": 1050,
+      "h": 420,
+      "title": "Lớp phủ đang xử lý",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "EmptyStates.dc.html",
+      "x": 1130,
+      "y": 7320,
+      "w": 1050,
+      "h": 900,
+      "title": "Trạng thái rỗng",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Batch.dc.html",
+      "x": 0,
+      "y": 8340,
+      "w": 1050,
+      "h": 960,
+      "title": "Thêm: Gỡ hàng loạt",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Force.dc.html",
+      "x": 1130,
+      "y": 8340,
+      "w": 1050,
+      "h": 900,
+      "title": "Thêm: Gỡ cưỡng bức",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Tools.dc.html",
+      "x": 2260,
+      "y": 8340,
+      "w": 1050,
+      "h": 900,
+      "title": "Thêm: Công cụ",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Hunter.dc.html",
+      "x": 0,
+      "y": 9420,
+      "w": 1050,
+      "h": 700,
+      "title": "Thêm: Hunter overlay",
+      "is_interactive": true
+    },
+    {
+      "file": "Sidebar.dc.html",
+      "x": 1130,
+      "y": 9420,
+      "w": 216,
+      "h": 760,
+      "title": "Thành phần: Sidebar"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [
+    {
+      "id": "screens",
+      "name": "Màn hình"
+    },
+    {
+      "id": "light",
+      "name": "Quy chuẩn thiết kế light theme (cho agent AI)"
+    },
+    {
+      "id": "dark",
+      "name": "Quy chuẩn thiết kế dark theme (cho agent AI)"
+    }
+  ]
+}

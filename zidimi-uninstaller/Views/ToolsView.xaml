@@ -1,0 +1,21 @@
+<UserControl x:Class="Zidimi.Uninstaller.Views.ToolsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.openxmlformats.org/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="700" d:DesignWidth="900">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Style="{StaticResource Template.Card}"
+                Padding="20">
+            <TextBlock Text="Màn hình Công cụ đang được xây dựng giao diện theo template."
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+        </Border>
+    </Grid>
+</UserControl>

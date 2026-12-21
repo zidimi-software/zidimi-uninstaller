@@ -28,4 +28,13 @@ public class ZidimiNavButton : Button
         get => (bool)GetValue(IsActiveProperty);
         set => SetValue(IsActiveProperty, value);
     }
+
+    public static readonly DependencyProperty BadgeProperty =
+        DependencyProperty.Register(nameof(Badge), typeof(string), typeof(ZidimiNavButton), new PropertyMetadata(string.Empty));
+
+    public string Badge
+    {
+        get => (string)GetValue(BadgeProperty);
+        set => SetValue(BadgeProperty, value);
+    }
 }

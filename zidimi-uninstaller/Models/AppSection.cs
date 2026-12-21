@@ -18,5 +18,9 @@ public enum AppSection
     Leftovers,
     RecoveryVault,
     History,
-    Settings
+    Settings,
+    Batch,
+    Force,
+    Tools,
+    Hunter
 }

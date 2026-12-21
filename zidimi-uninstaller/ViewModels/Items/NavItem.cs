@@ -21,4 +21,11 @@ public class NavItem : ObservableObject
         get => _isActive;
         set => SetProperty(ref _isActive, value);
     }
+
+    private string _badge = string.Empty;
+    public string Badge
+    {
+        get => _badge;
+        set => SetProperty(ref _badge, value);
+    }
 }

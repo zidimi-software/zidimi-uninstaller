@@ -3,157 +3,32 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:controls="clr-namespace:Zidimi.Uninstaller.Controls"
-             xmlns:models="clr-namespace:Zidimi.Uninstaller.Models"
              xmlns:services="clr-namespace:Zidimi.Uninstaller.Infrastructure.Localization"
              mc:Ignorable="d"
-             d:DesignHeight="600" d:DesignWidth="800">
-    <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="16" BorderBrush="{DynamicResource BorderBrush}"
-            BorderThickness="1" Padding="20" MaxWidth="700" MaxHeight="560">
-        <Border.Effect>
-            <DropShadowEffect BlurRadius="16" ShadowDepth="3" Opacity="0.14" Color="{DynamicResource ShadowColor}"/>
-        </Border.Effect>
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
+             d:DesignHeight="260" d:DesignWidth="700">
+    <StackPanel>
+        <TextBlock Text="{Binding [Lng.DeepClean.Title], Source={x:Static services:LanguageManager.Instance}}"
+                   FontSize="18" FontWeight="SemiBold"
+                   Foreground="{DynamicResource TextPrimaryBrush}"
+                   FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                   Margin="0,0,0,16"/>
 
-            <!-- Header -->
-            <Grid Grid.Row="0" Margin="0,0,0,16">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
+        <TextBlock Text="{Binding [Lng.DeepClean.Description], Source={x:Static services:LanguageManager.Instance}}"
+                   FontSize="13.5"
+                   Foreground="{DynamicResource TextSecondaryBrush}"
+                   FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                   TextWrapping="Wrap"
+                   Margin="0,0,0,20"/>
 
-                <Border Width="44" Height="44" CornerRadius="12" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Center">
-                    <Path Data="{StaticResource StrokeIconTrash}" Fill="Transparent" Stroke="{DynamicResource AccentBrush}"
-                          StrokeThickness="1.8" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                          Stretch="Uniform" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                </Border>
+        <Button Content="{Binding [Lng.DeepClean.Scan], Source={x:Static services:LanguageManager.Instance}}"
+                Style="{StaticResource Template.Button.Primary}"
+                Command="{Binding ScanCommand}"
+                HorizontalAlignment="Left"/>
 
-                <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Text="{Binding HeaderTitle}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                    <TextBlock Text="{Binding FoundSummaryText}" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0"/>
-                </StackPanel>
-
-                <controls:ZidimiIconButton Grid.Column="2" Icon="{StaticResource StrokeIconClose}"
-                                      Command="{Binding CloseCommand}"
-                                      ToolTip="{Binding [Lng.DeepClean.Skip], Source={x:Static services:LanguageManager.Instance}}"/>
-            </Grid>
-
-            <!-- Items List -->
-            <Border Grid.Row="1" Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="10" Padding="8" Margin="0,0,0,16">
-                <ListBox ItemsSource="{Binding Items}"
-                         Background="Transparent" BorderThickness="0"
-                         ScrollViewer.VerticalScrollBarVisibility="Auto">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate DataType="{x:Type models:LeftoverItem}">
-                            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="8" Padding="10,8" Margin="0,3">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-
-                                    <controls:ZidimiCheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                                        VerticalAlignment="Center" Margin="0,0,12,0"/>
-
-                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13"
-                                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                            <TextBlock Text="{Binding FormattedSize, StringFormat=' ({0})'}"
-                                                       FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"
-                                                       Visibility="{Binding FormattedSize, Converter={StaticResource NotNullToVis}}"/>
-                                        </StackPanel>
-                                        <TextBlock Text="{Binding Evidence}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"
-                                                   Margin="0,2,0,0" TextTrimming="CharacterEllipsis"
-                                                   ToolTip="{Binding Evidence}"/>
-                                        <TextBlock Text="{Binding Path}" FontSize="10.8" Foreground="{DynamicResource TextTertiaryBrush}"
-                                                   Margin="0,2,0,0" TextTrimming="CharacterEllipsis"
-                                                   ToolTip="{Binding Path}"/>
-                                    </StackPanel>
-
-                                    <controls:ZidimiBadge Grid.Column="2" Content="{Binding TypeText}" Variant="Neutral"
-                                                     VerticalAlignment="Center" Margin="10,0"/>
-
-                                    <StackPanel Grid.Column="3" VerticalAlignment="Center">
-                                        <controls:ZidimiBadge Content="{Binding ConfidenceText}"
-                                                         Variant="{Binding ConfidenceBadgeVariant}"/>
-                                        <TextBlock Text="{Binding SafetyText}"
-                                                   FontSize="10.5"
-                                                   Foreground="{DynamicResource TextSecondaryBrush}"
-                                                   HorizontalAlignment="Center"
-                                                   Margin="0,3,0,0"/>
-                                    </StackPanel>
-                                </Grid>
-                            </Border>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
-            </Border>
-
-            <!-- Footer actions wrap instead of competing for the same grid cell. -->
-            <Grid Grid.Row="2">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
-
-                <WrapPanel>
-                    <controls:ZidimiButton Content="{Binding [Lng.DeepClean.SelectAll], Source={x:Static services:LanguageManager.Instance}}"
-                                      Variant="Ghost"
-                                      Command="{Binding SelectAllCommand}"
-                                      Margin="0,0,8,6"/>
-                    <controls:ZidimiButton Content="{Binding [Lng.DeepClean.SelectSafeOnly], Source={x:Static services:LanguageManager.Instance}}"
-                                      Variant="Ghost"
-                                      Command="{Binding SelectSafeOnlyCommand}"
-                                      Margin="0,0,0,6"/>
-                </WrapPanel>
-
-                <WrapPanel Grid.Row="1" Margin="0,6,0,0" HorizontalAlignment="Right">
-                    <controls:ZidimiButton Content="{Binding [Lng.DeepClean.Skip], Source={x:Static services:LanguageManager.Instance}}"
-                                      Variant="Secondary"
-                                      Command="{Binding CloseCommand}"
-                                      Margin="0,0,10,0"/>
-                    <controls:ZidimiButton Content="{Binding CleanButtonText}"
-                                      Variant="Danger"
-                                      Icon="{StaticResource StrokeIconTrash}"
-                                      Command="{Binding CleanCommand}"
-                                      IsEnabled="{Binding CanClean}"/>
-                </WrapPanel>
-            </Grid>
-
-            <!-- Scan overlay is shown immediately when Deep Clean opens. -->
-            <Border Grid.Row="0" Grid.RowSpan="3"
-                    Background="{DynamicResource OverlaySurfaceStrongBrush}"
-                    CornerRadius="16"
-                    Visibility="{Binding IsScanning, Converter={StaticResource BoolToVis}}"
-                    Panel.ZIndex="20">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <controls:ZidimiProgressRing RingSize="44" IsActive="{Binding IsScanning}"/>
-                    <TextBlock Text="{Binding [Lng.DeepClean.ScanningProgress], Source={x:Static services:LanguageManager.Instance}}"
-                               Margin="0,16,0,0"
-                               Foreground="{DynamicResource TextSecondaryBrush}"
-                               FontWeight="SemiBold"/>
-                </StackPanel>
-            </Border>
-
-            <!-- Cleaning Progress Overlay -->
-            <Border Grid.Row="0" Grid.RowSpan="3" Background="{DynamicResource OverlaySurfaceBrush}" CornerRadius="16"
-                    Visibility="{Binding IsCleaning, Converter={StaticResource BoolToVis}}"
-                    Panel.ZIndex="21">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <controls:ZidimiProgressRing RingSize="44" IsActive="{Binding IsCleaning}"/>
-                    <TextBlock Text="{Binding [Lng.DeepClean.CleaningProgress], Source={x:Static services:LanguageManager.Instance}}" Margin="0,16,0,0"
-                               Foreground="{DynamicResource TextSecondaryBrush}" FontWeight="SemiBold"/>
-                </StackPanel>
-            </Border>
-        </Grid>
-    </Border>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+            <Button Content="{Binding [Lng.DeepClean.Close], Source={x:Static services:LanguageManager.Instance}}"
+                    Style="{StaticResource Template.Button.Secondary}"
+                    Command="{Binding CloseCommand}"/>
+        </StackPanel>
+    </StackPanel>
 </UserControl>
