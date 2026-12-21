@@ -34,6 +34,8 @@ public class MainViewModel : ObservableObject, IDisposable
     private string _pageTitle = string.Empty;
     private string _pageSubtitle = string.Empty;
     private bool _isAboutModalOpen;
+    private bool _isSettingsActive;
+    private bool _showHeaderActions;
     private readonly SemaphoreSlim _reloadGate = new(1, 1);
     private Task? _initializationTask;
 
@@ -53,6 +55,10 @@ public class MainViewModel : ObservableObject, IDisposable
     public BrowserExtensionsViewModel BrowserExtensions { get; }
     public SoftwareHealthViewModel SoftwareHealth { get; }
     public RecoveryVaultViewModel RecoveryVault { get; }
+    public BatchViewModel Batch { get; }
+    public ForceViewModel Force { get; }
+    public ToolsViewModel Tools { get; }
+    public HunterViewModel Hunter { get; }
 
     public object? CurrentView
     {
@@ -76,6 +82,18 @@ public class MainViewModel : ObservableObject, IDisposable
     {
         get => _isAboutModalOpen;
         set => SetProperty(ref _isAboutModalOpen, value);
+    }
+
+    public bool IsSettingsActive
+    {
+        get => _isSettingsActive;
+        private set => SetProperty(ref _isSettingsActive, value);
+    }
+
+    public bool ShowHeaderActions
+    {
+        get => _showHeaderActions;
+        private set => SetProperty(ref _showHeaderActions, value);
     }
 
     public string AppVersion { get; }
@@ -123,6 +141,10 @@ public class MainViewModel : ObservableObject, IDisposable
         BrowserExtensions = new BrowserExtensionsViewModel(browserExtensionsService);
         SoftwareHealth = new SoftwareHealthViewModel(softwareHealthService);
         RecoveryVault = new RecoveryVaultViewModel(recoveryVaultService);
+        Batch = new BatchViewModel();
+        Force = new ForceViewModel();
+        Tools = new ToolsViewModel();
+        Hunter = new HunterViewModel();
 
         _navigation = CreateNavigationDefinitions();
         _navigationBySection = _navigation.ToDictionary(item => item.Section);
@@ -183,6 +205,8 @@ public class MainViewModel : ObservableObject, IDisposable
         PageTitle = LanguageManager.T(destination.TitleKey, destination.TitleFallback);
         PageSubtitle = LanguageManager.T(destination.SubtitleKey, destination.SubtitleFallback);
         CurrentView = destination.ViewModel;
+        IsSettingsActive = destination.Section == AppSection.Settings;
+        ShowHeaderActions = destination.Section == AppSection.Dashboard;
 
         foreach (var navItem in NavItems)
             navItem.IsActive = navItem.Section == destination.Section;
@@ -247,6 +271,7 @@ public class MainViewModel : ObservableObject, IDisposable
             if (existing is not null)
             {
                 existing.Title = title;
+                UpdateNavBadges();
                 continue;
             }
 
@@ -256,6 +281,18 @@ public class MainViewModel : ObservableObject, IDisposable
                 Title = title,
                 Icon = FindGeometry(definition.IconResourceKey)
             });
+        }
+
+        UpdateNavBadges();
+    }
+
+    private void UpdateNavBadges()
+    {
+        var healthItem = NavItems.FirstOrDefault(i => i.Section == AppSection.SoftwareHealth);
+        if (healthItem is not null)
+        {
+            var count = SoftwareHealth.Issues.Count(i => i.Count > 0);
+            healthItem.Badge = count > 0 ? count.ToString() : string.Empty;
         }
     }
 
@@ -300,13 +337,16 @@ public class MainViewModel : ObservableObject, IDisposable
         => Dashboard.UpdateFromLoadedData(Applications.Apps, StoreApps.Apps.Count, Startup.Entries.Count);
 
     private void RefreshSoftwareHealthSnapshot()
-        => SoftwareHealth.Update(
+    {
+        SoftwareHealth.Update(
             Applications.Apps,
             Packages.Packages,
             Startup.Entries,
             BrowserExtensions.Extensions,
             InstallMonitor.Logs,
             Leftovers.Items);
+        UpdateNavBadges();
+    }
 
     private IReadOnlyList<NavigationDefinition> CreateNavigationDefinitions() =>
     [
@@ -319,7 +359,7 @@ public class MainViewModel : ObservableObject, IDisposable
             AppSection.SoftwareHealth, "Lng.Sidebar.SoftwareHealth", "Software Health",
             "Lng.Pages.SoftwareHealthTitle", "Software Health",
             "Lng.Pages.SoftwareHealthSubtitle", "Review software maintenance signals from loaded system data",
-            "StrokeIconShield", SoftwareHealth),
+            "StrokeIconHeart", SoftwareHealth),
         new(
             AppSection.Applications, "Lng.Sidebar.Applications", "Applications",
             "Lng.Pages.AppsTitle", "Installed Applications",
@@ -339,7 +379,7 @@ public class MainViewModel : ObservableObject, IDisposable
             AppSection.WindowsFeatures, "Lng.Sidebar.Features", "Features",
             "Lng.Pages.FeaturesTitle", "Windows Features",
             "Lng.Pages.FeaturesSubtitle", "Enable or disable optional features (DISM)",
-            "StrokeIconShield", WindowsFeatures),
+            "StrokeIconFeatures", WindowsFeatures),
         new(
             AppSection.Startup, "Lng.Sidebar.Startup", "Startup",
             "Lng.Pages.StartupTitle", "Windows Startup",
@@ -349,12 +389,12 @@ public class MainViewModel : ObservableObject, IDisposable
             AppSection.BrowserExtensions, "Lng.Sidebar.BrowserExtensions", "Browser Extensions",
             "Lng.Pages.BrowserExtensionsTitle", "Browser Extensions",
             "Lng.Pages.BrowserExtensionsSubtitle", "Review extensions, profiles, permissions, and capability signals",
-            "StrokeIconGlobe", BrowserExtensions),
+            "StrokeIconPuzzle", BrowserExtensions),
         new(
             AppSection.InstallMonitor, "Lng.Sidebar.InstallMonitor", "Install Monitor",
             "Lng.Pages.InstallMonitorTitle", "Install Monitor",
             "Lng.Pages.InstallMonitorSubtitle", "Record installation changes and review logged programs",
-            "StrokeIconMemory", InstallMonitor),
+            "StrokeIconActivity", InstallMonitor),
         new(
             AppSection.Leftovers, "Lng.Sidebar.Leftovers", "Trace Cleaner",
             "Lng.Pages.LeftoversTitle", "Leftovers Cleaner",
@@ -369,12 +409,32 @@ public class MainViewModel : ObservableObject, IDisposable
             AppSection.History, "Lng.Sidebar.History", "History",
             "Lng.Pages.HistoryTitle", "Uninstall History",
             "Lng.Pages.HistorySubtitle", "Review completed, failed, and force-uninstall operations",
-            "StrokeIconClock", History),
+            "StrokeIconHistory", History),
         new(
             AppSection.Settings, "Lng.Sidebar.Settings", "Settings",
             "Lng.Pages.SettingsTitle", "Preferences",
             "Lng.Pages.SettingsSubtitle", "Application behavior and configuration",
-            "StrokeIconSettings", Settings)
+            "StrokeIconSettings", Settings),
+        new(
+            AppSection.Batch, "Lng.Sidebar.Batch", "Batch Uninstall",
+            "Lng.Pages.BatchTitle", "Batch Uninstall",
+            "Lng.Pages.BatchSubtitle", "Uninstall multiple applications at once",
+            "StrokeIconFolder", Batch),
+        new(
+            AppSection.Force, "Lng.Sidebar.Force", "Force Uninstall",
+            "Lng.Pages.ForceTitle", "Force Uninstall",
+            "Lng.Pages.ForceSubtitle", "Force remove stubborn applications",
+            "StrokeIconDanger", Force),
+        new(
+            AppSection.Tools, "Lng.Sidebar.Tools", "Tools",
+            "Lng.Pages.ToolsTitle", "Tools",
+            "Lng.Pages.ToolsSubtitle", "System utilities and maintenance",
+            "StrokeIconTools", Tools),
+        new(
+            AppSection.Hunter, "Lng.Sidebar.Hunter", "Hunter",
+            "Lng.Pages.HunterTitle", "Hunter",
+            "Lng.Pages.HunterSubtitle", "Scan and target applications for uninstall",
+            "StrokeIconHunter", Hunter)
     ];
 
     private static Geometry? FindGeometry(string resourceKey)

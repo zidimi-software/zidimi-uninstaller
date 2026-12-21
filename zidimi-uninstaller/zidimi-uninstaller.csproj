@@ -15,6 +15,10 @@
   <ItemGroup>
     <Resource Include="icon_all_res.ico" />
   </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\zidimi-sdk\src\Zidimi.UI.Wpf\Zidimi.UI.Wpf.csproj" />
+  </ItemGroup>
 <ItemGroup>
     <None Update="Languages\*.lng">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
