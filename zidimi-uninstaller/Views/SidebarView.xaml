@@ -75,8 +75,12 @@
                                     x:Name="Group1Header"
                                     Tag="Group1"
                                     Click="OnGroupHeaderClick">
-                                <StackPanel Orientation="Horizontal">
-                                    <Path x:Name="Group1Chevron" Width="12" Height="12" Data="M9,6 L15,12 L9,18"
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Path x:Name="Group1Chevron" Grid.Column="0" Width="12" Height="12" Data="M9,6 L15,12 L9,18"
                                           Stretch="Uniform" Stroke="{DynamicResource TextTertiaryBrush}" StrokeThickness="2.8"
                                           StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                                           VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
@@ -84,10 +88,14 @@
                                             <RotateTransform Angle="90"/>
                                         </Path.RenderTransform>
                                     </Path>
-                                    <TextBlock Margin="6,0,0,0"
+                                    <!-- Cắt chữ bằng dấu … khi sidebar hẹp; tooltip hiện chữ đầy đủ -->
+                                    <TextBlock Grid.Column="1" Margin="6,0,0,0"
                                                Text="{Binding [Lng.Sidebar.GroupUninstall], Source={x:Static services:LanguageManager.Instance}}"
+                                               TextTrimming="CharacterEllipsis"
+                                               TextWrapping="NoWrap"
+                                               ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
                                                VerticalAlignment="Center"/>
-                                </StackPanel>
+                                </Grid>
                             </Button>
 
                             <ItemsControl x:Name="Group1ItemsControl" Grid.Row="1" Margin="0,2,0,0">
@@ -118,8 +126,12 @@
                                     x:Name="Group2Header"
                                     Tag="Group2"
                                     Click="OnGroupHeaderClick">
-                                <StackPanel Orientation="Horizontal">
-                                    <Path x:Name="Group2Chevron" Width="12" Height="12" Data="M9,6 L15,12 L9,18"
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Path x:Name="Group2Chevron" Grid.Column="0" Width="12" Height="12" Data="M9,6 L15,12 L9,18"
                                           Stretch="Uniform" Stroke="{DynamicResource TextTertiaryBrush}" StrokeThickness="2.8"
                                           StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                                           VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
@@ -127,10 +139,14 @@
                                             <RotateTransform Angle="90"/>
                                         </Path.RenderTransform>
                                     </Path>
-                                    <TextBlock Margin="6,0,0,0"
+                                    <!-- Cắt chữ bằng dấu … khi sidebar hẹp; tooltip hiện chữ đầy đủ -->
+                                    <TextBlock Grid.Column="1" Margin="6,0,0,0"
                                                Text="{Binding [Lng.Sidebar.GroupTools], Source={x:Static services:LanguageManager.Instance}}"
+                                               TextTrimming="CharacterEllipsis"
+                                               TextWrapping="NoWrap"
+                                               ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
                                                VerticalAlignment="Center"/>
-                                </StackPanel>
+                                </Grid>
                             </Button>
 
                             <ItemsControl x:Name="Group2ItemsControl" Grid.Row="1" Margin="0,2,0,0">

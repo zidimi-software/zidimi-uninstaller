@@ -102,6 +102,8 @@
   <SolidColorBrush x:Key="WarningSoftBrush" Color="{StaticResource WarningSoftColor}"/>
   <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
   <SolidColorBrush x:Key="DangerOnBrush" Color="{StaticResource AccentForegroundColor}"/>
+  <!-- SDK window chrome dùng key OnDangerBrush cho nút đóng -->
+  <SolidColorBrush x:Key="OnDangerBrush" Color="{StaticResource AccentForegroundColor}"/>
   <SolidColorBrush x:Key="BadSoftBrush" Color="{StaticResource BadSoftColor}"/>
   <SolidColorBrush x:Key="InfoBrush" Color="{StaticResource InfoColor}"/>
   <SolidColorBrush x:Key="InfoSoftBrush" Color="{StaticResource InfoSoftColor}"/>

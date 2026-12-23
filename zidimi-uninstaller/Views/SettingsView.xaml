@@ -8,6 +8,7 @@
              mc:Ignorable="d"
              d:DesignHeight="750" d:DesignWidth="900">
     <UserControl.Resources>
+        <!-- Tab ngang kiểu template: cao 38, chữ 13.5/600, gạch chân 2px Accent khi chọn -->
         <Style x:Key="SettingsTabItem" TargetType="TabItem">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderBrush" Value="Transparent"/>
@@ -23,7 +24,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TabItem">
-                        <Border x:Name="Border" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,2" Margin="0,0,2,-1">
+                        <Border x:Name="Border" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,2" Margin="0,0,4,-1">
                             <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -39,47 +40,122 @@
                 </Setter.Value>
             </Setter>
         </Style>
-        <Style x:Key="SettingsRowLabel" TargetType="TextBlock">
+
+        <!-- Tiêu đề tab (H2 16/600) + mô tả 13 TextTertiary -->
+        <Style x:Key="SettingsPageTitle" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="{StaticResource TemplateFontFamilyFallback}"/>
-            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontSize" Value="16"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+        </Style>
+        <Style x:Key="SettingsPageDesc" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource TemplateFontFamilyFallback}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}"/>
+            <Setter Property="Margin" Value="0,2,0,16"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <!-- Nhãn hàng 13.5 và chú thích 12 -->
+        <Style x:Key="SettingsRowLabel" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource TemplateFontFamilyFallback}"/>
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
         <Style x:Key="SettingsRowDesc" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="{StaticResource TemplateFontFamilyFallback}"/>
-            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Normal"/>
             <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}"/>
             <Setter Property="Margin" Value="0,2,0,0"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
-        <Style x:Key="SettingsCardHeader" TargetType="Border">
-            <Setter Property="Background" Value="{DynamicResource SurfaceSecondaryBrush}"/>
-            <Setter Property="CornerRadius" Value="7,7,0,0"/>
-            <Setter Property="Height" Value="44"/>
-            <Setter Property="Padding" Value="16,0"/>
+
+        <!-- Hàng cài đặt: cao tối thiểu 56, padding 8/16, đường kẻ Divider phía trên -->
+        <Style x:Key="SettingsRow" TargetType="Border">
+            <Setter Property="MinHeight" Value="56"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource DividerBrush}"/>
+            <Setter Property="BorderThickness" Value="0,1,0,0"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
         </Style>
-        <Style x:Key="SettingsCardHeaderText" TargetType="TextBlock">
-            <Setter Property="FontFamily" Value="{StaticResource TemplateFontFamilyFallback}"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="8,0,0,0"/>
-        </Style>
-        <Style x:Key="SettingsChevron" TargetType="Path">
-            <Setter Property="Width" Value="14"/>
-            <Setter Property="Height" Value="14"/>
-            <Setter Property="Data" Value="M9,6 L15,12 L9,18"/>
-            <Setter Property="Stretch" Value="Uniform"/>
-            <Setter Property="Stroke" Value="{DynamicResource TextSecondaryBrush}"/>
-            <Setter Property="StrokeThickness" Value="2"/>
-            <Setter Property="StrokeStartLineCap" Value="Round"/>
-            <Setter Property="StrokeEndLineCap" Value="Round"/>
-            <Setter Property="StrokeLineJoin" Value="Round"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
-            <Setter Property="RenderTransform">
+
+        <!-- Header nhóm cài đặt (thu gọn được): nền SurfaceSecondary, cao 40, chevron xoay khi mở -->
+        <Style x:Key="SettingsSectionHeaderToggle" TargetType="ToggleButton">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
                 <Setter.Value>
-                    <RotateTransform Angle="90"/>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Bd" Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="7,7,0,0" Height="40" Padding="16,0" SnapsToDevicePixels="True">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Path x:Name="Chev" Grid.Column="0"
+                                      Width="14" Height="14" Data="M9,6 L15,12 L9,18" Stretch="Uniform"
+                                      Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="2"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                    <Path.RenderTransform>
+                                        <RotateTransform Angle="90"/>
+                                    </Path.RenderTransform>
+                                </Path>
+                                <ContentPresenter Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center"
+                                                  Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource HoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="False">
+                                <Setter TargetName="Bd" Property="CornerRadius" Value="7"/>
+                                <Setter TargetName="Chev" Property="RenderTransform">
+                                    <Setter.Value>
+                                        <RotateTransform Angle="0"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Thẻ nhóm cài đặt: card bo 8, header thu gọn, phần thân ẩn khi thu gọn -->
+        <Style x:Key="SettingsSection" TargetType="Expander">
+            <Setter Property="IsExpanded" Value="True"/>
+            <Setter Property="Margin" Value="0,0,0,16"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Expander">
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" SnapsToDevicePixels="True">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <ToggleButton Grid.Row="0"
+                                              Style="{StaticResource SettingsSectionHeaderToggle}"
+                                              IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                              FontFamily="{StaticResource TemplateFontFamilyFallback}"
+                                              FontSize="13" FontWeight="SemiBold"
+                                              Foreground="{DynamicResource TextPrimaryBrush}"
+                                              Content="{TemplateBinding Header}"/>
+                                <ContentPresenter x:Name="Body" Grid.Row="1" Visibility="Collapsed"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsExpanded" Value="True">
+                                <Setter TargetName="Body" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
@@ -91,7 +167,6 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Tabs ngang kiểu template (underline 2px) + nội dung theo từng tab -->
         <TabControl Grid.Row="0" Background="Transparent" BorderThickness="0" Padding="0"
                     ItemContainerStyle="{StaticResource SettingsTabItem}">
             <TabControl.Template>
@@ -114,203 +189,192 @@
             <!-- Tab: Giao diện -->
             <TabItem Header="{Binding [Lng.Settings.TabAppearance], Source={x:Static services:LanguageManager.Instance}}">
                 <StackPanel>
-                    <TextBlock Text="{Binding [Lng.Settings.SectionAppearance], Source={x:Static services:LanguageManager.Instance}}"
-                               FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
-                               FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
-                    <TextBlock Text="{Binding [Lng.Settings.LanguageSubtitle], Source={x:Static services:LanguageManager.Instance}}"
-                               Margin="0,2,0,12" FontSize="13" Foreground="{DynamicResource TextTertiaryBrush}"
-                               FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                    <TextBlock Style="{StaticResource SettingsPageTitle}"
+                               Text="{Binding [Lng.Settings.SectionAppearance], Source={x:Static services:LanguageManager.Instance}}"/>
+                    <TextBlock Style="{StaticResource SettingsPageDesc}"
+                               Text="{Binding [Lng.Settings.LanguageSubtitle], Source={x:Static services:LanguageManager.Instance}}"/>
 
-                    <Border Style="{StaticResource Template.Card}">
+                    <Expander Style="{StaticResource SettingsSection}"
+                              Header="{Binding [Lng.Settings.SectionLanguageColors], Source={x:Static services:LanguageManager.Instance}}">
                         <StackPanel>
-                            <Border Style="{StaticResource SettingsCardHeader}">
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Path Style="{StaticResource SettingsChevron}"/>
-                                    <TextBlock Style="{StaticResource SettingsCardHeaderText}"
-                                               Text="{Binding [Lng.Settings.SectionAppearance], Source={x:Static services:LanguageManager.Instance}}"/>
-                                </StackPanel>
+                            <Border Style="{StaticResource SettingsRow}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.LanguageHeader], Source={x:Static services:LanguageManager.Instance}}"/>
+                                        <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.LanguageSubtitle], Source={x:Static services:LanguageManager.Instance}}"/>
+                                    </StackPanel>
+                                    <ComboBox Grid.Column="1" ItemsSource="{Binding AvailableLanguages}" SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                                              DisplayMemberPath="Name" Width="220" VerticalAlignment="Center" FontWeight="Normal"/>
+                                </Grid>
                             </Border>
-
-                            <Grid Margin="16,12">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.LanguageHeader], Source={x:Static services:LanguageManager.Instance}}"/>
-                                    <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.LanguageSubtitle], Source={x:Static services:LanguageManager.Instance}}"/>
-                                </StackPanel>
-                                <ComboBox Grid.Column="1" ItemsSource="{Binding AvailableLanguages}" SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
-                                          DisplayMemberPath="Name" Width="200" VerticalAlignment="Center"/>
-                            </Grid>
-
-                            <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="16,0"/>
-
-                            <Grid Margin="16,12">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.DarkTheme], Source={x:Static services:LanguageManager.Instance}}"/>
-                                    <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.DarkThemeDesc], Source={x:Static services:LanguageManager.Instance}}"/>
-                                </StackPanel>
-                                <ToggleButton Grid.Column="1" IsChecked="{Binding UseDarkTheme, Mode=TwoWay}" VerticalAlignment="Center" Style="{StaticResource Template.ToggleSwitch}"/>
-                            </Grid>
+                            <Border Style="{StaticResource SettingsRow}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.DarkTheme], Source={x:Static services:LanguageManager.Instance}}"/>
+                                        <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.DarkThemeDesc], Source={x:Static services:LanguageManager.Instance}}"/>
+                                    </StackPanel>
+                                    <ToggleButton Grid.Column="1" IsChecked="{Binding UseDarkTheme, Mode=TwoWay}" VerticalAlignment="Center" Style="{StaticResource Template.ToggleSwitch}"/>
+                                </Grid>
+                            </Border>
                         </StackPanel>
-                    </Border>
+                    </Expander>
                 </StackPanel>
             </TabItem>
 
             <!-- Tab: Hành vi -->
             <TabItem Header="{Binding [Lng.Settings.TabBehavior], Source={x:Static services:LanguageManager.Instance}}">
                 <StackPanel>
-                    <TextBlock Text="{Binding [Lng.Settings.SectionProtection], Source={x:Static services:LanguageManager.Instance}}"
-                               FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
-                               FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
-                    <TextBlock Text="{Binding [Lng.Settings.ProtectionSubtitle], Source={x:Static services:LanguageManager.Instance}}"
-                               Margin="0,2,0,12" FontSize="13" Foreground="{DynamicResource TextTertiaryBrush}"
-                               FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                    <TextBlock Style="{StaticResource SettingsPageTitle}"
+                               Text="{Binding [Lng.Settings.ProtectionHeader], Source={x:Static services:LanguageManager.Instance}}"/>
+                    <TextBlock Style="{StaticResource SettingsPageDesc}"
+                               Text="{Binding [Lng.Settings.ProtectionSubtitle], Source={x:Static services:LanguageManager.Instance}}"/>
 
-                    <Border Style="{StaticResource Template.Card}">
+                    <Expander Style="{StaticResource SettingsSection}"
+                              Header="{Binding [Lng.Settings.SectionDisplay], Source={x:Static services:LanguageManager.Instance}}">
                         <StackPanel>
-                            <Border Style="{StaticResource SettingsCardHeader}">
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Path Style="{StaticResource SettingsChevron}"/>
-                                    <TextBlock Style="{StaticResource SettingsCardHeaderText}"
-                                               Text="{Binding [Lng.Settings.SectionProtection], Source={x:Static services:LanguageManager.Instance}}"/>
-                                </StackPanel>
+                            <Border Style="{StaticResource SettingsRow}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.HideSystem], Source={x:Static services:LanguageManager.Instance}}"/>
+                                        <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.HideSystemDesc], Source={x:Static services:LanguageManager.Instance}}"/>
+                                    </StackPanel>
+                                    <ToggleButton Grid.Column="1" IsChecked="{Binding HideSystemComponents, Mode=TwoWay}" VerticalAlignment="Center" Style="{StaticResource Template.ToggleSwitch}"/>
+                                </Grid>
                             </Border>
-
-                            <Grid Margin="16,12">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.HideSystem], Source={x:Static services:LanguageManager.Instance}}"/>
-                                    <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.HideSystemDesc], Source={x:Static services:LanguageManager.Instance}}"/>
-                                </StackPanel>
-                                <ToggleButton Grid.Column="1" IsChecked="{Binding HideSystemComponents, Mode=TwoWay}" VerticalAlignment="Center" Style="{StaticResource Template.ToggleSwitch}"/>
-                            </Grid>
-                            <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="16,0"/>
-
-                            <Grid Margin="16,12">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.PreferQuiet], Source={x:Static services:LanguageManager.Instance}}"/>
-                                    <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.PreferQuietDesc], Source={x:Static services:LanguageManager.Instance}}"/>
-                                </StackPanel>
-                                <ToggleButton Grid.Column="1" IsChecked="{Binding PreferQuietUninstall, Mode=TwoWay}" VerticalAlignment="Center" Style="{StaticResource Template.ToggleSwitch}"/>
-                            </Grid>
-                            <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="16,0"/>
-
-                            <Grid Margin="16,12">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.ConfirmBefore], Source={x:Static services:LanguageManager.Instance}}"/>
-                                    <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.ConfirmBeforeDesc], Source={x:Static services:LanguageManager.Instance}}"/>
-                                </StackPanel>
-                                <ToggleButton Grid.Column="1" IsChecked="{Binding ConfirmBeforeUninstall, Mode=TwoWay}" VerticalAlignment="Center" Style="{StaticResource Template.ToggleSwitch}"/>
-                            </Grid>
-                            <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="16,0"/>
-
-                            <Grid Margin="16,12">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.AutoKill], Source={x:Static services:LanguageManager.Instance}}"/>
-                                    <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.AutoKillDesc], Source={x:Static services:LanguageManager.Instance}}"/>
-                                </StackPanel>
-                                <ToggleButton Grid.Column="1" IsChecked="{Binding AutoKillProcesses, Mode=TwoWay}" VerticalAlignment="Center" Style="{StaticResource Template.ToggleSwitch}"/>
-                            </Grid>
-                            <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="16,0"/>
-
-                            <Grid Margin="16,12">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.RestorePoint], Source={x:Static services:LanguageManager.Instance}}"/>
-                                    <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.RestorePointDesc], Source={x:Static services:LanguageManager.Instance}}"/>
-                                </StackPanel>
-                                <ToggleButton Grid.Column="1" IsChecked="{Binding CreateRestorePoint, Mode=TwoWay}" VerticalAlignment="Center" Style="{StaticResource Template.ToggleSwitch}"/>
-                            </Grid>
                         </StackPanel>
-                    </Border>
+                    </Expander>
+
+                    <Expander Style="{StaticResource SettingsSection}"
+                              Header="{Binding [Lng.Settings.SectionBeforeUninstall], Source={x:Static services:LanguageManager.Instance}}">
+                        <StackPanel>
+                            <Border Style="{StaticResource SettingsRow}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.ConfirmBefore], Source={x:Static services:LanguageManager.Instance}}"/>
+                                        <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.ConfirmBeforeDesc], Source={x:Static services:LanguageManager.Instance}}"/>
+                                    </StackPanel>
+                                    <ToggleButton Grid.Column="1" IsChecked="{Binding ConfirmBeforeUninstall, Mode=TwoWay}" VerticalAlignment="Center" Style="{StaticResource Template.ToggleSwitch}"/>
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource SettingsRow}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.RestorePoint], Source={x:Static services:LanguageManager.Instance}}"/>
+                                        <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.RestorePointDesc], Source={x:Static services:LanguageManager.Instance}}"/>
+                                    </StackPanel>
+                                    <ToggleButton Grid.Column="1" IsChecked="{Binding CreateRestorePoint, Mode=TwoWay}" VerticalAlignment="Center" Style="{StaticResource Template.ToggleSwitch}"/>
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource SettingsRow}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.AutoKill], Source={x:Static services:LanguageManager.Instance}}"/>
+                                        <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.AutoKillDesc], Source={x:Static services:LanguageManager.Instance}}"/>
+                                    </StackPanel>
+                                    <ToggleButton Grid.Column="1" IsChecked="{Binding AutoKillProcesses, Mode=TwoWay}" VerticalAlignment="Center" Style="{StaticResource Template.ToggleSwitch}"/>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                    </Expander>
+
+                    <Expander Style="{StaticResource SettingsSection}"
+                              Header="{Binding [Lng.Settings.SectionDuringUninstall], Source={x:Static services:LanguageManager.Instance}}">
+                        <StackPanel>
+                            <Border Style="{StaticResource SettingsRow}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.PreferQuiet], Source={x:Static services:LanguageManager.Instance}}"/>
+                                        <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.PreferQuietDesc], Source={x:Static services:LanguageManager.Instance}}"/>
+                                    </StackPanel>
+                                    <ToggleButton Grid.Column="1" IsChecked="{Binding PreferQuietUninstall, Mode=TwoWay}" VerticalAlignment="Center" Style="{StaticResource Template.ToggleSwitch}"/>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                    </Expander>
                 </StackPanel>
             </TabItem>
 
             <!-- Tab: Dọn dẹp -->
             <TabItem Header="{Binding [Lng.Settings.TabCleanup], Source={x:Static services:LanguageManager.Instance}}">
                 <StackPanel>
-                    <TextBlock Text="{Binding [Lng.Settings.DeepCleanHeader], Source={x:Static services:LanguageManager.Instance}}"
-                               FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
-                               FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
-                    <TextBlock Text="{Binding [Lng.Settings.DeepCleanSubtitle], Source={x:Static services:LanguageManager.Instance}}"
-                               Margin="0,2,0,12" FontSize="13" Foreground="{DynamicResource TextTertiaryBrush}"
-                               FontFamily="{StaticResource TemplateFontFamilyFallback}" TextWrapping="Wrap"/>
+                    <TextBlock Style="{StaticResource SettingsPageTitle}"
+                               Text="{Binding [Lng.Settings.DeepCleanHeader], Source={x:Static services:LanguageManager.Instance}}"/>
+                    <TextBlock Style="{StaticResource SettingsPageDesc}"
+                               Text="{Binding [Lng.Settings.DeepCleanSubtitle], Source={x:Static services:LanguageManager.Instance}}"/>
 
-                    <Border Style="{StaticResource Template.Card}">
+                    <Expander Style="{StaticResource SettingsSection}"
+                              Header="{Binding [Lng.Settings.SectionAfterUninstall], Source={x:Static services:LanguageManager.Instance}}">
                         <StackPanel>
-                            <Border Style="{StaticResource SettingsCardHeader}">
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Path Style="{StaticResource SettingsChevron}"/>
-                                    <TextBlock Style="{StaticResource SettingsCardHeaderText}"
-                                               Text="{Binding [Lng.Settings.DeepCleanHeader], Source={x:Static services:LanguageManager.Instance}}"/>
-                                </StackPanel>
+                            <Border Style="{StaticResource SettingsRow}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.AutoDeepClean], Source={x:Static services:LanguageManager.Instance}}"/>
+                                        <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.AutoDeepCleanDesc], Source={x:Static services:LanguageManager.Instance}}"/>
+                                    </StackPanel>
+                                    <ToggleButton Grid.Column="1" IsChecked="{Binding EnableDeepClean, Mode=TwoWay}" VerticalAlignment="Center" Style="{StaticResource Template.ToggleSwitch}"/>
+                                </Grid>
                             </Border>
-
-                            <Grid Margin="16,12">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.AutoDeepClean], Source={x:Static services:LanguageManager.Instance}}"/>
-                                    <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.AutoDeepCleanDesc], Source={x:Static services:LanguageManager.Instance}}"/>
-                                </StackPanel>
-                                <ToggleButton Grid.Column="1" IsChecked="{Binding EnableDeepClean, Mode=TwoWay}" VerticalAlignment="Center" Style="{StaticResource Template.ToggleSwitch}"/>
-                            </Grid>
-                            <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="16,0"/>
-
-                            <Grid Margin="16,12">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.RecycleBin], Source={x:Static services:LanguageManager.Instance}}"/>
-                                    <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.RecycleBinDesc], Source={x:Static services:LanguageManager.Instance}}"/>
-                                </StackPanel>
-                                <ToggleButton Grid.Column="1" IsChecked="{Binding SendToRecycleBin, Mode=TwoWay}" VerticalAlignment="Center" Style="{StaticResource Template.ToggleSwitch}"/>
-                            </Grid>
+                            <Border Style="{StaticResource SettingsRow}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.RecycleBin], Source={x:Static services:LanguageManager.Instance}}"/>
+                                        <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.RecycleBinDesc], Source={x:Static services:LanguageManager.Instance}}"/>
+                                    </StackPanel>
+                                    <ToggleButton Grid.Column="1" IsChecked="{Binding SendToRecycleBin, Mode=TwoWay}" VerticalAlignment="Center" Style="{StaticResource Template.ToggleSwitch}"/>
+                                </Grid>
+                            </Border>
                         </StackPanel>
-                    </Border>
+                    </Expander>
                 </StackPanel>
             </TabItem>
 
             <!-- Tab: Bỏ qua UAC -->
             <TabItem Header="{Binding [Lng.Settings.TabElevation], Source={x:Static services:LanguageManager.Instance}}">
                 <StackPanel>
-                    <TextBlock Text="{Binding [Lng.Settings.ElevationHeader], Source={x:Static services:LanguageManager.Instance}}"
-                               FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
-                               FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
-                    <TextBlock Text="{Binding [Lng.Settings.ElevationTabDesc], Source={x:Static services:LanguageManager.Instance}}"
-                               Margin="0,2,0,12" FontSize="13" Foreground="{DynamicResource TextTertiaryBrush}"
-                               FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                    <TextBlock Style="{StaticResource SettingsPageTitle}"
+                               Text="{Binding [Lng.Settings.ElevationHeader], Source={x:Static services:LanguageManager.Instance}}"/>
+                    <TextBlock Style="{StaticResource SettingsPageDesc}"
+                               Text="{Binding [Lng.Settings.ElevationTabDesc], Source={x:Static services:LanguageManager.Instance}}"/>
 
+                    <!-- Alert info kiểu template: nền InfoSoft, viền InfoText, icon 18, chữ 13.5 -->
                     <Border Background="{DynamicResource InfoSoftBrush}" BorderBrush="{DynamicResource InfoBrush}" BorderThickness="1"
-                            CornerRadius="8" Padding="14,10" Margin="0,0,0,12">
+                            CornerRadius="8" Padding="16,14" Margin="0,0,0,16">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
@@ -319,111 +383,99 @@
                             <Path Grid.Column="0" Width="18" Height="18" Data="{StaticResource StrokeIconInfo}" Stroke="{DynamicResource InfoBrush}"
                                   StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                                   Stretch="Uniform" VerticalAlignment="Top" Margin="0,2,0,0"/>
-                            <TextBlock Grid.Column="1" Margin="10,0,0,0" TextWrapping="Wrap" FontSize="13"
+                            <TextBlock Grid.Column="1" Margin="12,0,0,0" TextWrapping="Wrap" FontSize="13.5" FontWeight="Normal"
                                        Text="{Binding [Lng.Settings.ElevationSubtitle], Source={x:Static services:LanguageManager.Instance}}"
                                        Foreground="{DynamicResource InfoBrush}"
                                        FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
                         </Grid>
                     </Border>
 
-                    <Border Style="{StaticResource Template.Card}">
+                    <Expander Style="{StaticResource SettingsSection}"
+                              Header="{Binding [Lng.Settings.TabElevation], Source={x:Static services:LanguageManager.Instance}}">
                         <StackPanel>
-                            <Border Style="{StaticResource SettingsCardHeader}">
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Path Style="{StaticResource SettingsChevron}"/>
-                                    <TextBlock Style="{StaticResource SettingsCardHeaderText}"
-                                               Text="{Binding [Lng.Settings.ElevationHeader], Source={x:Static services:LanguageManager.Instance}}"/>
-                                </StackPanel>
+                            <Border Style="{StaticResource SettingsRow}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.BypassUac], Source={x:Static services:LanguageManager.Instance}}"/>
+                                        <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.BypassUacDesc], Source={x:Static services:LanguageManager.Instance}}"/>
+                                    </StackPanel>
+                                    <ToggleButton Grid.Column="1" VerticalAlignment="Center"
+                                                  IsChecked="{Binding BypassUacViaTaskScheduler, Mode=OneWay}"
+                                                  Command="{Binding ToggleBypassUacCommand}"
+                                                  CommandParameter="{Binding IsChecked, RelativeSource={RelativeSource Self}}"
+                                                  Style="{StaticResource Template.ToggleSwitch}"/>
+                                </Grid>
                             </Border>
-
-                            <Grid Margin="16,12">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                                    <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.BypassUac], Source={x:Static services:LanguageManager.Instance}}"/>
-                                    <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.BypassUacDesc], Source={x:Static services:LanguageManager.Instance}}" TextWrapping="Wrap"/>
-                                </StackPanel>
-                                <ToggleButton Grid.Column="1" VerticalAlignment="Center"
-                                              IsChecked="{Binding BypassUacViaTaskScheduler, Mode=OneWay}"
-                                              Command="{Binding ToggleBypassUacCommand}"
-                                              CommandParameter="{Binding IsChecked, RelativeSource={RelativeSource Self}}"
-                                              Style="{StaticResource Template.ToggleSwitch}"/>
-                            </Grid>
-                            <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="16,0"/>
-
-                            <Grid Margin="16,12">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                                    <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.CreateShortcut], Source={x:Static services:LanguageManager.Instance}}"/>
-                                    <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.CreateShortcutDesc], Source={x:Static services:LanguageManager.Instance}}" TextWrapping="Wrap"/>
-                                </StackPanel>
-                                <Button Grid.Column="1" VerticalAlignment="Center"
-                                        Content="{Binding [Lng.Settings.CreateShortcutBtn], Source={x:Static services:LanguageManager.Instance}}"
-                                        Style="{StaticResource Template.Button.Secondary}"
-                                        Command="{Binding CreateNoUacShortcutCommand}"/>
-                            </Grid>
+                            <Border Style="{StaticResource SettingsRow}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.CreateShortcut], Source={x:Static services:LanguageManager.Instance}}"/>
+                                        <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.CreateShortcutDesc], Source={x:Static services:LanguageManager.Instance}}"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" VerticalAlignment="Center"
+                                            Content="{Binding [Lng.Settings.CreateShortcutBtn], Source={x:Static services:LanguageManager.Instance}}"
+                                            Style="{StaticResource Template.Button.Secondary}"
+                                            Command="{Binding CreateNoUacShortcutCommand}"/>
+                                </Grid>
+                            </Border>
                         </StackPanel>
-                    </Border>
+                    </Expander>
                 </StackPanel>
             </TabItem>
 
             <!-- Tab: Dữ liệu -->
             <TabItem Header="{Binding [Lng.Settings.TabData], Source={x:Static services:LanguageManager.Instance}}">
                 <StackPanel>
-                    <TextBlock Text="{Binding [Lng.Settings.DataHeader], Source={x:Static services:LanguageManager.Instance}}"
-                               FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
-                               FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
-                    <TextBlock Text="{Binding [Lng.Settings.DataSubtitle], Source={x:Static services:LanguageManager.Instance}}"
-                               Margin="0,2,0,12" FontSize="13" Foreground="{DynamicResource TextTertiaryBrush}"
-                               FontFamily="{StaticResource TemplateFontFamilyFallback}"/>
+                    <TextBlock Style="{StaticResource SettingsPageTitle}"
+                               Text="{Binding [Lng.Settings.DataHeader], Source={x:Static services:LanguageManager.Instance}}"/>
+                    <TextBlock Style="{StaticResource SettingsPageDesc}"
+                               Text="{Binding [Lng.Settings.DataSubtitle], Source={x:Static services:LanguageManager.Instance}}"/>
 
-                    <Border Style="{StaticResource Template.Card}">
+                    <Expander Style="{StaticResource SettingsSection}"
+                              Header="{Binding [Lng.Settings.DataHeader], Source={x:Static services:LanguageManager.Instance}}">
                         <StackPanel>
-                            <Border Style="{StaticResource SettingsCardHeader}">
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Path Style="{StaticResource SettingsChevron}"/>
-                                    <TextBlock Style="{StaticResource SettingsCardHeaderText}"
-                                               Text="{Binding [Lng.Settings.DataHeader], Source={x:Static services:LanguageManager.Instance}}"/>
-                                </StackPanel>
+                            <Border Style="{StaticResource SettingsRow}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.ReloadAllBtn], Source={x:Static services:LanguageManager.Instance}}"/>
+                                        <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.ReloadAllHint], Source={x:Static services:LanguageManager.Instance}}"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" VerticalAlignment="Center"
+                                            Content="{Binding [Lng.Settings.ReloadBtn], Source={x:Static services:LanguageManager.Instance}}"
+                                            Style="{StaticResource Template.Button.Secondary}"
+                                            Command="{Binding ReloadDataCommand}"/>
+                                </Grid>
                             </Border>
-
-                            <Grid Margin="16,12">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                                    <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.ReloadAllBtn], Source={x:Static services:LanguageManager.Instance}}"/>
-                                    <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.ReloadAllHint], Source={x:Static services:LanguageManager.Instance}}"/>
-                                </StackPanel>
-                                <Button Grid.Column="1" VerticalAlignment="Center"
-                                        Content="{Binding [Lng.Settings.ReloadBtn], Source={x:Static services:LanguageManager.Instance}}"
-                                        Style="{StaticResource Template.Button.Secondary}"
-                                        Command="{Binding ReloadDataCommand}"/>
-                            </Grid>
-                            <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="16,0"/>
-
-                            <Grid Margin="16,12">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                                    <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.ClearCacheBtn], Source={x:Static services:LanguageManager.Instance}}"/>
-                                    <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.ClearCacheHint], Source={x:Static services:LanguageManager.Instance}}"/>
-                                </StackPanel>
-                                <Button Grid.Column="1" VerticalAlignment="Center"
-                                        Content="{Binding [Lng.Settings.ClearCacheAction], Source={x:Static services:LanguageManager.Instance}}"
-                                        Style="{StaticResource Template.Button.Secondary}"
-                                        Command="{Binding ClearIconCacheCommand}"/>
-                            </Grid>
+                            <Border Style="{StaticResource SettingsRow}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding [Lng.Settings.ClearCacheBtn], Source={x:Static services:LanguageManager.Instance}}"/>
+                                        <TextBlock Style="{StaticResource SettingsRowDesc}" Text="{Binding [Lng.Settings.ClearCacheHint], Source={x:Static services:LanguageManager.Instance}}"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" VerticalAlignment="Center"
+                                            Content="{Binding [Lng.Settings.ClearCacheAction], Source={x:Static services:LanguageManager.Instance}}"
+                                            Style="{StaticResource Template.Button.Secondary}"
+                                            Command="{Binding ClearIconCacheCommand}"/>
+                                </Grid>
+                            </Border>
                         </StackPanel>
-                    </Border>
+                    </Expander>
                 </StackPanel>
             </TabItem>
         </TabControl>

@@ -953,6 +953,11 @@ ClearCacheAction=Xoá cache
 ClearCacheHint=Xoá cache biểu tượng ứng dụng.
 ExportDialogTitle=Xuất cài đặt
 ImportDialogTitle=Nhập cài đặt
+SectionLanguageColors=Ngôn ngữ và màu sắc
+SectionDisplay=Hiển thị
+SectionBeforeUninstall=Trước khi gỡ
+SectionDuringUninstall=Trong khi gỡ
+SectionAfterUninstall=Sau khi gỡ
 
 [Toasts]
 SettingsExported=Đã xuất cài đặt.

@@ -71,7 +71,7 @@
   <Color x:Key="ShadowEffectColor">#000000</Color>
   <Color x:Key="HoverOverlayColor">#0F121012</Color>
   <Color x:Key="WindowChromeHoverColor">#3D525153</Color>
-  <Color x:Key="WindowChromePressedColor">#52FFFFFF</Color>
+  <Color x:Key="WindowChromePressedColor">#2E525153</Color>
   <Color x:Key="DialogOverlayColor">#260F1A16</Color>
 
   <SolidColorBrush x:Key="WindowBackgroundBrush" Color="{StaticResource WindowBackgroundColor}"/>
@@ -102,6 +102,8 @@
   <SolidColorBrush x:Key="WarningSoftBrush" Color="{StaticResource WarningSoftColor}"/>
   <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
   <SolidColorBrush x:Key="DangerOnBrush" Color="{StaticResource AccentForegroundColor}"/>
+  <!-- SDK window chrome dùng key OnDangerBrush cho nút đóng -->
+  <SolidColorBrush x:Key="OnDangerBrush" Color="{StaticResource AccentForegroundColor}"/>
   <SolidColorBrush x:Key="BadSoftBrush" Color="{StaticResource BadSoftColor}"/>
   <SolidColorBrush x:Key="InfoBrush" Color="{StaticResource InfoColor}"/>
   <SolidColorBrush x:Key="InfoSoftBrush" Color="{StaticResource InfoSoftColor}"/>
