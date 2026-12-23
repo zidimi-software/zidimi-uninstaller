@@ -145,8 +145,8 @@ h2{font-size:16px;font-weight:600}
 <div><h1>Cài đặt</h1><span class="sub">Hành vi và cấu hình ứng dụng. Mọi thay đổi được lưu và áp dụng ngay.</span></div>
 <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
 <div class="tabs" role="tablist" aria-label="Nhóm cài đặt" style="gap: 4px">
-<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="7">
-<button type="button" class="tab" role="tab" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="display: inline-flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.icon }}"></path></svg>{{ t.label }}</button>
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+<button type="button" class="tab" role="tab" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="display: inline-flex; align-items: center; gap: 8px">{{ t.label }}</button>
 </sc-for>
 </div>
 <div><h2>{{ title }}</h2><div class="sub sm">{{ desc }}</div></div>
@@ -204,40 +204,125 @@ const bt = (id, label, btn, hint, cls) => ({ id, type: 'b', label, btn, hint: hi
 const inf = (id, label, def) => ({ id, type: 'i', label, def, hint: '' });
 const S = (id, title, items) => ({ id, title, items });
 const TABS = [
-{ id: 'ui', label: 'Giao diện', h: 'Ngôn ngữ và giao diện', icon: 'M12 3a9 9 0 1 0 0 18c1.7 0 2-1 1.4-2-.6-1 0-2 1.3-2H17a4 4 0 0 0 4-4 9 9 0 0 0-9-10z', desc: 'Ngôn ngữ, chế độ màu và cách hiển thị.', secs: [
-S('ui1', 'Ngôn ngữ và giao diện', [
+{ id: 'ui', label: 'Giao diện', h: 'Giao diện và hiển thị', desc: 'Ngôn ngữ, màu sắc và cách danh sách được hiển thị.', secs: [
+S('ui1', 'Ngôn ngữ và màu sắc', [
 co('lang', 'Ngôn ngữ hiển thị', [['vi', 'Tiếng Việt'], ['en', 'English'], ['de', 'Deutsch'], ['fr', 'Français'], ['it', 'Italiano'], ['ru', 'Русский'], ['zh', '简体中文']], 'vi', 'Áp dụng ngay, không cần khởi động lại.'),
 co('theme', 'Chế độ giao diện', [['light', 'Sáng'], ['dark', 'Tối'], ['sys', 'Theo Windows']], 'light', 'Đổi bảng màu tức thời cho toàn bộ ứng dụng.')
+]),
+S('ui2', 'Khi mở ứng dụng', [
+co('start', 'Trang mở đầu', [['dash', 'Tổng quan'], ['apps', 'Ứng dụng đã cài'], ['health', 'Tình trạng phần mềm']], 'dash', 'Trang hiển thị mỗi lần mở Zidimi.'),
+sw('remember', 'Nhớ kích thước và vị trí cửa sổ', true, 'Lần sau mở lại đúng chỗ bạn đã đặt.'),
+sw('collapse', 'Ghi nhớ nhóm menu đã thu gọn', true, 'Giữ nguyên trạng thái mở/thu gọn của menu bên trái.')
+]),
+S('ui3', 'Danh sách và bảng', [
+co('density', 'Độ cao dòng trong bảng', [['cozy', 'Thoáng (mặc định)'], ['compact', 'Gọn']], 'cozy', 'Chọn Gọn nếu muốn xem nhiều dòng hơn.'),
+co('size', 'Đơn vị dung lượng', [['auto', 'Tự động (MB, GB)'], ['mb', 'Luôn dùng MB']], 'auto'),
+sw('badge', 'Hiện số cảnh báo trên menu Tình trạng', true, 'Chấm số màu vàng cạnh mục Tình trạng phần mềm.')
 ])] },
-{ id: 'rm', label: 'Hành vi', h: 'Hành vi và bảo vệ', icon: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', desc: 'Cách ứng dụng gỡ cài đặt và mức bảo vệ mặc định.', secs: [
-S('rm1', 'Khi gỡ cài đặt', [
-sw('hide', 'Ẩn thành phần hệ thống', true, 'Loại bỏ các gói hệ thống cài sẵn của Windows (thường không thể gỡ).'),
-sw('quiet', 'Ưu tiên gỡ không giao diện (Quiet)', false, 'Tự truyền tham số gỡ ẩn khi ứng dụng hỗ trợ.'),
-sw('confirm', 'Xác nhận trước khi gỡ cài đặt', true, 'Hiện hộp thoại xác nhận trước khi thực hiện.'),
-sw('kill', 'Tự động đóng tiến trình đang chạy', true, 'Đóng các tiến trình đang giữ file trước khi gỡ.'),
-sw('restore', 'Tạo điểm khôi phục hệ thống', false, 'Tạo Restore Point trước khi xóa để phòng rủi ro.')
-])] },
-{ id: 'dc', label: 'Dọn dẹp', h: 'Dọn dẹp tàn dư', icon: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13', desc: 'Deep Clean và Thùng rác.', secs: [
-S('dc1', 'Deep Clean', [
-sw('deep', 'Quét tàn dư sau khi gỡ cài đặt', true, 'Tự mở Deep Clean khi trình gỡ hoàn tất.'),
-sw('bin', 'Đưa file đã xóa vào Thùng rác', true, 'Chuyển vào Thùng rác thay vì xóa vĩnh viễn.')
-])] },
-{ id: 'uac', label: 'Bỏ qua UAC', icon: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', desc: 'Chạy quyền Administrator qua Task Scheduler.', secs: [
+{ id: 'apps', label: 'Ứng dụng', h: 'Ứng dụng và công cụ', desc: 'Danh sách ứng dụng, Hunter Mode và quyền chạy.', secs: [
+S('ap1', 'Hiển thị', [
+sw('hide', 'Ẩn thành phần hệ thống', true, 'Loại bỏ các gói cài sẵn của Windows (thường không thể gỡ).'),
+sw('updates', 'Ẩn bản cập nhật Windows', true, 'Không liệt kê các bản vá KB trong danh sách.'),
+sw('store', 'Hiện ứng dụng Microsoft Store', true, 'Gộp ứng dụng Store vào danh sách chung.'),
+sw('portable', 'Phát hiện phần mềm portable', false, 'Quét thêm thư mục người dùng chọn để tìm ứng dụng không cần cài.')
+]),
+S('ap2', 'Sắp xếp và làm mới', [
+co('sort', 'Sắp xếp mặc định', [['name', 'Tên A đến Z'], ['size', 'Dung lượng lớn nhất'], ['date', 'Mới cài gần đây']], 'name'),
+sw('autoscan', 'Tự quét lại khi mở ứng dụng', true, 'Cập nhật danh sách mỗi lần mở Zidimi.'),
+sw('watch', 'Tự cập nhật khi có phần mềm mới cài hoặc gỡ', true, 'Danh sách đổi theo ngay, không cần bấm quét lại.')
+]),
+S('ap3', 'Gói WinGet và Scoop', [
+sw('winget', 'Bật nguồn WinGet', true, 'Liệt kê gói cài bằng WinGet.'),
+sw('scoop', 'Bật nguồn Scoop', false, 'Chỉ hiện khi máy đã cài Scoop.')
+]),
+S('hn1', 'Hunter Mode', [
+sw('hmin', 'Thu nhỏ Zidimi khi đang săn', true, 'Để bạn dễ bấm vào cửa sổ cần gỡ.'),
+sw('hconf', 'Hiện bảng xác nhận sau khi chọn cửa sổ', true),
+co('hkey', 'Phím tắt thoát Hunter', [['esc', 'Esc'], ['rc', 'Chuột phải']], 'esc')
+]),
+S('hn2', 'Kéo thả', [
+sw('drop', 'Cho phép kéo thả EXE hoặc thư mục vào cửa sổ', true, 'Dùng để tìm ứng dụng cần gỡ hoặc Force Target.')
+]),
 S('uac1', 'Task Scheduler', [
 sw('uac', 'Bỏ qua xác nhận UAC qua Task Scheduler', false, 'Đăng ký task chạy theo yêu cầu với quyền cao nhất (ZidimiUninstaller_NoUAC).'),
 bt('lnk', 'Tạo phím tắt bỏ qua UAC trên Desktop', 'Tạo phím tắt', 'Mở ứng dụng lập tức với full quyền Admin.')
 ])] },
-{ id: 'data', label: 'Dữ liệu', h: 'Dữ liệu và bộ nhớ đệm', icon: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6', desc: 'Nạp lại dữ liệu và xóa cache biểu tượng.', secs: [
-S('da1', 'Dữ liệu', [
+{ id: 'rm', label: 'Gỡ cài đặt', h: 'Gỡ cài đặt và dọn dẹp', desc: 'Cách gỡ ứng dụng và xử lý phần còn sót lại.', secs: [
+S('rm1', 'Trước khi gỡ', [
+sw('confirm', 'Xác nhận trước khi gỡ cài đặt', true, 'Hiện hộp thoại xác nhận trước khi thực hiện.'),
+sw('restore', 'Tạo điểm khôi phục hệ thống', false, 'Tạo Restore Point để có thể quay lại nếu có sự cố.'),
+sw('kill', 'Tự đóng tiến trình đang chạy của ứng dụng', true, 'Đóng các tiến trình đang giữ file trước khi gỡ.')
+]),
+S('rm2', 'Trong khi gỡ', [
+sw('quiet', 'Ưu tiên gỡ không giao diện (Quiet)', false, 'Tự truyền tham số gỡ ẩn khi ứng dụng hỗ trợ.'),
+nu('timeout', 'Thời gian chờ trình gỡ (phút)', 10, 'Quá thời gian này, Zidimi báo lỗi và gợi ý gỡ cưỡng bức.'),
+sw('bundle', 'Gợi ý gỡ luôn phần mềm đi kèm', true, 'Hỏi bạn khi phát hiện phần mềm cài kèm cùng nhà phát hành.')
+]),
+S('rm3', 'Gỡ hàng loạt', [
+co('par', 'Số ứng dụng gỡ cùng lúc', [['1', '1 (tuần tự, an toàn nhất)'], ['2', '2'], ['4', '4']], '1', 'Tăng lên sẽ nhanh hơn nhưng dễ xung đột.'),
+sw('stop', 'Dừng cả hàng đợi khi gặp lỗi', false, 'Tắt thì Zidimi bỏ qua mục lỗi và gỡ tiếp mục sau.')
+]),
+S('rm4', 'Khi trình gỡ bị lỗi', [
+sw('force', 'Đề xuất gỡ cưỡng bức', true, 'Hiện nút Thử gỡ cưỡng bức ngay trong hàng đợi.'),
+sw('forceok', 'Luôn hỏi lại trước khi gỡ cưỡng bức', true, 'Gỡ cưỡng bức xóa trực tiếp file và Registry.')
+]),
+S('dc1', 'Sau khi gỡ', [
+sw('deep', 'Quét tàn dư sau khi gỡ cài đặt', true, 'Tự mở Deep Clean khi trình gỡ hoàn tất.'),
+co('level', 'Mức độ quét', [['safe', 'An toàn (chỉ mục chắc chắn)'], ['bal', 'Cân bằng'], ['deep', 'Kỹ (có thể có mục cần xem lại)']], 'bal', 'Mức Kỹ tìm được nhiều hơn nhưng cần bạn xem lại.')
+]),
+S('dc2', 'Loại mục cần tìm', [
+sw('tfile', 'Tệp và thư mục', true),
+sw('treg', 'Khóa Registry', true),
+sw('tsvc', 'Dịch vụ và tác vụ theo lịch', true),
+sw('tfw', 'Quy tắc tường lửa', false, 'Dễ nhầm với quy tắc dùng chung nên mặc định tắt.')
+]),
+S('dc3', 'Khi xóa', [
+sw('bin', 'Đưa file đã xóa vào Thùng rác', true, 'Chuyển vào Thùng rác thay vì xóa vĩnh viễn.'),
+sw('presel', 'Tự chọn sẵn các mục an toàn', true, 'Mục có độ tin cậy cao được đánh dấu chọn sẵn.'),
+bt('excl', 'Danh sách bỏ qua', 'Quản lý', 'Đường dẫn và khóa Registry Zidimi không bao giờ đụng tới.')
+])] },
+{ id: 'mt', label: 'Bảo trì', h: 'Bảo trì và giám sát', desc: 'Tình trạng phần mềm, khởi động, tiện ích trình duyệt và giám sát cài đặt.', secs: [
+S('mt1', 'Tình trạng phần mềm', [
+sw('hscan', 'Tự kiểm tra khi mở ứng dụng', true, 'Cập nhật điểm sức khỏe và danh sách vấn đề.'),
+co('hrem', 'Nhắc kiểm tra định kỳ', [['off', 'Không nhắc'], ['w', 'Mỗi tuần'], ['m', 'Mỗi tháng']], 'm')
+]),
+S('mt2', 'Khởi động cùng Windows', [
+sw('snew', 'Báo khi có phần mềm mới tự thêm vào khởi động', true, 'Hiện thông báo để bạn tắt nếu không cần.'),
+sw('sms', 'Hiện cả mục của Microsoft', false, 'Mặc định ẩn để tránh tắt nhầm thành phần hệ thống.')
+]),
+S('mt3', 'Tiện ích trình duyệt', [
+sw('bchrome', 'Quét Google Chrome', true),
+sw('bedge', 'Quét Microsoft Edge', true),
+sw('bff', 'Quét Firefox', true),
+sw('bbrave', 'Quét Brave', false)
+]),
+S('mo1', 'Chế độ', [
+co('mmode', 'Khi phát hiện bộ cài', [['ask', 'Hỏi tôi'], ['auto', 'Tự động theo dõi'], ['off', 'Tắt']], 'ask'),
+sw('mnote', 'Báo khi ghi xong một lần cài đặt', true)
+]),
+S('mo2', 'Phạm vi ghi', [
+sw('mfile', 'Thay đổi tệp và thư mục', true),
+sw('mreg', 'Thay đổi Registry', true),
+sw('msvc', 'Dịch vụ và tác vụ theo lịch', true)
+]),
+S('mo3', 'Lưu trữ', [
+nu('keep', 'Giữ nhật ký trong (ngày)', 180),
+pa('logdir', 'Thư mục nhật ký', '%LocalAppData%\\Zidimi\\Uninstaller\\InstallMonitor\\Logs')
+])] },
+{ id: 'data', label: 'Dữ liệu', h: 'Dữ liệu, thông báo và lịch sử', desc: 'Lịch sử gỡ, thông báo và nơi lưu cài đặt.', secs: [
+S('da1', 'Lịch sử', [
+nu('hist', 'Giữ lịch sử gỡ trong (ngày)', 365),
+bt('clrh', 'Xóa toàn bộ lịch sử', 'Xóa lịch sử', 'Không thể hoàn tác.', 'd')
+]),
+S('da2', 'Thông báo', [
+sw('toast', 'Hiện thông báo khi hoàn tất', true, 'Thông báo ở góc trên phải, tự đóng sau 4,5 giây.'),
+sw('sound', 'Phát âm thanh khi xong', false)
+]),
+S('da3', 'Dữ liệu và bộ nhớ đệm', [
 bt('reload', 'Nạp lại tất cả dữ liệu', 'Nạp lại', 'Nạp lại toàn bộ module.'),
 bt('icon', 'Xóa bộ nhớ đệm Icon', 'Xóa cache', 'Xóa cache biểu tượng ứng dụng.', 'd')
 ]),
-S('da2', 'Vị trí lưu', [inf('p1', 'Cài đặt', '%LocalAppData%\\Zidimi\\Uninstaller\\settings.json')])] },
-{ id: 'mon', label: 'Giám sát', h: 'Giám sát cài đặt', icon: 'M3 12h4l3-8 4 16 3-8h4', desc: 'Tùy chọn theo dõi bộ cài (đề xuất thêm).', secs: [
-S('mo1', 'Chế độ', [co('mmode', 'Khi phát hiện bộ cài', [['ask', 'Hỏi tôi'], ['auto', 'Tự động theo dõi'], ['off', 'Tắt']], 'ask')]),
-S('mo2', 'Lưu trữ', [nu('keep', 'Giữ log trong (ngày)', 180), pa('logdir', 'Thư mục log', '%LocalAppData%\\Zidimi\\Uninstaller\\InstallMonitor\\Logs')])] },
-{ id: 'about', label: 'Giới thiệu', icon: 'M12 11v6M12 7.5v.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', desc: 'Thông tin phiên bản.', secs: [
-S('ab1', 'Zidimi Uninstaller', [inf('v', 'Phiên bản', '2.1.0'), inf('fw', 'Nền tảng', 'WPF, .NET 8.0'), inf('lic', 'Giấy phép', 'MIT (Trademark Protected)')])] }
+S('da4', 'Vị trí lưu', [inf('p1', 'Tệp cài đặt', '%LocalAppData%\\Zidimi\\Uninstaller\\settings.json')])] }
 ];
 const { tab, vals, shut, openId } = this.state;
 const cur = TABS.find((t) => t.id === tab);
@@ -262,7 +347,7 @@ opts, curLabel: sel ? sel.t : ''
 };
 });
 const tabs = TABS.map((t) => ({ label: t.label, icon: t.icon, on: t.id === tab, pick: () => this.setState({ tab: t.id, openId: '' }) }));
-return { tabs, secs, title: cur.h || cur.label, desc: cur.desc, isUac: tab === 'uac' };
+return { tabs, secs, title: cur.h || cur.label, desc: cur.desc, isUac: false };
 }
 }
 </script>
